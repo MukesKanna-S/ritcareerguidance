@@ -1,230 +1,244 @@
 import { AppLayout } from "@/components/AppLayout";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Circle, Lock, BookOpen, Code, Briefcase, TrendingUp } from "lucide-react";
+import { useCallback, useState } from "react";
+import ReactFlow, {
+  Node,
+  Edge,
+  addEdge,
+  Connection,
+  useNodesState,
+  useEdgesState,
+  Controls,
+  Background,
+  BackgroundVariant,
+  MiniMap,
+  Panel,
+} from "reactflow";
+import "reactflow/dist/style.css";
+import CustomNode, { NodeData } from "@/components/roadmap/CustomNode";
+import RoadmapControls from "@/components/roadmap/RoadmapControls";
+import { Map, Pencil } from "lucide-react";
+import { toast } from "sonner";
 
-const careerPaths = {
-  "Software Engineer": {
-    description: "Master full-stack development and system design",
-    stages: [
-      {
-        level: "Beginner",
-        duration: "3-6 months",
-        topics: [
-          { name: "Programming Fundamentals", status: "completed", resources: 5 },
-          { name: "Data Structures & Algorithms", status: "in-progress", resources: 8 },
-          { name: "Version Control (Git)", status: "completed", resources: 3 },
-          { name: "HTML, CSS, JavaScript", status: "in-progress", resources: 10 },
-        ]
-      },
-      {
-        level: "Intermediate",
-        duration: "6-12 months",
-        topics: [
-          { name: "React/Frontend Framework", status: "not-started", resources: 7 },
-          { name: "Backend Development (Node.js/Python)", status: "not-started", resources: 9 },
-          { name: "Databases (SQL & NoSQL)", status: "not-started", resources: 6 },
-          { name: "RESTful APIs & GraphQL", status: "not-started", resources: 5 },
-          { name: "Testing & Debugging", status: "not-started", resources: 4 },
-        ]
-      },
-      {
-        level: "Advanced",
-        duration: "12+ months",
-        topics: [
-          { name: "System Design & Architecture", status: "locked", resources: 10 },
-          { name: "Cloud Services (AWS/Azure)", status: "locked", resources: 8 },
-          { name: "DevOps & CI/CD", status: "locked", resources: 7 },
-          { name: "Microservices", status: "locked", resources: 6 },
-          { name: "Performance Optimization", status: "locked", resources: 5 },
-        ]
-      }
-    ]
-  },
-  "Data Scientist": {
-    description: "Analyze data and build ML models",
-    stages: [
-      {
-        level: "Beginner",
-        duration: "3-6 months",
-        topics: [
-          { name: "Python Programming", status: "completed", resources: 6 },
-          { name: "Statistics & Mathematics", status: "in-progress", resources: 12 },
-          { name: "Data Analysis (Pandas, NumPy)", status: "not-started", resources: 8 },
-          { name: "Data Visualization", status: "not-started", resources: 5 },
-        ]
-      },
-      {
-        level: "Intermediate",
-        duration: "6-12 months",
-        topics: [
-          { name: "Machine Learning Fundamentals", status: "not-started", resources: 10 },
-          { name: "SQL & Database Management", status: "not-started", resources: 7 },
-          { name: "Feature Engineering", status: "not-started", resources: 6 },
-          { name: "Model Evaluation & Validation", status: "not-started", resources: 5 },
-        ]
-      },
-      {
-        level: "Advanced",
-        duration: "12+ months",
-        topics: [
-          { name: "Deep Learning & Neural Networks", status: "locked", resources: 12 },
-          { name: "Big Data Tools (Spark, Hadoop)", status: "locked", resources: 9 },
-          { name: "MLOps & Model Deployment", status: "locked", resources: 8 },
-          { name: "Natural Language Processing", status: "locked", resources: 10 },
-        ]
-      }
-    ]
-  },
-  "Product Manager": {
-    description: "Lead product strategy and development",
-    stages: [
-      {
-        level: "Beginner",
-        duration: "3-6 months",
-        topics: [
-          { name: "Product Management Basics", status: "completed", resources: 5 },
-          { name: "User Research & Personas", status: "in-progress", resources: 6 },
-          { name: "Agile & Scrum Methodologies", status: "not-started", resources: 4 },
-          { name: "Basic Analytics Tools", status: "not-started", resources: 5 },
-        ]
-      },
-      {
-        level: "Intermediate",
-        duration: "6-12 months",
-        topics: [
-          { name: "Product Roadmapping", status: "not-started", resources: 7 },
-          { name: "Stakeholder Management", status: "not-started", resources: 6 },
-          { name: "A/B Testing & Experimentation", status: "not-started", resources: 5 },
-          { name: "Product Metrics & KPIs", status: "not-started", resources: 6 },
-        ]
-      },
-      {
-        level: "Advanced",
-        duration: "12+ months",
-        topics: [
-          { name: "Product Strategy & Vision", status: "locked", resources: 8 },
-          { name: "Go-to-Market Strategy", status: "locked", resources: 7 },
-          { name: "P&L Management", status: "locked", resources: 6 },
-          { name: "Cross-functional Leadership", status: "locked", resources: 7 },
-        ]
-      }
-    ]
-  }
+const nodeTypes = {
+  custom: CustomNode,
 };
 
-const getStatusIcon = (status: string) => {
-  switch (status) {
-    case "completed":
-      return <CheckCircle2 className="h-5 w-5 text-primary" />;
-    case "in-progress":
-      return <Circle className="h-5 w-5 text-accent fill-accent" />;
-    case "locked":
-      return <Lock className="h-5 w-5 text-muted-foreground" />;
-    default:
-      return <Circle className="h-5 w-5 text-muted-foreground" />;
-  }
-};
+// Initial predefined roadmap templates
+const initialSoftwareEngineerNodes: Node<NodeData>[] = [
+  { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Programming Fundamentals", status: "completed", category: "frontend", resources: 5 } },
+  { id: "2", type: "custom", position: { x: 100, y: 100 }, data: { label: "HTML & CSS", status: "completed", category: "frontend", resources: 8 } },
+  { id: "3", type: "custom", position: { x: 400, y: 100 }, data: { label: "JavaScript", status: "in-progress", category: "frontend", resources: 10 } },
+  { id: "4", type: "custom", position: { x: 100, y: 200 }, data: { label: "React", status: "not-started", category: "frontend", resources: 12 } },
+  { id: "5", type: "custom", position: { x: 400, y: 200 }, data: { label: "Node.js", status: "not-started", category: "backend", resources: 9 } },
+  { id: "6", type: "custom", position: { x: 250, y: 300 }, data: { label: "Databases", status: "not-started", category: "database", resources: 7 } },
+  { id: "7", type: "custom", position: { x: 250, y: 400 }, data: { label: "System Design", status: "locked", category: "backend", resources: 10 } },
+];
 
-const getStatusBadge = (status: string) => {
-  switch (status) {
-    case "completed":
-      return <Badge className="bg-primary/20 text-primary border-primary/30">Completed</Badge>;
-    case "in-progress":
-      return <Badge className="bg-accent/20 text-accent-foreground border-accent/30">In Progress</Badge>;
-    case "locked":
-      return <Badge variant="outline" className="text-muted-foreground">Locked</Badge>;
-    default:
-      return <Badge variant="outline">Not Started</Badge>;
-  }
-};
+const initialSoftwareEngineerEdges: Edge[] = [
+  { id: "e1-2", source: "1", target: "2", animated: true },
+  { id: "e1-3", source: "1", target: "3", animated: true },
+  { id: "e2-4", source: "2", target: "4" },
+  { id: "e3-4", source: "3", target: "4" },
+  { id: "e3-5", source: "3", target: "5" },
+  { id: "e4-6", source: "4", target: "6" },
+  { id: "e5-6", source: "5", target: "6" },
+  { id: "e6-7", source: "6", target: "7" },
+];
 
 export default function Roadmap() {
+  const [activeTab, setActiveTab] = useState<"template" | "custom">("template");
+  const [nodes, setNodes, onNodesChange] = useNodesState(initialSoftwareEngineerNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(initialSoftwareEngineerEdges);
+
+  const onConnect = useCallback(
+    (params: Connection) => setEdges((eds) => addEdge({ ...params, animated: true }, eds)),
+    [setEdges]
+  );
+
+  const handleAddNode = useCallback((label: string, category: string, status: string) => {
+    const newNode: Node<NodeData> = {
+      id: `${nodes.length + 1}`,
+      type: "custom",
+      position: { x: Math.random() * 400, y: Math.random() * 400 },
+      data: { 
+        label, 
+        status: status as NodeData["status"], 
+        category,
+        resources: Math.floor(Math.random() * 10) + 3
+      },
+    };
+    setNodes((nds) => [...nds, newNode]);
+    toast.success("Topic added! Drag to position and connect it.");
+  }, [nodes.length, setNodes]);
+
+  const handleClearRoadmap = useCallback(() => {
+    setNodes([]);
+    setEdges([]);
+    toast.success("Roadmap cleared!");
+  }, [setNodes, setEdges]);
+
+  const handleExport = useCallback(() => {
+    const roadmapData = {
+      nodes,
+      edges,
+    };
+    const dataStr = JSON.stringify(roadmapData, null, 2);
+    const dataBlob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "my-career-roadmap.json";
+    link.click();
+    toast.success("Roadmap exported!");
+  }, [nodes, edges]);
+
+  const handleImport = useCallback((data: any) => {
+    if (data.nodes && data.edges) {
+      setNodes(data.nodes);
+      setEdges(data.edges);
+      toast.success("Roadmap imported!");
+    }
+  }, [setNodes, setEdges]);
+
+  const loadTemplate = useCallback((template: "software" | "data" | "product") => {
+    if (template === "software") {
+      setNodes(initialSoftwareEngineerNodes);
+      setEdges(initialSoftwareEngineerEdges);
+    } else if (template === "data") {
+      setNodes([
+        { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Python Basics", status: "completed", category: "backend", resources: 6 } },
+        { id: "2", type: "custom", position: { x: 250, y: 100 }, data: { label: "Statistics", status: "in-progress", category: "tools", resources: 12 } },
+        { id: "3", type: "custom", position: { x: 100, y: 200 }, data: { label: "Pandas & NumPy", status: "not-started", category: "tools", resources: 8 } },
+        { id: "4", type: "custom", position: { x: 400, y: 200 }, data: { label: "Machine Learning", status: "not-started", category: "backend", resources: 15 } },
+        { id: "5", type: "custom", position: { x: 250, y: 300 }, data: { label: "Deep Learning", status: "locked", category: "backend", resources: 18 } },
+      ]);
+      setEdges([
+        { id: "e1-2", source: "1", target: "2", animated: true },
+        { id: "e2-3", source: "2", target: "3" },
+        { id: "e2-4", source: "2", target: "4" },
+        { id: "e3-5", source: "3", target: "5" },
+        { id: "e4-5", source: "4", target: "5" },
+      ]);
+    } else {
+      setNodes([
+        { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Product Basics", status: "completed", category: "soft-skills", resources: 5 } },
+        { id: "2", type: "custom", position: { x: 100, y: 100 }, data: { label: "User Research", status: "in-progress", category: "soft-skills", resources: 6 } },
+        { id: "3", type: "custom", position: { x: 400, y: 100 }, data: { label: "Agile Methods", status: "not-started", category: "soft-skills", resources: 4 } },
+        { id: "4", type: "custom", position: { x: 250, y: 200 }, data: { label: "Product Strategy", status: "locked", category: "soft-skills", resources: 8 } },
+      ]);
+      setEdges([
+        { id: "e1-2", source: "1", target: "2", animated: true },
+        { id: "e1-3", source: "1", target: "3", animated: true },
+        { id: "e2-4", source: "2", target: "4" },
+        { id: "e3-4", source: "3", target: "4" },
+      ]);
+    }
+    toast.success("Template loaded!");
+  }, [setNodes, setEdges]);
+
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Career Roadmap</h1>
+      <div className="h-[calc(100vh-4rem)] flex flex-col">
+        <div className="p-6 border-b bg-background">
+          <h1 className="text-3xl font-bold text-foreground mb-2">Interactive Career Roadmap</h1>
           <p className="text-muted-foreground">
-            Follow a structured path to achieve your career goals
+            Drag topics, connect them, and build your personalized learning path
           </p>
         </div>
 
-        <Tabs defaultValue="Software Engineer" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="Software Engineer">
-              <Code className="h-4 w-4 mr-2" />
-              Software Engineer
-            </TabsTrigger>
-            <TabsTrigger value="Data Scientist">
-              <TrendingUp className="h-4 w-4 mr-2" />
-              Data Scientist
-            </TabsTrigger>
-            <TabsTrigger value="Product Manager">
-              <Briefcase className="h-4 w-4 mr-2" />
-              Product Manager
-            </TabsTrigger>
-          </TabsList>
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="flex-1 flex flex-col">
+          <div className="px-6 pt-4">
+            <TabsList>
+              <TabsTrigger value="template">
+                <Map className="h-4 w-4 mr-2" />
+                Templates
+              </TabsTrigger>
+              <TabsTrigger value="custom">
+                <Pencil className="h-4 w-4 mr-2" />
+                Custom Builder
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-          {Object.entries(careerPaths).map(([career, data]) => (
-            <TabsContent key={career} value={career} className="space-y-6">
-              <Card className="border-primary/20">
-                <CardHeader>
-                  <CardTitle>{career} Path</CardTitle>
-                  <CardDescription>{data.description}</CardDescription>
-                </CardHeader>
+          <TabsContent value="template" className="flex-1 p-6 space-y-4 mt-0">
+            <div className="grid grid-cols-3 gap-4">
+              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("software")}>
+                <h3 className="font-semibold mb-2">Software Engineer</h3>
+                <p className="text-sm text-muted-foreground">Frontend to Backend path</p>
               </Card>
+              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("data")}>
+                <h3 className="font-semibold mb-2">Data Scientist</h3>
+                <p className="text-sm text-muted-foreground">Python to ML path</p>
+              </Card>
+              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("product")}>
+                <h3 className="font-semibold mb-2">Product Manager</h3>
+                <p className="text-sm text-muted-foreground">Research to Strategy path</p>
+              </Card>
+            </div>
 
-              {data.stages.map((stage) => (
-                <Card key={stage.level}>
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <CardTitle className="text-xl">{stage.level}</CardTitle>
-                        <CardDescription>Estimated duration: {stage.duration}</CardDescription>
-                      </div>
-                      <Badge variant="outline" className="text-sm">
-                        {stage.topics.filter(t => t.status === "completed").length} / {stage.topics.length} completed
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {stage.topics.map((topic, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between p-4 rounded-lg border bg-card hover:bg-accent/5 transition-colors"
-                        >
-                          <div className="flex items-center gap-4 flex-1">
-                            {getStatusIcon(topic.status)}
-                            <div className="flex-1">
-                              <h4 className="font-medium text-foreground">{topic.name}</h4>
-                              <p className="text-sm text-muted-foreground">
-                                {topic.resources} learning resources available
-                              </p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            {getStatusBadge(topic.status)}
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={topic.status === "locked"}
-                            >
-                              <BookOpen className="h-4 w-4 mr-2" />
-                              Learn
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </TabsContent>
-          ))}
+            <Card className="flex-1 h-[calc(100vh-20rem)]">
+              <ReactFlow
+                nodes={nodes}
+                edges={edges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                onConnect={onConnect}
+                nodeTypes={nodeTypes}
+                fitView
+              >
+                <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
+                <Controls />
+                <MiniMap zoomable pannable />
+                <Panel position="top-right" className="bg-background/95 backdrop-blur p-3 rounded-lg border">
+                  <div className="text-sm space-y-1">
+                    <p className="font-medium">Quick Tips:</p>
+                    <p className="text-muted-foreground">• Drag nodes to reposition</p>
+                    <p className="text-muted-foreground">• Click handles to connect</p>
+                    <p className="text-muted-foreground">• Scroll to zoom</p>
+                  </div>
+                </Panel>
+              </ReactFlow>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="custom" className="flex-1 flex gap-4 p-6 mt-0">
+            <div className="w-80">
+              <RoadmapControls
+                onAddNode={handleAddNode}
+                onClearRoadmap={handleClearRoadmap}
+                onExport={handleExport}
+                onImport={handleImport}
+              />
+            </div>
+
+            <Card className="flex-1 h-[calc(100vh-12rem)]">
+              <ReactFlow
+                nodes={nodes}
+                edges={edges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                onConnect={onConnect}
+                nodeTypes={nodeTypes}
+                fitView
+              >
+                <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
+                <Controls />
+                <MiniMap zoomable pannable />
+                <Panel position="top-right" className="bg-background/95 backdrop-blur p-3 rounded-lg border">
+                  <div className="text-sm space-y-1">
+                    <p className="font-medium">Build Your Path:</p>
+                    <p className="text-muted-foreground">• Add topics from the left</p>
+                    <p className="text-muted-foreground">• Drag to arrange</p>
+                    <p className="text-muted-foreground">• Connect dependencies</p>
+                    <p className="text-muted-foreground">• Export when done!</p>
+                  </div>
+                </Panel>
+              </ReactFlow>
+            </Card>
+          </TabsContent>
         </Tabs>
       </div>
     </AppLayout>
