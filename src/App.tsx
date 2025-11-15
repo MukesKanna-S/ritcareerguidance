@@ -11,6 +11,11 @@ import Jobs from "./pages/Jobs";
 import Interview from "./pages/Interview";
 import Profile from "./pages/Profile";
 import Analytics from "./pages/Analytics";
+import Roadmap from "./pages/Roadmap";
+import Goals from "./pages/Goals";
+import Skills from "./pages/Skills";
+import Learning from "./pages/Learning";
+import Networking from "./pages/Networking";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +34,11 @@ const App = () => (
           <Route path="/cover-letter" element={<CoverLetter />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/interview" element={<Interview />} />
+          <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/goals" element={<Goals />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/learning" element={<Learning />} />
+          <Route path="/networking" element={<Networking />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="*" element={<NotFound />} />

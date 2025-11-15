@@ -6,6 +6,11 @@ import {
   MessageSquare,
   User,
   BarChart3,
+  Map,
+  Target,
+  GraduationCap,
+  BookOpen,
+  Users,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
@@ -26,6 +31,14 @@ const mainItems = [
   { title: "Cover Letter", url: "/cover-letter", icon: Mail },
   { title: "Job Recommendations", url: "/jobs", icon: Briefcase },
   { title: "Interview Practice", url: "/interview", icon: MessageSquare },
+];
+
+const careerItems = [
+  { title: "Career Roadmap", url: "/roadmap", icon: Map },
+  { title: "Career Goals", url: "/goals", icon: Target },
+  { title: "Skills Assessment", url: "/skills", icon: GraduationCap },
+  { title: "Learning Resources", url: "/learning", icon: BookOpen },
+  { title: "Networking", url: "/networking", icon: Users },
 ];
 
 const accountItems = [
@@ -53,6 +66,28 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-sidebar-accent"
+                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {open && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Career Growth</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {careerItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink
