@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,8 +9,106 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { User, Settings, Bell, Lock } from "lucide-react";
+import { toast } from "sonner";
+
+type ProfileData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  bio: string;
+};
+
+type SettingsData = {
+  emailNotifications: boolean;
+  jobAlerts: boolean;
+  weeklyReports: boolean;
+};
+
+type NotificationData = {
+  pushNotifications: boolean;
+  applicationUpdates: boolean;
+  interviewReminders: boolean;
+};
 
 const Profile = () => {
+  const [profileData, setProfileData] = useState<ProfileData>({
+    firstName: "John",
+    lastName: "Doe",
+    email: "john@example.com",
+    phone: "+1 234 567 8900",
+    bio: "Experienced software engineer passionate about building great products",
+  });
+
+  const [settings, setSettings] = useState<SettingsData>({
+    emailNotifications: true,
+    jobAlerts: true,
+    weeklyReports: false,
+  });
+
+  const [notifications, setNotifications] = useState<NotificationData>({
+    pushNotifications: false,
+    applicationUpdates: true,
+    interviewReminders: true,
+  });
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  // Load data from localStorage
+  useEffect(() => {
+    const savedProfile = localStorage.getItem("profileData");
+    const savedSettings = localStorage.getItem("settingsData");
+    const savedNotifications = localStorage.getItem("notificationData");
+
+    if (savedProfile) {
+      setProfileData(JSON.parse(savedProfile));
+    }
+    if (savedSettings) {
+      setSettings(JSON.parse(savedSettings));
+    }
+    if (savedNotifications) {
+      setNotifications(JSON.parse(savedNotifications));
+    }
+  }, []);
+
+  const handleProfileChange = (field: keyof ProfileData, value: string) => {
+    setProfileData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSaveProfile = () => {
+    localStorage.setItem("profileData", JSON.stringify(profileData));
+    toast.success("Profile updated successfully!");
+  };
+
+  const handleSettingsChange = (field: keyof SettingsData, value: boolean) => {
+    setSettings((prev) => ({ ...prev, [field]: value }));
+    localStorage.setItem("settingsData", JSON.stringify({ ...settings, [field]: value }));
+    toast.success("Settings updated!");
+  };
+
+  const handleNotificationChange = (field: keyof NotificationData, value: boolean) => {
+    setNotifications((prev) => ({ ...prev, [field]: value }));
+    localStorage.setItem("notificationData", JSON.stringify({ ...notifications, [field]: value }));
+    toast.success("Notification settings updated!");
+  };
+
+  const handlePasswordChange = () => {
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      toast.error("New passwords do not match!");
+      return;
+    }
+    if (passwordData.newPassword.length < 8) {
+      toast.error("Password must be at least 8 characters long!");
+      return;
+    }
+    // In a real app, this would make an API call
+    toast.success("Password updated successfully!");
+    setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+  };
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto space-y-6">
@@ -58,19 +157,36 @@ const Profile = () => {
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" defaultValue="John" />
+                    <Input 
+                      id="firstName" 
+                      value={profileData.firstName}
+                      onChange={(e) => handleProfileChange("firstName", e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" defaultValue="Doe" />
+                    <Input 
+                      id="lastName" 
+                      value={profileData.lastName}
+                      onChange={(e) => handleProfileChange("lastName", e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" defaultValue="john@example.com" />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      value={profileData.email}
+                      onChange={(e) => handleProfileChange("email", e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" defaultValue="+1 234 567 8900" />
+                    <Input 
+                      id="phone" 
+                      value={profileData.phone}
+                      onChange={(e) => handleProfileChange("phone", e.target.value)}
+                    />
                   </div>
                 </div>
 
@@ -78,12 +194,13 @@ const Profile = () => {
                   <Label htmlFor="bio">Bio</Label>
                   <Textarea
                     id="bio"
-                    defaultValue="Experienced software engineer passionate about building great products"
+                    value={profileData.bio}
+                    onChange={(e) => handleProfileChange("bio", e.target.value)}
                     rows={4}
                   />
                 </div>
 
-                <Button>Save Changes</Button>
+                <Button onClick={handleSaveProfile}>Save Changes</Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -100,21 +217,30 @@ const Profile = () => {
                     <Label>Email Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive updates via email</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch 
+                    checked={settings.emailNotifications}
+                    onCheckedChange={(checked) => handleSettingsChange("emailNotifications", checked)}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <Label>Job Alerts</Label>
                     <p className="text-sm text-muted-foreground">Get notified about new job matches</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch 
+                    checked={settings.jobAlerts}
+                    onCheckedChange={(checked) => handleSettingsChange("jobAlerts", checked)}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <Label>Weekly Reports</Label>
                     <p className="text-sm text-muted-foreground">Receive weekly progress reports</p>
                   </div>
-                  <Switch />
+                  <Switch 
+                    checked={settings.weeklyReports}
+                    onCheckedChange={(checked) => handleSettingsChange("weeklyReports", checked)}
+                  />
                 </div>
               </CardContent>
             </Card>
@@ -132,21 +258,30 @@ const Profile = () => {
                     <Label>Push Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
                   </div>
-                  <Switch />
+                  <Switch 
+                    checked={notifications.pushNotifications}
+                    onCheckedChange={(checked) => handleNotificationChange("pushNotifications", checked)}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <Label>Application Updates</Label>
                     <p className="text-sm text-muted-foreground">Updates on your job applications</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch 
+                    checked={notifications.applicationUpdates}
+                    onCheckedChange={(checked) => handleNotificationChange("applicationUpdates", checked)}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <Label>Interview Reminders</Label>
                     <p className="text-sm text-muted-foreground">Reminders before scheduled interviews</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch 
+                    checked={notifications.interviewReminders}
+                    onCheckedChange={(checked) => handleNotificationChange("interviewReminders", checked)}
+                  />
                 </div>
               </CardContent>
             </Card>
@@ -161,17 +296,32 @@ const Profile = () => {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="currentPassword">Current Password</Label>
-                  <Input id="currentPassword" type="password" />
+                  <Input 
+                    id="currentPassword" 
+                    type="password"
+                    value={passwordData.currentPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="newPassword">New Password</Label>
-                  <Input id="newPassword" type="password" />
+                  <Input 
+                    id="newPassword" 
+                    type="password"
+                    value={passwordData.newPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="confirmPassword">Confirm New Password</Label>
-                  <Input id="confirmPassword" type="password" />
+                  <Input 
+                    id="confirmPassword" 
+                    type="password"
+                    value={passwordData.confirmPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+                  />
                 </div>
-                <Button>Update Password</Button>
+                <Button onClick={handlePasswordChange}>Update Password</Button>
               </CardContent>
             </Card>
           </TabsContent>

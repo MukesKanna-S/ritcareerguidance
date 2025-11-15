@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { BookOpen, Video, FileText, ExternalLink, Search, Star, Clock, Award } from "lucide-react";
+import { toast } from "sonner";
 
 const courses = [
   {
@@ -137,6 +139,60 @@ const getTypeIcon = (type: string) => {
 };
 
 export default function Learning() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [enrolledCourses, setEnrolledCourses] = useState<Set<number>>(new Set([1, 2, 3]));
+  const [courseProgress, setCourseProgress] = useState<Record<number, number>>({
+    1: 65,
+    2: 40,
+    3: 20,
+  });
+
+  const handleEnroll = (courseId: number) => {
+    setEnrolledCourses((prev) => new Set([...prev, courseId]));
+    setCourseProgress((prev) => ({ ...prev, [courseId]: 0 }));
+    toast.success("Successfully enrolled in course!");
+  };
+
+  const handleContinue = (courseId: number) => {
+    toast.success("Opening course...");
+  };
+
+  const handleUpdateProgress = (courseId: number, newProgress: number) => {
+    setCourseProgress((prev) => ({ ...prev, [courseId]: newProgress }));
+  };
+
+  const filteredCourses = useMemo(() => {
+    if (!searchQuery) return courses;
+    const query = searchQuery.toLowerCase();
+    return courses.filter(
+      (course) =>
+        course.title.toLowerCase().includes(query) ||
+        course.provider.toLowerCase().includes(query) ||
+        course.category.toLowerCase().includes(query)
+    );
+  }, [searchQuery]);
+
+  const filteredResources = useMemo(() => {
+    if (!searchQuery) return resources;
+    const query = searchQuery.toLowerCase();
+    return resources.filter(
+      (resource) =>
+        resource.title.toLowerCase().includes(query) ||
+        resource.author.toLowerCase().includes(query) ||
+        resource.category.toLowerCase().includes(query)
+    );
+  }, [searchQuery]);
+
+  const filteredRecommendations = useMemo(() => {
+    if (!searchQuery) return recommendations;
+    const query = searchQuery.toLowerCase();
+    return recommendations.filter(
+      (rec) =>
+        rec.title.toLowerCase().includes(query) ||
+        rec.provider.toLowerCase().includes(query)
+    );
+  }, [searchQuery]);
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-6">
@@ -149,7 +205,12 @@ export default function Learning() {
           </div>
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search resources..." className="pl-9" />
+            <Input 
+              placeholder="Search resources..." 
+              className="pl-9"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
         </div>
 
@@ -215,51 +276,70 @@ export default function Learning() {
           </TabsList>
 
           <TabsContent value="my-courses" className="space-y-4">
-            {courses.map((course) => (
-              <Card key={course.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <CardTitle className="text-xl">{course.title}</CardTitle>
-                        <Badge variant="outline">{course.level}</Badge>
-                        <Badge className="bg-primary/20 text-primary border-primary/30">
-                          {course.category}
-                        </Badge>
-                      </div>
-                      <CardDescription className="flex items-center gap-4">
-                        <span className="flex items-center gap-1">
-                          {getTypeIcon(course.type)}
-                          {course.provider}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          {course.duration}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Star className="h-4 w-4 fill-primary text-primary" />
-                          {course.rating}
-                        </span>
-                      </CardDescription>
-                    </div>
-                    <Button>Continue</Button>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Progress</span>
-                      <span className="font-medium text-foreground">{course.progress}%</span>
-                    </div>
-                    <Progress value={course.progress} className="h-2" />
-                  </div>
+            {filteredCourses.filter((c) => enrolledCourses.has(c.id)).length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  {searchQuery ? "No enrolled courses match your search." : "You haven't enrolled in any courses yet."}
                 </CardContent>
               </Card>
-            ))}
+            ) : (
+              filteredCourses
+                .filter((c) => enrolledCourses.has(c.id))
+                .map((course) => (
+                  <Card key={course.id}>
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <CardTitle className="text-xl">{course.title}</CardTitle>
+                            <Badge variant="outline">{course.level}</Badge>
+                            <Badge className="bg-primary/20 text-primary border-primary/30">
+                              {course.category}
+                            </Badge>
+                          </div>
+                          <CardDescription className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              {getTypeIcon(course.type)}
+                              {course.provider}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              {course.duration}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Star className="h-4 w-4 fill-primary text-primary" />
+                              {course.rating}
+                            </span>
+                          </CardDescription>
+                        </div>
+                        <Button onClick={() => handleContinue(course.id)}>Continue</Button>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-muted-foreground">Progress</span>
+                          <span className="font-medium text-foreground">
+                            {courseProgress[course.id] || course.progress}%
+                          </span>
+                        </div>
+                        <Progress value={courseProgress[course.id] || course.progress} className="h-2" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+            )}
           </TabsContent>
 
           <TabsContent value="resources" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {resources.map((resource, idx) => (
+            {filteredResources.length === 0 ? (
+              <Card className="col-span-2">
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  No resources found matching your search.
+                </CardContent>
+              </Card>
+            ) : (
+              filteredResources.map((resource, idx) => (
               <Card key={idx} className="hover:bg-accent/5 transition-colors">
                 <CardHeader>
                   <div className="flex items-start justify-between">
@@ -287,11 +367,19 @@ export default function Learning() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="recommended" className="space-y-4">
-            {recommendations.map((rec, idx) => (
+            {filteredRecommendations.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  No recommendations found matching your search.
+                </CardContent>
+              </Card>
+            ) : (
+              filteredRecommendations.map((rec, idx) => (
               <Card key={idx} className="hover:bg-accent/5 transition-colors">
                 <CardHeader>
                   <div className="flex items-start justify-between">
@@ -315,11 +403,12 @@ export default function Learning() {
                       </CardDescription>
                       <p className="text-sm text-muted-foreground mt-2">{rec.reason}</p>
                     </div>
-                    <Button>Enroll</Button>
+                    <Button onClick={() => handleEnroll(rec.title.length)}>Enroll</Button>
                   </div>
                 </CardHeader>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
         </Tabs>
       </div>

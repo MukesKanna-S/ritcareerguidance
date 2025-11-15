@@ -1,0 +1,31 @@
+﻿{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "Frontend Engineer",
+      "company": "Acme",
+      "location": "Remote",
+      "description": "Work on modern React apps using TypeScript and Tailwind. 2+ years experience.",
+      "salary": "₹8,00,000 - ₹12,00,000",
+      "tags": ["React", "TypeScript", "Tailwind"]
+    },
+    {
+      "id": 2,
+      "title": "Data Scientist",
+      "company": "Nova",
+      "location": "Bengaluru",
+      "description": "Develop ML models and production pipelines. Experience with Python & Pandas.",
+      "salary": "₹10,00,000 - ₹18,00,000",
+      "tags": ["Python", "ML", "Pandas"]
+    },
+    {
+      "id": 3,
+      "title": "Machine Learning Engineer",
+      "company": "Helix",
+      "location": "Bengaluru",
+      "description": "Deploy models, optimize inference, and build data infrastructure.",
+      "salary": "₹12,00,000 - ₹22,00,000",
+      "tags": ["ML", "MLOps", "Docker"]
+    }
+  ]
+}

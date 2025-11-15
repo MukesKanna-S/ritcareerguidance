@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, Search, MessageSquare, Calendar, Linkedin, Award, Building2, MapPin } from "lucide-react";
+import { toast } from "sonner";
 
 const mentors = [
   {
@@ -116,6 +118,50 @@ const groups = [
 ];
 
 export default function Networking() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [registeredEvents, setRegisteredEvents] = useState<Set<string>>(new Set(["React Advanced Conference 2024", "System Design Workshop"]));
+  const [joinedGroups, setJoinedGroups] = useState<Set<string>>(new Set());
+
+  const handleBookSession = (mentorName: string) => {
+    toast.success(`Session booking request sent to ${mentorName}!`);
+  };
+
+  const handleMessage = (name: string) => {
+    toast.success(`Opening conversation with ${name}...`);
+  };
+
+  const handleRegisterEvent = (eventTitle: string) => {
+    setRegisteredEvents((prev) => new Set([...prev, eventTitle]));
+    toast.success(`Successfully registered for ${eventTitle}!`);
+  };
+
+  const handleJoinGroup = (groupName: string) => {
+    setJoinedGroups((prev) => new Set([...prev, groupName]));
+    toast.success(`Successfully joined ${groupName}!`);
+  };
+
+  const filteredMentors = useMemo(() => {
+    if (!searchQuery) return mentors;
+    const query = searchQuery.toLowerCase();
+    return mentors.filter(
+      (m) =>
+        m.name.toLowerCase().includes(query) ||
+        m.company.toLowerCase().includes(query) ||
+        m.expertise.some((e) => e.toLowerCase().includes(query))
+    );
+  }, [searchQuery]);
+
+  const filteredConnections = useMemo(() => {
+    if (!searchQuery) return connections;
+    const query = searchQuery.toLowerCase();
+    return connections.filter(
+      (c) =>
+        c.name.toLowerCase().includes(query) ||
+        c.company.toLowerCase().includes(query) ||
+        c.tags.some((t) => t.toLowerCase().includes(query))
+    );
+  }, [searchQuery]);
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-6">
@@ -128,7 +174,12 @@ export default function Networking() {
           </div>
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search people..." className="pl-9" />
+            <Input 
+              placeholder="Search people..." 
+              className="pl-9"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
         </div>
 
@@ -195,7 +246,14 @@ export default function Networking() {
           </TabsList>
 
           <TabsContent value="mentors" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {mentors.map((mentor, idx) => (
+            {filteredMentors.length === 0 ? (
+              <Card className="col-span-2">
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  No mentors found matching your search.
+                </CardContent>
+              </Card>
+            ) : (
+              filteredMentors.map((mentor, idx) => (
               <Card key={idx} className="hover:bg-accent/5 transition-colors">
                 <CardHeader>
                   <div className="flex items-start gap-4">
@@ -233,21 +291,33 @@ export default function Networking() {
                     </span>
                   </div>
                   <div className="flex gap-2">
-                    <Button className="flex-1" disabled={!mentor.available}>
+                    <Button 
+                      className="flex-1" 
+                      disabled={!mentor.available}
+                      onClick={() => handleBookSession(mentor.name)}
+                    >
                       <Calendar className="h-4 w-4 mr-2" />
                       {mentor.available ? "Book Session" : "Unavailable"}
                     </Button>
-                    <Button variant="outline">
+                    <Button variant="outline" onClick={() => handleMessage(mentor.name)}>
                       <MessageSquare className="h-4 w-4" />
                     </Button>
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="connections" className="space-y-4">
-            {connections.map((connection, idx) => (
+            {filteredConnections.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center text-muted-foreground">
+                  No connections found matching your search.
+                </CardContent>
+              </Card>
+            ) : (
+              filteredConnections.map((connection, idx) => (
               <Card key={idx} className="hover:bg-accent/5 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between">
@@ -268,11 +338,11 @@ export default function Networking() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" onClick={() => handleMessage(connection.name)}>
                         <MessageSquare className="h-4 w-4 mr-2" />
                         Message
                       </Button>
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" onClick={() => toast.info("Opening LinkedIn profile...")}>
                         <Linkedin className="h-4 w-4" />
                       </Button>
                     </div>
@@ -289,18 +359,21 @@ export default function Networking() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="events" className="space-y-4">
-            {events.map((event, idx) => (
+            {events.map((event, idx) => {
+              const isRegistered = registeredEvents.has(event.title);
+              return (
               <Card key={idx}>
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <CardTitle className="text-xl">{event.title}</CardTitle>
-                        {event.registered && (
+                        {isRegistered && (
                           <Badge className="bg-primary/20 text-primary border-primary/30">
                             Registered
                           </Badge>
@@ -321,17 +394,23 @@ export default function Networking() {
                         <p className="text-sm">{event.attendees} attendees expected</p>
                       </CardDescription>
                     </div>
-                    <Button disabled={event.registered}>
-                      {event.registered ? "Registered" : "Register"}
+                    <Button 
+                      disabled={isRegistered}
+                      onClick={() => !isRegistered && handleRegisterEvent(event.title)}
+                    >
+                      {isRegistered ? "Registered" : "Register"}
                     </Button>
                   </div>
                 </CardHeader>
               </Card>
-            ))}
+              );
+            })}
           </TabsContent>
 
           <TabsContent value="groups" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {groups.map((group, idx) => (
+            {groups.map((group, idx) => {
+              const isJoined = joinedGroups.has(group.name);
+              return (
               <Card key={idx} className="hover:bg-accent/5 transition-colors">
                 <CardHeader>
                   <CardTitle className="text-lg">{group.name}</CardTitle>
@@ -345,13 +424,18 @@ export default function Networking() {
                       <Badge key={i} variant="outline">{topic}</Badge>
                     ))}
                   </div>
-                  <Button className="w-full">
+                  <Button 
+                    className="w-full"
+                    onClick={() => !isJoined && handleJoinGroup(group.name)}
+                    disabled={isJoined}
+                  >
                     <Users className="h-4 w-4 mr-2" />
-                    Join Group
+                    {isJoined ? "Joined" : "Join Group"}
                   </Button>
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </TabsContent>
         </Tabs>
       </div>

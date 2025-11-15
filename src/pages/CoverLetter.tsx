@@ -6,12 +6,57 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Sparkles, Copy, Download } from "lucide-react";
+import { toast } from "sonner";
 
 const CoverLetter = () => {
+  const [formData, setFormData] = useState({
+    company: "",
+    position: "",
+    jobDesc: "",
+    keySkills: "",
+  });
   const [generated, setGenerated] = useState(false);
+  const [coverLetter, setCoverLetter] = useState("");
 
   const handleGenerate = () => {
+    if (!formData.company || !formData.position) {
+      toast.error("Please fill in company name and position");
+      return;
+    }
+    
+    // Generate a personalized cover letter based on the form data
+    const letter = `Dear Hiring Manager,
+
+I am writing to express my strong interest in the ${formData.position} position at ${formData.company}. ${formData.jobDesc ? `After reviewing the job description, I am excited about the opportunity to contribute to your team.` : `I am excited about the opportunity to contribute to your innovative team.`}
+
+Throughout my career, I have developed extensive expertise in ${formData.keySkills || "relevant technologies"}, which align perfectly with your technical requirements. In my current role, I have led the development of scalable solutions and demonstrated my ability to work on large-scale applications.
+
+${formData.keySkills ? `My experience with ${formData.keySkills} has allowed me to deliver high-quality solutions that drive business value. ` : ""}I am particularly drawn to ${formData.company}'s commitment to innovation and would be thrilled to bring my technical skills and collaborative approach to your team.
+
+Thank you for considering my application. I look forward to the opportunity to discuss how my background, skills, and enthusiasm align with ${formData.company}'s needs.
+
+Sincerely,
+[Your Name]`;
+
+    setCoverLetter(letter);
     setGenerated(true);
+    toast.success("Cover letter generated successfully!");
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(coverLetter);
+    toast.success("Cover letter copied to clipboard!");
+  };
+
+  const handleDownload = () => {
+    const blob = new Blob([coverLetter], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `cover-letter-${formData.company || "application"}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast.success("Cover letter downloaded!");
   };
 
   return (
@@ -30,12 +75,22 @@ const CoverLetter = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="company">Company Name</Label>
-                <Input id="company" placeholder="Google" />
+                <Label htmlFor="company">Company Name *</Label>
+                <Input 
+                  id="company" 
+                  placeholder="Google"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="position">Position</Label>
-                <Input id="position" placeholder="Senior Software Engineer" />
+                <Label htmlFor="position">Position *</Label>
+                <Input 
+                  id="position" 
+                  placeholder="Senior Software Engineer"
+                  value={formData.position}
+                  onChange={(e) => setFormData({ ...formData, position: e.target.value })}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="jobDesc">Job Description (paste here)</Label>
@@ -43,11 +98,18 @@ const CoverLetter = () => {
                   id="jobDesc"
                   placeholder="Paste the job description to help AI personalize your letter"
                   rows={6}
+                  value={formData.jobDesc}
+                  onChange={(e) => setFormData({ ...formData, jobDesc: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="keySkills">Key Skills to Highlight</Label>
-                <Input id="keySkills" placeholder="React, Node.js, Leadership" />
+                <Input 
+                  id="keySkills" 
+                  placeholder="React, Node.js, Leadership"
+                  value={formData.keySkills}
+                  onChange={(e) => setFormData({ ...formData, keySkills: e.target.value })}
+                />
               </div>
               <Button onClick={handleGenerate} className="w-full gap-2">
                 <Sparkles className="h-4 w-4" />
@@ -67,36 +129,14 @@ const CoverLetter = () => {
               {generated ? (
                 <>
                   <div className="p-4 bg-secondary rounded-lg space-y-4 max-h-[500px] overflow-y-auto">
-                    <p className="text-sm text-foreground">Dear Hiring Manager,</p>
-                    <p className="text-sm text-foreground">
-                      I am writing to express my strong interest in the Senior Software Engineer position at Google. 
-                      With over 5 years of experience in full-stack development and a proven track record of delivering 
-                      scalable solutions, I am excited about the opportunity to contribute to your innovative team.
-                    </p>
-                    <p className="text-sm text-foreground">
-                      Throughout my career, I have developed extensive expertise in React and Node.js, technologies that 
-                      align perfectly with your technical requirements. In my current role at Tech Company Inc., I led 
-                      the development of a platform that serves over 1 million users daily, demonstrating my ability to 
-                      work on large-scale applications.
-                    </p>
-                    <p className="text-sm text-foreground">
-                      My leadership experience includes mentoring a team of 5 junior developers and implementing best 
-                      practices that improved our code quality and development velocity by 40%. I am particularly drawn 
-                      to Google's commitment to innovation and would be thrilled to bring my technical skills and 
-                      collaborative approach to your team.
-                    </p>
-                    <p className="text-sm text-foreground">
-                      Thank you for considering my application. I look forward to the opportunity to discuss how my 
-                      background, skills, and enthusiasms align with Google's needs.
-                    </p>
-                    <p className="text-sm text-foreground">Sincerely,<br />John Doe</p>
+                    <pre className="text-sm text-foreground whitespace-pre-wrap font-sans">{coverLetter}</pre>
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="outline" className="flex-1 gap-2">
+                    <Button variant="outline" className="flex-1 gap-2" onClick={handleCopy}>
                       <Copy className="h-4 w-4" />
                       Copy
                     </Button>
-                    <Button variant="outline" className="flex-1 gap-2">
+                    <Button variant="outline" className="flex-1 gap-2" onClick={handleDownload}>
                       <Download className="h-4 w-4" />
                       Download
                     </Button>

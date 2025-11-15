@@ -1,3 +1,4 @@
+import { useState, useEffect, useMemo } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -5,9 +6,29 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Target, Plus, Calendar, TrendingUp, CheckCircle2, Clock } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Target, Plus, Calendar, TrendingUp, CheckCircle2, Clock, Trash2, Edit } from "lucide-react";
+import { toast } from "sonner";
 
-const goals = [
+type Milestone = {
+  name: string;
+  done: boolean;
+};
+
+type Goal = {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  progress: number;
+  deadline: string;
+  status: "in-progress" | "completed";
+  milestones: Milestone[];
+};
+
+const initialGoals: Goal[] = [
   {
     id: 1,
     title: "Complete React Advanced Course",
@@ -86,6 +107,124 @@ const getCategoryColor = (category: string) => {
 };
 
 export default function Goals() {
+  const [goals, setGoals] = useState<Goal[]>(initialGoals);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    category: "Learning",
+    deadline: "",
+  });
+
+  useEffect(() => {
+    const saved = localStorage.getItem("goals");
+    if (saved) {
+      setGoals(JSON.parse(saved));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("goals", JSON.stringify(goals));
+  }, [goals]);
+
+  const stats = useMemo(() => {
+    const active = goals.filter((g) => g.status === "in-progress").length;
+    const completed = goals.filter((g) => g.status === "completed").length;
+    const avgProgress = active > 0
+      ? Math.round(goals.filter((g) => g.status === "in-progress").reduce((sum, g) => sum + g.progress, 0) / active)
+      : 0;
+    return { active, completed, avgProgress };
+  }, [goals]);
+
+  const updateProgress = (goalId: number) => {
+    setGoals((prev) =>
+      prev.map((goal) => {
+        if (goal.id === goalId) {
+          const doneMilestones = goal.milestones.filter((m) => m.done).length;
+          const totalMilestones = goal.milestones.length;
+          const newProgress = totalMilestones > 0 ? Math.round((doneMilestones / totalMilestones) * 100) : 0;
+          const newStatus = newProgress === 100 ? "completed" : "in-progress";
+          return { ...goal, progress: newProgress, status: newStatus };
+        }
+        return goal;
+      })
+    );
+    toast.success("Progress updated!");
+  };
+
+  const toggleMilestone = (goalId: number, milestoneIndex: number) => {
+    setGoals((prev) =>
+      prev.map((goal) => {
+        if (goal.id === goalId) {
+          const updatedMilestones = [...goal.milestones];
+          updatedMilestones[milestoneIndex] = {
+            ...updatedMilestones[milestoneIndex],
+            done: !updatedMilestones[milestoneIndex].done,
+          };
+          return { ...goal, milestones: updatedMilestones };
+        }
+        return goal;
+      })
+    );
+    setTimeout(() => updateProgress(goalId), 100);
+  };
+
+  const handleOpenDialog = (goal?: Goal) => {
+    if (goal) {
+      setEditingGoal(goal);
+      setFormData({
+        title: goal.title,
+        description: goal.description,
+        category: goal.category,
+        deadline: goal.deadline,
+      });
+    } else {
+      setEditingGoal(null);
+      setFormData({
+        title: "",
+        description: "",
+        category: "Learning",
+        deadline: "",
+      });
+    }
+    setIsDialogOpen(true);
+  };
+
+  const handleSaveGoal = () => {
+    if (!formData.title || !formData.description || !formData.deadline) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    if (editingGoal) {
+      setGoals((prev) =>
+        prev.map((goal) =>
+          goal.id === editingGoal.id
+            ? { ...goal, ...formData, progress: goal.progress }
+            : goal
+        )
+      );
+      toast.success("Goal updated!");
+    } else {
+      const newGoal: Goal = {
+        id: Date.now(),
+        ...formData,
+        progress: 0,
+        status: "in-progress",
+        milestones: [],
+      };
+      setGoals((prev) => [...prev, newGoal]);
+      toast.success("Goal created!");
+    }
+    setIsDialogOpen(false);
+  };
+
+  const handleDeleteGoal = (goalId: number) => {
+    setGoals((prev) => prev.filter((goal) => goal.id !== goalId));
+    toast.success("Goal deleted!");
+  };
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-6">
@@ -96,7 +235,7 @@ export default function Goals() {
               Set, track, and achieve your career objectives
             </p>
           </div>
-          <Button>
+          <Button onClick={() => handleOpenDialog()}>
             <Plus className="h-4 w-4 mr-2" />
             New Goal
           </Button>
@@ -111,7 +250,7 @@ export default function Goals() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">3</div>
+              <div className="text-3xl font-bold text-foreground">{stats.active}</div>
               <p className="text-sm text-muted-foreground mt-1">Currently working on</p>
             </CardContent>
           </Card>
@@ -124,7 +263,7 @@ export default function Goals() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">1</div>
+              <div className="text-3xl font-bold text-foreground">{stats.completed}</div>
               <p className="text-sm text-muted-foreground mt-1">Goals achieved</p>
             </CardContent>
           </Card>
@@ -137,7 +276,7 @@ export default function Goals() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">57%</div>
+              <div className="text-3xl font-bold text-foreground">{stats.avgProgress}%</div>
               <p className="text-sm text-muted-foreground mt-1">Across active goals</p>
             </CardContent>
           </Card>
@@ -163,7 +302,15 @@ export default function Goals() {
                     </div>
                     <CardDescription>{goal.description}</CardDescription>
                   </div>
-                  <Button variant="outline" size="sm">Edit</Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => handleOpenDialog(goal)}>
+                      <Edit className="h-4 w-4 mr-1" />
+                      Edit
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => handleDeleteGoal(goal.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -190,7 +337,8 @@ export default function Goals() {
                     {goal.milestones.map((milestone, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-2 p-2 rounded-md border bg-card"
+                        className="flex items-center gap-2 p-2 rounded-md border bg-card cursor-pointer hover:bg-accent/5 transition-colors"
+                        onClick={() => toggleMilestone(goal.id, idx)}
                       >
                         {milestone.done ? (
                           <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
@@ -208,6 +356,67 @@ export default function Goals() {
             </Card>
           ))}
         </div>
+
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{editingGoal ? "Edit Goal" : "Create New Goal"}</DialogTitle>
+              <DialogDescription>
+                {editingGoal ? "Update your goal details" : "Set a new career goal to track your progress"}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="title">Title *</Label>
+                <Input
+                  id="title"
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="e.g., Complete React Advanced Course"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="description">Description *</Label>
+                <Textarea
+                  id="description"
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  placeholder="Describe your goal..."
+                  rows={3}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="category">Category</Label>
+                  <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Learning">Learning</SelectItem>
+                      <SelectItem value="Career">Career</SelectItem>
+                      <SelectItem value="Project">Project</SelectItem>
+                      <SelectItem value="Skill">Skill</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="deadline">Deadline *</Label>
+                  <Input
+                    id="deadline"
+                    type="date"
+                    value={formData.deadline}
+                    onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                  />
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Cancel</Button>
+              <Button onClick={handleSaveGoal}>Save Goal</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </AppLayout>
   );

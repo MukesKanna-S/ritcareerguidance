@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,41 @@ import { useNavigate } from "react-router-dom";
 const Dashboard = () => {
   const navigate = useNavigate();
 
+  // Calculate dynamic stats from localStorage
+  const stats = useMemo(() => {
+    const resumeData = localStorage.getItem("resumeData");
+    const goals = JSON.parse(localStorage.getItem("goals") || "[]");
+    const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
+    
+    const activeGoals = goals.filter((g: any) => g.status === "in-progress").length;
+    const completedGoals = goals.filter((g: any) => g.status === "completed").length;
+    const avgGoalProgress = activeGoals > 0
+      ? Math.round(goals.filter((g: any) => g.status === "in-progress").reduce((sum: number, g: any) => sum + g.progress, 0) / activeGoals)
+      : 0;
+
+    const profileCompletion = resumeData ? 85 : 60;
+    const applicationsSent = bookmarkedJobs.length;
+    const interviewReady = avgGoalProgress;
+
+    return {
+      profileCompletion,
+      applicationsSent,
+      interviewReady,
+      activeGoals,
+      completedGoals,
+    };
+  }, []);
+
+  // Get user name from profile
+  const userName = useMemo(() => {
+    const profileData = localStorage.getItem("profileData");
+    if (profileData) {
+      const profile = JSON.parse(profileData);
+      return profile.firstName || "User";
+    }
+    return "User";
+  }, []);
+
   const quickActions = [
     { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
     { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
@@ -34,7 +70,7 @@ const Dashboard = () => {
     <AppLayout>
       <div className="space-y-6 max-w-7xl mx-auto">
         <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back, John!</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back, {userName}!</h1>
           <p className="text-muted-foreground">Here's your career progress overview</p>
         </div>
 
@@ -75,23 +111,23 @@ const Dashboard = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Profile Completion</span>
-                  <span className="font-medium">85%</span>
+                  <span className="font-medium">{stats.profileCompletion}%</span>
                 </div>
-                <Progress value={85} />
+                <Progress value={stats.profileCompletion} />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Applications Sent</span>
-                  <span className="font-medium">12/20</span>
+                  <span className="font-medium">{stats.applicationsSent}/20</span>
                 </div>
-                <Progress value={60} />
+                <Progress value={Math.min((stats.applicationsSent / 20) * 100, 100)} />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Interview Ready</span>
-                  <span className="font-medium">70%</span>
+                  <span className="font-medium">{stats.interviewReady}%</span>
                 </div>
-                <Progress value={70} />
+                <Progress value={stats.interviewReady} />
               </div>
             </CardContent>
           </Card>

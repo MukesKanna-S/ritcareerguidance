@@ -11,6 +11,10 @@ import { MessageSquare, Video, CheckCircle2, ChevronRight } from "lucide-react";
 const Interview = () => {
   const [mode, setMode] = useState<"quiz" | "mock" | null>(null);
   const [quizStep, setQuizStep] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
+  const [showResult, setShowResult] = useState(false);
+  const [score, setScore] = useState(0);
 
   const quizQuestions = [
     {
@@ -122,15 +126,125 @@ const Interview = () => {
     );
   }
 
+  const handleAnswerSelect = (answerIndex: number) => {
+    setSelectedAnswer(answerIndex);
+  };
+
+  const handleNextQuestion = () => {
+    if (selectedAnswer === null) {
+      return;
+    }
+
+    const newAnswers = [...quizAnswers, selectedAnswer];
+    setQuizAnswers(newAnswers);
+
+    if (quizStep < quizQuestions.length - 1) {
+      setQuizStep(quizStep + 1);
+      setSelectedAnswer(null);
+    } else {
+      // Calculate score
+      const correctAnswers = newAnswers.filter((answer, index) => answer === quizQuestions[index].correct).length;
+      const finalScore = Math.round((correctAnswers / quizQuestions.length) * 100);
+      setScore(finalScore);
+      setShowResult(true);
+    }
+  };
+
+  const handleResetQuiz = () => {
+    setQuizStep(0);
+    setSelectedAnswer(null);
+    setQuizAnswers([]);
+    setShowResult(false);
+    setScore(0);
+  };
+
   if (mode === "quiz") {
     const currentQuestion = quizQuestions[quizStep];
     const progress = ((quizStep + 1) / quizQuestions.length) * 100;
+
+    if (showResult) {
+      const correctAnswers = quizAnswers.filter((answer, index) => answer === quizQuestions[index].correct).length;
+      
+      return (
+        <AppLayout>
+          <div className="max-w-3xl mx-auto space-y-6">
+            <div className="flex items-center justify-between">
+              <Button variant="ghost" onClick={() => {
+                setMode(null);
+                handleResetQuiz();
+              }}>
+                ← Back
+              </Button>
+            </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl text-center">Quiz Results</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="text-center space-y-4">
+                  <div className="text-6xl font-bold text-primary">{score}%</div>
+                  <p className="text-lg text-muted-foreground">
+                    You got {correctAnswers} out of {quizQuestions.length} questions correct!
+                  </p>
+                  <Progress value={score} className="w-full" />
+                </div>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold">Review Your Answers:</h3>
+                  {quizQuestions.map((question, index) => {
+                    const userAnswer = quizAnswers[index];
+                    const isCorrect = userAnswer === question.correct;
+                    return (
+                      <div key={index} className={`p-4 rounded-lg border ${isCorrect ? "bg-success/10 border-success" : "bg-destructive/10 border-destructive"}`}>
+                        <div className="flex items-start justify-between mb-2">
+                          <p className="font-medium">{question.question}</p>
+                          {isCorrect ? (
+                            <CheckCircle2 className="h-5 w-5 text-success" />
+                          ) : (
+                            <div className="h-5 w-5 rounded-full border-2 border-destructive" />
+                          )}
+                        </div>
+                        <div className="space-y-1">
+                          {question.options.map((option, optIndex) => (
+                            <div
+                              key={optIndex}
+                              className={`text-sm p-2 rounded ${
+                                optIndex === question.correct
+                                  ? "bg-success/20 text-success font-medium"
+                                  : optIndex === userAnswer && !isCorrect
+                                  ? "bg-destructive/20 text-destructive"
+                                  : "bg-secondary"
+                              }`}
+                            >
+                              {optIndex === question.correct && "✓ "}
+                              {option}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <Button onClick={handleResetQuiz} className="w-full">
+                  Take Quiz Again
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </AppLayout>
+      );
+    }
 
     return (
       <AppLayout>
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
-            <Button variant="ghost" onClick={() => setMode(null)}>
+            <Button variant="ghost" onClick={() => {
+              setMode(null);
+              handleResetQuiz();
+            }}>
               ← Back
             </Button>
             <Badge variant="secondary">
@@ -144,9 +258,13 @@ const Interview = () => {
               <CardTitle className="text-2xl">{currentQuestion.question}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <RadioGroup className="space-y-3">
+              <RadioGroup 
+                value={selectedAnswer?.toString()} 
+                onValueChange={(value) => handleAnswerSelect(parseInt(value))}
+                className="space-y-3"
+              >
                 {currentQuestion.options.map((option, index) => (
-                  <div key={index} className="flex items-center space-x-3 p-4 rounded-lg border hover:bg-secondary transition-colors">
+                  <div key={index} className="flex items-center space-x-3 p-4 rounded-lg border hover:bg-secondary transition-colors cursor-pointer">
                     <RadioGroupItem value={index.toString()} id={`option-${index}`} />
                     <Label htmlFor={`option-${index}`} className="flex-1 cursor-pointer">
                       {option}
@@ -156,14 +274,8 @@ const Interview = () => {
               </RadioGroup>
 
               <Button
-                onClick={() => {
-                  if (quizStep < quizQuestions.length - 1) {
-                    setQuizStep(quizStep + 1);
-                  } else {
-                    setMode(null);
-                    setQuizStep(0);
-                  }
-                }}
+                onClick={handleNextQuestion}
+                disabled={selectedAnswer === null}
                 className="w-full gap-2"
               >
                 {quizStep < quizQuestions.length - 1 ? "Next Question" : "Finish Quiz"}

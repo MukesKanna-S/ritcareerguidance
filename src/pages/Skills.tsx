@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Code, Database, Cloud, Layers, TrendingUp, Award, Target } from "lucide-react";
+import { toast } from "sonner";
 
 const skillCategories = {
   "Technical Skills": [
@@ -73,6 +75,24 @@ const getTrendIcon = (trend: string) => {
 };
 
 export default function Skills() {
+  const [skillLevels, setSkillLevels] = useState<Record<string, number>>({});
+
+  const handleTakeAssessment = () => {
+    toast.success("Assessment started! (In a real app, this would open an assessment flow)");
+  };
+
+  const handleStartLearning = (skill: string) => {
+    toast.success(`Starting learning path for ${skill}!`);
+  };
+
+  const updateSkillLevel = (skillName: string, newLevel: number) => {
+    setSkillLevels((prev) => ({ ...prev, [skillName]: newLevel }));
+  };
+
+  const getSkillLevel = (skillName: string, defaultLevel: number) => {
+    return skillLevels[skillName] ?? defaultLevel;
+  };
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-6">
@@ -83,7 +103,7 @@ export default function Skills() {
               Track and improve your professional skills
             </p>
           </div>
-          <Button>
+          <Button onClick={handleTakeAssessment}>
             <Target className="h-4 w-4 mr-2" />
             Take Assessment
           </Button>
@@ -165,7 +185,7 @@ export default function Skills() {
                     <span className="text-sm text-muted-foreground">
                       {rec.resources} resources available
                     </span>
-                    <Button size="sm" variant="outline">Start Learning</Button>
+                    <Button size="sm" variant="outline" onClick={() => handleStartLearning(rec.skill)}>Start Learning</Button>
                   </div>
                 </div>
               ))}
@@ -199,23 +219,26 @@ export default function Skills() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {skills.map((skill, idx) => (
-                    <div key={idx} className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className="font-medium text-foreground">{skill.name}</span>
-                          {getTrendIcon(skill.trend)}
-                          <Badge variant="outline" className="text-xs">
-                            {skill.endorsed} endorsements
-                          </Badge>
+                  {skills.map((skill, idx) => {
+                    const currentLevel = getSkillLevel(skill.name, skill.level);
+                    return (
+                      <div key={idx} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <span className="font-medium text-foreground">{skill.name}</span>
+                            {getTrendIcon(skill.trend)}
+                            <Badge variant="outline" className="text-xs">
+                              {skill.endorsed} endorsements
+                            </Badge>
+                          </div>
+                          <span className={`text-sm font-semibold ${getLevelColor(currentLevel)}`}>
+                            {currentLevel}%
+                          </span>
                         </div>
-                        <span className={`text-sm font-semibold ${getLevelColor(skill.level)}`}>
-                          {skill.level}%
-                        </span>
+                        <Progress value={currentLevel} className="h-2" />
                       </div>
-                      <Progress value={skill.level} className="h-2" />
-                    </div>
-                  ))}
+                    );
+                  })}
                 </CardContent>
               </Card>
             </TabsContent>
