@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,11 +9,11 @@ import { Progress } from "@/components/ui/progress";
 import { BookOpen, Video, FileText, ExternalLink, Search, Star, Clock, Award } from "lucide-react";
 import { toast } from "sonner";
 
-const courses = [
+const defaultCourses = [
   {
     id: 1,
     title: "Advanced React Patterns",
-    provider: "Frontend Masters",
+    provider: "Coursera India",
     type: "Video Course",
     duration: "8 hours",
     progress: 65,
@@ -25,9 +25,9 @@ const courses = [
   {
     id: 2,
     title: "System Design Interview Prep",
-    provider: "educative.io",
+    provider: "NPTEL",
     type: "Interactive",
-    duration: "12 hours",
+    duration: "12 weeks",
     progress: 40,
     rating: 4.9,
     enrolled: true,
@@ -37,13 +37,49 @@ const courses = [
   {
     id: 3,
     title: "AWS Certified Solutions Architect",
-    provider: "A Cloud Guru",
+    provider: "Simplilearn",
     type: "Video Course",
     duration: "24 hours",
     progress: 20,
     rating: 4.7,
     enrolled: true,
     category: "Cloud",
+    level: "Intermediate"
+  },
+  {
+    id: 4,
+    title: "Full Stack Web Development",
+    provider: "upGrad",
+    type: "Interactive",
+    duration: "6 months",
+    progress: 0,
+    rating: 4.6,
+    enrolled: false,
+    category: "Full Stack",
+    level: "Beginner"
+  },
+  {
+    id: 5,
+    title: "Data Structures and Algorithms",
+    provider: "Internshala",
+    type: "Video Course",
+    duration: "40 hours",
+    progress: 0,
+    rating: 4.5,
+    enrolled: false,
+    category: "Algorithms",
+    level: "Intermediate"
+  },
+  {
+    id: 6,
+    title: "Machine Learning with Python",
+    provider: "NPTEL",
+    type: "Video Course",
+    duration: "8 weeks",
+    progress: 0,
+    rating: 4.8,
+    enrolled: false,
+    category: "ML",
     level: "Intermediate"
   },
 ];
@@ -140,17 +176,93 @@ const getTypeIcon = (type: string) => {
 
 export default function Learning() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [enrolledCourses, setEnrolledCourses] = useState<Set<number>>(new Set([1, 2, 3]));
-  const [courseProgress, setCourseProgress] = useState<Record<number, number>>({
-    1: 65,
-    2: 40,
-    3: 20,
-  });
+  const [enrolledCourses, setEnrolledCourses] = useState<Set<number>>(new Set());
+  const [courseProgress, setCourseProgress] = useState<Record<number, number>>({});
+  const [allCourses, setAllCourses] = useState(defaultCourses);
 
-  const handleEnroll = (courseId: number) => {
-    setEnrolledCourses((prev) => new Set([...prev, courseId]));
-    setCourseProgress((prev) => ({ ...prev, [courseId]: 0 }));
-    toast.success("Successfully enrolled in course!");
+  // Load enrollments from localStorage and API
+  useEffect(() => {
+    const loadEnrollments = async () => {
+      // Load from localStorage
+      const saved = localStorage.getItem("courseEnrollments");
+      if (saved) {
+        const enrollments = JSON.parse(saved);
+        setEnrolledCourses(new Set(enrollments));
+      }
+      
+      // Try to load courses and enrollments from API
+      try {
+        const response = await fetch("/api/courses");
+        if (response.ok) {
+          const data = await response.json();
+          if (data.courses && data.courses.length > 0) {
+            // Update courses list with API data
+            setAllCourses(data.courses.map((c: any) => ({
+              id: parseInt(c.id) || c.id,
+              title: c.title,
+              provider: c.provider,
+              type: c.type,
+              duration: c.duration,
+              progress: c.progress || 0,
+              rating: c.rating,
+              enrolled: c.enrolled || false,
+              category: c.category,
+              level: c.level,
+            })));
+            
+            // Update enrollments
+            const enrolled = data.courses
+              .filter((c: any) => c.enrolled)
+              .map((c: any) => parseInt(c.id) || c.id);
+            if (enrolled.length > 0) {
+              setEnrolledCourses(new Set(enrolled));
+              localStorage.setItem("courseEnrollments", JSON.stringify(enrolled));
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Failed to load courses from API:", error);
+        // Continue with default courses
+      }
+    };
+    
+    loadEnrollments();
+  }, []);
+
+  const handleEnroll = async (courseId: number) => {
+    try {
+      // Update UI immediately
+      setEnrolledCourses((prev) => new Set([...prev, courseId]));
+      setCourseProgress((prev) => ({ ...prev, [courseId]: 0 }));
+      
+      // Sync with API
+      try {
+        const response = await fetch('/api/courses/enroll', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ courseId: courseId.toString() }),
+        });
+        
+        if (response.ok) {
+          toast.success("Successfully enrolled in course! 🎉");
+        } else {
+          toast.success("Enrolled locally! (Database sync failed)");
+        }
+      } catch (error) {
+        console.error("Failed to sync enrollment:", error);
+        toast.success("Enrolled locally! (Database sync failed)");
+      }
+      
+      // Update localStorage to persist enrollment
+      const enrollments = Array.from(enrolledCourses);
+      enrollments.push(courseId);
+      localStorage.setItem("courseEnrollments", JSON.stringify(enrollments));
+      
+      // Trigger update event
+      window.dispatchEvent(new CustomEvent("courseEnrolled", { detail: { courseId } }));
+    } catch (error) {
+      toast.error("Failed to enroll. Please try again.");
+    }
   };
 
   const handleContinue = (courseId: number) => {
@@ -162,15 +274,15 @@ export default function Learning() {
   };
 
   const filteredCourses = useMemo(() => {
-    if (!searchQuery) return courses;
+    if (!searchQuery) return allCourses;
     const query = searchQuery.toLowerCase();
-    return courses.filter(
+    return allCourses.filter(
       (course) =>
         course.title.toLowerCase().includes(query) ||
         course.provider.toLowerCase().includes(query) ||
         course.category.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, allCourses]);
 
   const filteredResources = useMemo(() => {
     if (!searchQuery) return resources;

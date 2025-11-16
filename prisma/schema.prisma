@@ -1,0 +1,356 @@
+// Prisma schema for AI Career Coach (India-localized)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // For Neon: DIRECT_URL is optional. If not set, Prisma will use DATABASE_URL for migrations
+  // For db:push, you can use either pooler or direct URL
+  directUrl = env("DIRECT_URL")
+}
+
+// User model (extends Clerk user)
+model User {
+  id            String   @id @default(cuid())
+  clerkId       String   @unique
+  email         String
+  firstName     String?
+  lastName      String?
+  phone         String?  // +91 format
+  location      String?
+  linkedinUrl   String?
+  headline      String?
+  bio           String?
+  isAdmin       Boolean  @default(false)
+  timezone      String   @default("Asia/Kolkata")
+  
+  // Relations
+  resumes       Resume[]
+  coverLetters  CoverLetter[]
+  goals         Goal[]
+  applications  Application[]
+  enrollments   Enrollment[]
+  bookings      Booking[]
+  messages      Message[]
+  quizResults   QuizResult[]
+  assessments   Assessment[]
+  bookmarks     JobBookmark[]
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Job model (India-localized)
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  company     String   // Indian companies: TCS, Infosys, etc.
+  location    String   // Indian cities
+  type        String   // Full-time, Part-time, Contract
+  salaryMin   Int?     // INR
+  salaryMax   Int?     // INR
+  description String   @db.Text
+  requirements String  @db.Text
+  tags        String[] // Skills array
+  postedAt    DateTime @default(now())
+  expiresAt   DateTime?
+  isActive    Boolean  @default(true)
+  
+  // Relations
+  applications Application[]
+  bookmarks    JobBookmark[]
+  
+  createdAt    DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([isActive, postedAt])
+  @@index([company])
+  @@index([location])
+}
+
+// Job Bookmark
+model JobBookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  jobId     String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, jobId])
+  @@index([userId])
+}
+
+// Application
+model Application {
+  id            String      @id @default(cuid())
+  userId        String
+  jobId         String
+  resumeId      String?
+  coverLetterId String?
+  status        String      @default("pending") // pending, reviewed, rejected, accepted
+  appliedAt     DateTime    @default(now())
+  
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job           Job         @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resume        Resume?     @relation(fields: [resumeId], references: [id])
+  coverLetter  CoverLetter? @relation(fields: [coverLetterId], references: [id])
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@index([userId])
+  @@index([jobId])
+  @@index([status])
+}
+
+// Resume
+model Resume {
+  id            String   @id @default(cuid())
+  userId        String
+  title         String   @default("My Resume")
+  personalInfo  Json     // { fullName, email, phone, location, summary }
+  experiences   Json     // Array of experiences
+  educations    Json     // Array of educations
+  skills        String[]
+  pdfUrl        String?  // Supabase URL
+  pdfUrlExpires DateTime? // Signed URL expiry
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coverLetters  CoverLetter[]
+  applications  Application[]
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+// Cover Letter
+model CoverLetter {
+  id          String        @id @default(cuid())
+  userId      String
+  resumeId    String?
+  jobTitle    String
+  company     String
+  content     String        @db.Text
+  tone        String        @default("professional")
+  generatedBy String        @default("gemini") // gemini or openai
+  tokenUsage  Int?          // AI token count
+  
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume      Resume?       @relation(fields: [resumeId], references: [id])
+  applications Application[]
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  @@index([userId])
+}
+
+// Goal
+model Goal {
+  id          String         @id @default(cuid())
+  userId      String
+  title       String
+  description String         @db.Text
+  category    String         // Learning, Career, Project, Skill
+  progress    Int            @default(0)
+  deadline    DateTime
+  status      String         @default("in-progress") // in-progress, completed
+  
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  milestones  GoalMilestone[]
+  
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  
+  @@index([userId, status])
+}
+
+// Goal Milestone
+model GoalMilestone {
+  id          String   @id @default(cuid())
+  goalId      String
+  name        String
+  done        Boolean  @default(false)
+  order       Int
+  
+  goal        Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([goalId])
+}
+
+// Course (India-focused providers)
+model Course {
+  id          String                @id @default(cuid())
+  title       String
+  provider    String                // NPTEL, Coursera, upGrad, Simplilearn, Internshala
+  type        String                // Video, Interactive, Book, Documentation
+  duration    String                // "8 hours", "12 weeks"
+  category    String                // Frontend, Backend, System Design, etc.
+  level       String                // Beginner, Intermediate, Advanced
+  rating      Float                 @default(0)
+  description String                @db.Text
+  link        String?
+  isActive    Boolean               @default(true)
+  
+  enrollments Enrollment[]
+  recommendations CourseRecommendation[]
+  
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  
+  @@index([category, level])
+  @@index([provider])
+}
+
+// Enrollment
+model Enrollment {
+  id          String   @id @default(cuid())
+  userId      String
+  courseId    String
+  progress    Int      @default(0)
+  enrolledAt  DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  updatedAt   DateTime @updatedAt
+  
+  @@unique([userId, courseId])
+  @@index([userId])
+}
+
+// Course Recommendation (AI-generated)
+model CourseRecommendation {
+  id          String   @id @default(cuid())
+  userId      String
+  courseId   String
+  reason      String   @db.Text
+  matchScore  Int      // 0-100
+  generatedAt DateTime @default(now())
+  
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, courseId])
+  @@index([userId])
+}
+
+// Mentor
+model Mentor {
+  id          String    @id @default(cuid())
+  name        String
+  role        String
+  company     String
+  location    String
+  expertise   String[]  // Skills array
+  rating      Float     @default(0)
+  sessions    Int       @default(0)
+  available   Boolean   @default(true)
+  bio         String?   @db.Text
+  
+  bookings    Booking[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([available])
+}
+
+// Booking
+model Booking {
+  id          String   @id @default(cuid())
+  userId      String
+  mentorId    String
+  scheduledAt DateTime
+  status      String   @default("pending") // pending, confirmed, cancelled, completed
+  notes       String?  @db.Text
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mentor      Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([mentorId])
+  @@index([scheduledAt])
+}
+
+// Message
+model Message {
+  id          String   @id @default(cuid())
+  userId      String
+  recipientId String?  // For future 1-on-1 messaging
+  content     String   @db.Text
+  type        String   @default("text") // text, system
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([userId])
+  @@index([recipientId])
+}
+
+// Quiz
+model Quiz {
+  id          String       @id @default(cuid())
+  title       String
+  description String?      @db.Text
+  category    String       // Interview, Technical, Behavioral
+  difficulty  String       // Easy, Medium, Hard
+  questions   Json         // Array of questions
+  isActive    Boolean      @default(true)
+  
+  results     QuizResult[]
+  
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  @@index([category, difficulty])
+}
+
+// Quiz Result
+model QuizResult {
+  id            String   @id @default(cuid())
+  userId        String
+  quizId        String
+  score         Int      // 0-100
+  answers       Json     // User answers
+  transcription String?  @db.Text // Audio transcription
+  audioUrl      String?  // Supabase URL
+  feedback      Json?    // AI feedback: { strengths, improvements, followUps }
+  completedAt   DateTime @default(now())
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([quizId])
+  @@index([completedAt])
+}
+
+// Assessment (Skills Assessment)
+model Assessment {
+  id            String   @id @default(cuid())
+  userId        String
+  skillCategory String   // Technical, Soft Skills, Domain Knowledge
+  questions     Json     // Assessment questions
+  answers       Json     // User answers
+  scores        Json     // Per-skill scores
+  recommendations Json?  // AI recommendations
+  completedAt   DateTime @default(now())
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([completedAt])
+}
+

@@ -9,7 +9,8 @@ import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Target, Plus, Calendar, TrendingUp, CheckCircle2, Clock, Trash2, Edit } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Target, Plus, Calendar, TrendingUp, CheckCircle2, Clock, Trash2, Edit, X, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 
 type Milestone = {
@@ -116,12 +117,48 @@ export default function Goals() {
     category: "Learning",
     deadline: "",
   });
+  const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [newMilestone, setNewMilestone] = useState("");
 
   useEffect(() => {
-    const saved = localStorage.getItem("goals");
-    if (saved) {
-      setGoals(JSON.parse(saved));
-    }
+    const loadGoals = async () => {
+      // Load from localStorage first (fast)
+      const saved = localStorage.getItem("goals");
+      if (saved) {
+        setGoals(JSON.parse(saved));
+      }
+      
+      // Try to load from API
+      try {
+        const response = await fetch("/api/goals");
+        if (response.ok) {
+          const data = await response.json();
+          if (data.goals && data.goals.length > 0) {
+            // Convert API goals to local format
+            const apiGoals = data.goals.map((g: any) => ({
+              id: parseInt(g.id) || Date.now(),
+              title: g.title,
+              description: g.description,
+              category: g.category,
+              progress: g.progress,
+              deadline: g.deadline,
+              status: g.status,
+              milestones: g.milestones?.map((m: any) => ({
+                name: m.name,
+                done: m.done,
+              })) || [],
+            }));
+            setGoals(apiGoals);
+            localStorage.setItem("goals", JSON.stringify(apiGoals));
+          }
+        }
+      } catch (error) {
+        console.error("Failed to load goals from API:", error);
+        // Continue with localStorage data
+      }
+    };
+    
+    loadGoals();
   }, []);
 
   useEffect(() => {
@@ -179,6 +216,7 @@ export default function Goals() {
         category: goal.category,
         deadline: goal.deadline,
       });
+      setMilestones(goal.milestones || []);
     } else {
       setEditingGoal(null);
       setFormData({
@@ -187,42 +225,138 @@ export default function Goals() {
         category: "Learning",
         deadline: "",
       });
+      setMilestones([]);
     }
     setIsDialogOpen(true);
   };
 
-  const handleSaveGoal = () => {
+  const handleAddMilestone = () => {
+    if (newMilestone.trim()) {
+      setMilestones([...milestones, { name: newMilestone.trim(), done: false }]);
+      setNewMilestone("");
+    }
+  };
+
+  const handleRemoveMilestone = (index: number) => {
+    setMilestones(milestones.filter((_, i) => i !== index));
+  };
+
+  const handleSaveGoal = async () => {
     if (!formData.title || !formData.description || !formData.deadline) {
       toast.error("Please fill in all required fields");
       return;
     }
 
-    if (editingGoal) {
-      setGoals((prev) =>
-        prev.map((goal) =>
-          goal.id === editingGoal.id
-            ? { ...goal, ...formData, progress: goal.progress }
-            : goal
-        )
-      );
-      toast.success("Goal updated!");
-    } else {
-      const newGoal: Goal = {
-        id: Date.now(),
-        ...formData,
-        progress: 0,
-        status: "in-progress",
-        milestones: [],
-      };
-      setGoals((prev) => [...prev, newGoal]);
-      toast.success("Goal created!");
+    try {
+      if (editingGoal) {
+        // Update existing goal
+        const updatedGoal = {
+          ...editingGoal,
+          ...formData,
+          milestones: milestones,
+        };
+        
+        setGoals((prev) =>
+          prev.map((goal) =>
+            goal.id === editingGoal.id ? updatedGoal : goal
+          )
+        );
+        
+        // Sync with API
+        try {
+          await fetch(`/api/goals/${editingGoal.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: formData.title,
+              description: formData.description,
+              category: formData.category,
+              deadline: formData.deadline,
+              milestones: milestones.map((m, idx) => ({
+                name: m.name,
+                done: m.done,
+                order: idx,
+              })),
+            }),
+          });
+        } catch (error) {
+          console.error("Failed to sync goal:", error);
+        }
+        
+        toast.success("Goal updated! ✅");
+      } else {
+        // Create new goal
+        const newGoal: Goal = {
+          id: Date.now(),
+          ...formData,
+          progress: 0,
+          status: "in-progress",
+          milestones: milestones,
+        };
+        
+        setGoals((prev) => [...prev, newGoal]);
+        
+        // Sync with API
+        try {
+          const response = await fetch("/api/goals", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: formData.title,
+              description: formData.description,
+              category: formData.category,
+              deadline: formData.deadline,
+              milestones: milestones.map((m, idx) => ({
+                name: m.name,
+                done: false,
+                order: idx,
+              })),
+            }),
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            // Update goal with server ID if returned
+            if (data.goal?.id) {
+              setGoals((prev) =>
+                prev.map((goal) =>
+                  goal.id === newGoal.id ? { ...goal, id: data.goal.id } : goal
+                )
+              );
+            }
+          }
+        } catch (error) {
+          console.error("Failed to sync goal:", error);
+        }
+        
+        toast.success("Goal created! ✅");
+      }
+      
+      setIsDialogOpen(false);
+      setMilestones([]);
+      setNewMilestone("");
+    } catch (error) {
+      toast.error("Failed to save goal. Please try again.");
     }
-    setIsDialogOpen(false);
   };
 
-  const handleDeleteGoal = (goalId: number) => {
-    setGoals((prev) => prev.filter((goal) => goal.id !== goalId));
-    toast.success("Goal deleted!");
+  const handleDeleteGoal = async (goalId: number) => {
+    try {
+      setGoals((prev) => prev.filter((goal) => goal.id !== goalId));
+      
+      // Sync with API
+      try {
+        await fetch(`/api/goals/${goalId}`, {
+          method: "DELETE",
+        });
+      } catch (error) {
+        console.error("Failed to sync deletion:", error);
+      }
+      
+      toast.success("Goal deleted! ✅");
+    } catch (error) {
+      toast.error("Failed to delete goal. Please try again.");
+    }
   };
 
   return (
@@ -358,59 +492,120 @@ export default function Goals() {
         </div>
 
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogContent>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingGoal ? "Edit Goal" : "Create New Goal"}</DialogTitle>
               <DialogDescription>
                 {editingGoal ? "Update your goal details" : "Set a new career goal to track your progress"}
               </DialogDescription>
             </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="title">Title *</Label>
-                <Input
-                  id="title"
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g., Complete React Advanced Course"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="description">Description *</Label>
-                <Textarea
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Describe your goal..."
-                  rows={3}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
+            <Tabs defaultValue="details" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="details">Goal Details</TabsTrigger>
+                <TabsTrigger value="milestones" className="gap-2">
+                  <ListChecks className="h-4 w-4" />
+                  Milestones ({milestones.length})
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="details" className="space-y-4 mt-4">
                 <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
-                  <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Learning">Learning</SelectItem>
-                      <SelectItem value="Career">Career</SelectItem>
-                      <SelectItem value="Project">Project</SelectItem>
-                      <SelectItem value="Skill">Skill</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="deadline">Deadline *</Label>
+                  <Label htmlFor="title">Title *</Label>
                   <Input
-                    id="deadline"
-                    type="date"
-                    value={formData.deadline}
-                    onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                    id="title"
+                    value={formData.title}
+                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    placeholder="e.g., Complete React Advanced Course"
                   />
                 </div>
-              </div>
-            </div>
+                <div className="space-y-2">
+                  <Label htmlFor="description">Description *</Label>
+                  <Textarea
+                    id="description"
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    placeholder="Describe your goal..."
+                    rows={3}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="category">Category</Label>
+                    <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Learning">Learning</SelectItem>
+                        <SelectItem value="Career">Career</SelectItem>
+                        <SelectItem value="Project">Project</SelectItem>
+                        <SelectItem value="Skill">Skill</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="deadline">Deadline *</Label>
+                    <Input
+                      id="deadline"
+                      type="date"
+                      value={formData.deadline}
+                      onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                    />
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="milestones" className="space-y-4 mt-4">
+                <div className="space-y-2">
+                  <Label>Add Milestone</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="e.g., Complete Hooks Module"
+                      value={newMilestone}
+                      onChange={(e) => setNewMilestone(e.target.value)}
+                      onKeyPress={(e) => {
+                        if (e.key === "Enter") {
+                          handleAddMilestone();
+                        }
+                      }}
+                    />
+                    <Button type="button" onClick={handleAddMilestone} size="icon">
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>Milestones ({milestones.length})</Label>
+                  {milestones.length === 0 ? (
+                    <p className="text-sm text-muted-foreground text-center py-4">
+                      No milestones added yet. Add milestones to break down your goal into manageable steps.
+                    </p>
+                  ) : (
+                    <div className="space-y-2 max-h-60 overflow-y-auto">
+                      {milestones.map((milestone, index) => (
+                        <div
+                          key={index}
+                          className="flex items-center gap-2 p-2 rounded-md border bg-card"
+                        >
+                          <div className="flex-1 flex items-center gap-2">
+                            <div className="h-4 w-4 rounded-full border-2 border-muted-foreground" />
+                            <span className="text-sm">{milestone.name}</span>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6"
+                            onClick={() => handleRemoveMilestone(index)}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </TabsContent>
+            </Tabs>
             <DialogFooter>
               <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Cancel</Button>
               <Button onClick={handleSaveGoal}>Save Goal</Button>
