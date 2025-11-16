@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Search, MapPin, Briefcase, DollarSign, Clock, Bookmark, BookmarkCheck, Filter } from "lucide-react";
 import { toast } from "sonner";
+import { formatSalaryRange, INDIAN_COMPANIES, INDIAN_CITIES } from "@/lib/india-localization";
 
 type Job = {
   id: number;
@@ -27,50 +28,74 @@ const Jobs = () => {
     {
       id: 1,
       title: "Senior Software Engineer",
-      company: "Google",
-      location: "Mountain View, CA",
+      company: "TCS",
+      location: "Bangalore",
       type: "Full-time",
-      salary: "$150k - $200k",
+      salary: formatSalaryRange(1200000, 1800000),
       posted: "2 days ago",
       match: 95,
       tags: ["React", "Node.js", "AWS"],
-      description: "We are looking for a Senior Software Engineer to join our team. You'll work on cutting-edge projects using React, Node.js, and AWS. This role requires 5+ years of experience and strong problem-solving skills.",
+      description: "TCS is looking for a Senior Software Engineer to join our team. You will work on cutting-edge projects using React, Node.js, and AWS. This role requires 5+ years of experience and strong problem-solving skills. Experience with Indian market and clients preferred.",
     },
     {
       id: 2,
       title: "Full Stack Developer",
-      company: "Meta",
-      location: "Menlo Park, CA",
+      company: "Infosys",
+      location: "Hyderabad",
       type: "Full-time",
-      salary: "$140k - $180k",
+      salary: formatSalaryRange(1000000, 1500000),
       posted: "1 week ago",
       match: 90,
       tags: ["JavaScript", "Python", "Docker"],
-      description: "Join Meta as a Full Stack Developer. You'll build scalable applications using JavaScript and Python, with experience in Docker and containerization.",
+      description: "Join Infosys as a Full Stack Developer. You will build scalable applications using JavaScript and Python, with experience in Docker and containerization. Work on projects for global clients with focus on Indian market.",
     },
     {
       id: 3,
       title: "Frontend Engineer",
-      company: "Apple",
-      location: "Cupertino, CA",
+      company: "Flipkart",
+      location: "Bangalore",
       type: "Full-time",
-      salary: "$130k - $170k",
+      salary: formatSalaryRange(1500000, 2200000),
       posted: "3 days ago",
       match: 88,
       tags: ["React", "TypeScript", "CSS"],
-      description: "Apple is seeking a Frontend Engineer with expertise in React, TypeScript, and modern CSS. You'll work on user-facing features for millions of users.",
+      description: "Flipkart is seeking a Frontend Engineer with expertise in React, TypeScript, and modern CSS. You will work on user-facing features for millions of Indian users. Experience with e-commerce platforms preferred.",
     },
     {
       id: 4,
       title: "Backend Developer",
-      company: "Amazon",
-      location: "Seattle, WA",
+      company: "Paytm",
+      location: "Noida",
       type: "Full-time",
-      salary: "$135k - $175k",
+      salary: formatSalaryRange(1300000, 1900000),
       posted: "5 days ago",
       match: 85,
       tags: ["Java", "Spring", "Kubernetes"],
-      description: "Amazon is hiring a Backend Developer. Experience with Java, Spring framework, and Kubernetes is required. You'll work on high-scale distributed systems.",
+      description: "Paytm is hiring a Backend Developer. Experience with Java, Spring framework, and Kubernetes is required. You will work on high-scale distributed systems handling millions of transactions.",
+    },
+    {
+      id: 5,
+      title: "Data Scientist",
+      company: "Zomato",
+      location: "Gurgaon",
+      type: "Full-time",
+      salary: formatSalaryRange(1400000, 2000000),
+      posted: "1 day ago",
+      match: 92,
+      tags: ["Python", "ML", "Data Science"],
+      description: "Zomato is looking for a Data Scientist to join our analytics team. You will work on ML models for recommendation systems, demand forecasting, and customer insights for the Indian market.",
+    },
+    {
+      id: 6,
+      title: "DevOps Engineer",
+      company: "Wipro",
+      location: "Pune",
+      type: "Full-time",
+      salary: formatSalaryRange(1100000, 1600000),
+      posted: "4 days ago",
+      match: 87,
+      tags: ["Docker", "Kubernetes", "AWS", "CI/CD"],
+      description: "Wipro is seeking a DevOps Engineer to manage cloud infrastructure and CI/CD pipelines. Experience with AWS, Docker, and Kubernetes required. Work with global teams on enterprise solutions.",
     },
   ]);
 
@@ -108,9 +133,30 @@ const Jobs = () => {
     });
   };
 
-  const handleApply = (job: Job) => {
-    toast.success(`Application submitted for ${job.title} at ${job.company}!`);
-    // In a real app, this would make an API call
+  const handleApply = async (job: Job) => {
+    try {
+      // Sync with API
+      try {
+        const response = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jobId: job.id.toString() }),
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          toast.success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
+        } else {
+          const error = await response.json();
+          toast.error(error.error || "Failed to submit application");
+        }
+      } catch (error) {
+        console.error("Failed to sync application:", error);
+        toast.success(`Application saved locally for ${job.title} at ${job.company}!`);
+      }
+    } catch (error) {
+      toast.error("Failed to submit application. Please try again.");
+    }
   };
 
   const handleViewDetails = (job: Job) => {

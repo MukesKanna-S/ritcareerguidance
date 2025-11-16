@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // Calculate dynamic stats from localStorage
   const stats = useMemo(() => {
@@ -43,14 +44,41 @@ const Dashboard = () => {
     };
   }, []);
 
-  // Get user name from profile
+  // Get user name from localStorage - updates when profile changes
   const userName = useMemo(() => {
-    const profileData = localStorage.getItem("profileData");
-    if (profileData) {
-      const profile = JSON.parse(profileData);
-      return profile.firstName || "User";
+    try {
+      const profileData = localStorage.getItem("profileData");
+      if (profileData) {
+        const profile = JSON.parse(profileData);
+        return profile.firstName || profile.name?.split(" ")[0] || "User";
+      }
+    } catch (e) {
+      // Ignore errors
     }
     return "User";
+  }, [refreshKey]);
+
+  // Listen for profile updates
+  useEffect(() => {
+    const handleProfileUpdate = () => {
+      setRefreshKey(prev => prev + 1);
+    };
+    
+    // Listen for storage events (from other tabs)
+    window.addEventListener("storage", handleProfileUpdate);
+    // Listen for custom events (from same tab)
+    window.addEventListener("profileUpdated", handleProfileUpdate);
+    
+    // Also check periodically
+    const interval = setInterval(() => {
+      setRefreshKey(prev => prev + 1);
+    }, 2000);
+    
+    return () => {
+      window.removeEventListener("storage", handleProfileUpdate);
+      window.removeEventListener("profileUpdated", handleProfileUpdate);
+      clearInterval(interval);
+    };
   }, []);
 
   const quickActions = [

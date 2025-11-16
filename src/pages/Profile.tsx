@@ -58,30 +58,102 @@ const Profile = () => {
     confirmPassword: "",
   });
 
-  // Load data from localStorage
+  // Load data from localStorage and API
   useEffect(() => {
-    const savedProfile = localStorage.getItem("profileData");
-    const savedSettings = localStorage.getItem("settingsData");
-    const savedNotifications = localStorage.getItem("notificationData");
+    const loadProfile = async () => {
+      // Load from localStorage first (fast)
+      const savedProfile = localStorage.getItem("profileData");
+      const savedSettings = localStorage.getItem("settingsData");
+      const savedNotifications = localStorage.getItem("notificationData");
 
-    if (savedProfile) {
-      setProfileData(JSON.parse(savedProfile));
-    }
-    if (savedSettings) {
-      setSettings(JSON.parse(savedSettings));
-    }
-    if (savedNotifications) {
-      setNotifications(JSON.parse(savedNotifications));
-    }
+      if (savedProfile) {
+        setProfileData(JSON.parse(savedProfile));
+      }
+      if (savedSettings) {
+        setSettings(JSON.parse(savedSettings));
+      }
+      if (savedNotifications) {
+        setNotifications(JSON.parse(savedNotifications));
+      }
+      
+      // Try to load from API and merge
+      try {
+        const response = await fetch("/api/me");
+        if (response.ok) {
+          const apiProfile = await response.json();
+          if (apiProfile) {
+            setProfileData((prev) => ({
+              firstName: apiProfile.firstName || prev.firstName,
+              lastName: apiProfile.lastName || prev.lastName,
+              email: apiProfile.email || prev.email,
+              phone: apiProfile.phone || prev.phone,
+              bio: apiProfile.bio || prev.bio,
+            }));
+            // Update localStorage with API data
+            const updatedProfile = {
+              firstName: apiProfile.firstName || profileData.firstName,
+              lastName: apiProfile.lastName || profileData.lastName,
+              email: apiProfile.email || profileData.email,
+              phone: apiProfile.phone || profileData.phone,
+              bio: apiProfile.bio || profileData.bio,
+            };
+            localStorage.setItem("profileData", JSON.stringify(updatedProfile));
+          }
+        }
+      } catch (error) {
+        console.error("Failed to load profile from API:", error);
+        // Continue with localStorage data
+      }
+    };
+    
+    loadProfile();
   }, []);
 
   const handleProfileChange = (field: keyof ProfileData, value: string) => {
     setProfileData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSaveProfile = () => {
-    localStorage.setItem("profileData", JSON.stringify(profileData));
-    toast.success("Profile updated successfully!");
+  const handleSaveProfile = async () => {
+    try {
+      // Save to localStorage immediately
+      localStorage.setItem("profileData", JSON.stringify(profileData));
+      
+      // Get current user ID
+      const userId = localStorage.getItem("currentUserId");
+      if (userId) {
+        localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
+      }
+      
+      // Sync with backend API
+      try {
+        const response = await fetch("/api/me", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstName: profileData.firstName,
+            lastName: profileData.lastName,
+            phone: profileData.phone,
+            bio: profileData.bio,
+          }),
+        });
+        
+        if (response.ok) {
+          toast.success("Profile updated and synced with database! ✅");
+        } else {
+          toast.success("Profile updated locally! (Database sync failed)");
+        }
+      } catch (error) {
+        console.error("Failed to sync with API:", error);
+        toast.success("Profile updated locally! (Database sync failed)");
+      }
+      
+      // Trigger storage event to update Dashboard
+      window.dispatchEvent(new Event("storage"));
+      // Also trigger a custom event for same-tab updates
+      window.dispatchEvent(new CustomEvent("profileUpdated", { detail: profileData }));
+    } catch (error) {
+      toast.error("Failed to update profile. Please try again.");
+    }
   };
 
   const handleSettingsChange = (field: keyof SettingsData, value: boolean) => {

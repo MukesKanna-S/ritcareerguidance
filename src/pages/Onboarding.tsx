@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { ArrowRight, Briefcase, Target, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 
 const Onboarding = () => {
   const [step, setStep] = useState(1);
@@ -17,11 +18,81 @@ const Onboarding = () => {
   });
   const navigate = useNavigate();
 
-  const handleNext = () => {
+  // Pre-fill name from profile if available
+  useEffect(() => {
+    const profileData = localStorage.getItem("profileData");
+    if (profileData) {
+      try {
+        const profile = JSON.parse(profileData);
+        const fullName = profile.firstName 
+          ? `${profile.firstName} ${profile.lastName || ""}`.trim()
+          : profile.name || "";
+        if (fullName) {
+          setFormData(prev => ({ ...prev, name: fullName }));
+        }
+      } catch (e) {
+        // Ignore errors
+      }
+    }
+  }, []);
+
+  const handleNext = async () => {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      navigate("/dashboard");
+      try {
+        // Save profile data when onboarding completes
+        const nameParts = formData.name.split(" ");
+        const userId = localStorage.getItem("currentUserId");
+        const userEmail = localStorage.getItem("userEmail") || "";
+        
+        const profileData = {
+          firstName: nameParts[0] || formData.name || "User",
+          lastName: nameParts.slice(1).join(" ") || "",
+          email: userEmail,
+          phone: "",
+          bio: `Current Role: ${formData.currentRole || "Not specified"}. Target Role: ${formData.targetRole || "Not specified"}. Experience: ${formData.experience || "0"} years.`,
+          currentRole: formData.currentRole,
+          targetRole: formData.targetRole,
+          experience: formData.experience,
+        };
+        
+        // Save to localStorage
+        localStorage.setItem("profileData", JSON.stringify(profileData));
+        if (userId) {
+          localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
+        }
+        localStorage.setItem("onboardingCompleted", "true");
+        
+        // Sync with backend API
+        try {
+          const response = await fetch("/api/me", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              firstName: profileData.firstName,
+              lastName: profileData.lastName,
+              phone: profileData.phone,
+              bio: profileData.bio,
+            }),
+          });
+          
+          if (response.ok) {
+            console.log("Profile synced with database");
+          }
+        } catch (error) {
+          console.error("Failed to sync profile:", error);
+          // Continue anyway - localStorage is saved
+        }
+        
+        // Trigger profile update event
+        window.dispatchEvent(new CustomEvent("profileUpdated", { detail: profileData }));
+        
+        toast.success("Profile saved! Welcome to AI Career Coach! 🎉");
+        navigate("/dashboard");
+      } catch (error) {
+        toast.error("Failed to save profile. Please try again.");
+      }
     }
   };
 
