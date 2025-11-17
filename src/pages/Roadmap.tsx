@@ -15,10 +15,13 @@ import ReactFlow, {
   BackgroundVariant,
   MiniMap,
   Panel,
+  NodeMouseHandler,
 } from "reactflow";
 import "reactflow/dist/style.css";
 import CustomNode, { NodeData } from "@/components/roadmap/CustomNode";
 import RoadmapControls from "@/components/roadmap/RoadmapControls";
+import NodeDetailsModal from "@/components/roadmap/NodeDetailsModal";
+import SmartSuggestions from "@/components/roadmap/SmartSuggestions";
 import { Map, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
@@ -52,11 +55,18 @@ export default function Roadmap() {
   const [activeTab, setActiveTab] = useState<"template" | "custom">("template");
   const [nodes, setNodes, onNodesChange] = useNodesState(initialSoftwareEngineerNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialSoftwareEngineerEdges);
+  const [selectedNode, setSelectedNode] = useState<NodeData | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const onConnect = useCallback(
     (params: Connection) => setEdges((eds) => addEdge({ ...params, animated: true }, eds)),
     [setEdges]
   );
+
+  const handleNodeClick: NodeMouseHandler = useCallback((event, node) => {
+    setSelectedNode(node.data as NodeData);
+    setModalOpen(true);
+  }, []);
 
   const handleAddNode = useCallback((label: string, category: string, status: string) => {
     const newNode: Node<NodeData> = {
@@ -73,6 +83,10 @@ export default function Roadmap() {
     setNodes((nds) => [...nds, newNode]);
     toast.success("Topic added! Drag to position and connect it.");
   }, [nodes.length, setNodes]);
+
+  const handleAddSuggestion = useCallback((label: string, category: string) => {
+    handleAddNode(label, category, "not-started");
+  }, [handleAddNode]);
 
   const handleClearRoadmap = useCallback(() => {
     setNodes([]);
@@ -139,11 +153,15 @@ export default function Roadmap() {
     toast.success("Template loaded!");
   }, [setNodes, setEdges]);
 
+  const completedNodeLabels = nodes
+    .filter(node => node.data && (node.data as NodeData).status === "completed")
+    .map(node => (node.data as NodeData).label);
+
   return (
     <AppLayout>
       <div className="h-[calc(100vh-4rem)] flex flex-col">
-        <div className="p-6 border-b bg-background">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Interactive Career Roadmap</h1>
+        <div className="p-6 border-b glass-card">
+          <h1 className="text-3xl font-bold gradient-text mb-2">Interactive Career Roadmap</h1>
           <p className="text-muted-foreground">
             Drag topics, connect them, and build your personalized learning path
           </p>
@@ -151,12 +169,12 @@ export default function Roadmap() {
 
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="flex-1 flex flex-col">
           <div className="px-6 pt-4">
-            <TabsList>
-              <TabsTrigger value="template">
+            <TabsList className="glass-card">
+              <TabsTrigger value="template" className="data-[state=active]:gradient-primary data-[state=active]:text-white">
                 <Map className="h-4 w-4 mr-2" />
                 Templates
               </TabsTrigger>
-              <TabsTrigger value="custom">
+              <TabsTrigger value="custom" className="data-[state=active]:gradient-accent data-[state=active]:text-white">
                 <Pencil className="h-4 w-4 mr-2" />
                 Custom Builder
               </TabsTrigger>
@@ -165,36 +183,38 @@ export default function Roadmap() {
 
           <TabsContent value="template" className="flex-1 p-6 space-y-4 mt-0">
             <div className="grid grid-cols-3 gap-4">
-              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("software")}>
-                <h3 className="font-semibold mb-2">Software Engineer</h3>
+              <Card className="p-4 cursor-pointer hover:border-primary transition-all hover:shadow-lg glass-card hover:glow" onClick={() => loadTemplate("software")}>
+                <h3 className="font-semibold mb-2 gradient-text">Software Engineer</h3>
                 <p className="text-sm text-muted-foreground">Frontend to Backend path</p>
               </Card>
-              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("data")}>
-                <h3 className="font-semibold mb-2">Data Scientist</h3>
+              <Card className="p-4 cursor-pointer hover:border-accent transition-all hover:shadow-lg glass-card hover:glow-accent" onClick={() => loadTemplate("data")}>
+                <h3 className="font-semibold mb-2 gradient-text">Data Scientist</h3>
                 <p className="text-sm text-muted-foreground">Python to ML path</p>
               </Card>
-              <Card className="p-4 cursor-pointer hover:border-primary transition-colors" onClick={() => loadTemplate("product")}>
-                <h3 className="font-semibold mb-2">Product Manager</h3>
+              <Card className="p-4 cursor-pointer hover:border-success transition-all hover:shadow-lg glass-card" onClick={() => loadTemplate("product")}>
+                <h3 className="font-semibold mb-2 gradient-text">Product Manager</h3>
                 <p className="text-sm text-muted-foreground">Research to Strategy path</p>
               </Card>
             </div>
 
-            <Card className="flex-1 h-[calc(100vh-20rem)]">
+            <Card className="flex-1 h-[calc(100vh-20rem)] glass-card">
               <ReactFlow
                 nodes={nodes}
                 edges={edges}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onConnect={onConnect}
+                onNodeClick={handleNodeClick}
                 nodeTypes={nodeTypes}
                 fitView
               >
                 <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
-                <Controls />
-                <MiniMap zoomable pannable />
-                <Panel position="top-right" className="bg-background/95 backdrop-blur p-3 rounded-lg border">
+                <Controls className="glass-card" />
+                <MiniMap zoomable pannable className="glass-card" />
+                <Panel position="top-right" className="glass-card backdrop-blur p-3 rounded-lg border">
                   <div className="text-sm space-y-1">
-                    <p className="font-medium">Quick Tips:</p>
+                    <p className="font-medium gradient-text">Quick Tips:</p>
+                    <p className="text-muted-foreground">• Click nodes for details</p>
                     <p className="text-muted-foreground">• Drag nodes to reposition</p>
                     <p className="text-muted-foreground">• Click handles to connect</p>
                     <p className="text-muted-foreground">• Scroll to zoom</p>
@@ -205,7 +225,8 @@ export default function Roadmap() {
           </TabsContent>
 
           <TabsContent value="custom" className="flex-1 flex gap-4 p-6 mt-0">
-            <div className="w-80">
+            <div className="w-80 space-y-4">
+              <SmartSuggestions completedNodes={completedNodeLabels} onAddSuggestion={handleAddSuggestion} />
               <RoadmapControls
                 onAddNode={handleAddNode}
                 onClearRoadmap={handleClearRoadmap}
@@ -214,23 +235,25 @@ export default function Roadmap() {
               />
             </div>
 
-            <Card className="flex-1 h-[calc(100vh-12rem)]">
+            <Card className="flex-1 h-[calc(100vh-12rem)] glass-card">
               <ReactFlow
                 nodes={nodes}
                 edges={edges}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onConnect={onConnect}
+                onNodeClick={handleNodeClick}
                 nodeTypes={nodeTypes}
                 fitView
               >
                 <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
-                <Controls />
-                <MiniMap zoomable pannable />
-                <Panel position="top-right" className="bg-background/95 backdrop-blur p-3 rounded-lg border">
+                <Controls className="glass-card" />
+                <MiniMap zoomable pannable className="glass-card" />
+                <Panel position="top-right" className="glass-card backdrop-blur p-3 rounded-lg border">
                   <div className="text-sm space-y-1">
-                    <p className="font-medium">Build Your Path:</p>
+                    <p className="font-medium gradient-text">Build Your Path:</p>
                     <p className="text-muted-foreground">• Add topics from the left</p>
+                    <p className="text-muted-foreground">• Click nodes for resources</p>
                     <p className="text-muted-foreground">• Drag to arrange</p>
                     <p className="text-muted-foreground">• Connect dependencies</p>
                     <p className="text-muted-foreground">• Export when done!</p>
@@ -241,6 +264,12 @@ export default function Roadmap() {
           </TabsContent>
         </Tabs>
       </div>
+
+      <NodeDetailsModal 
+        open={modalOpen} 
+        onOpenChange={setModalOpen} 
+        nodeData={selectedNode}
+      />
     </AppLayout>
   );
 }
