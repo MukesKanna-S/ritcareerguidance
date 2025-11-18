@@ -70,6 +70,12 @@ export default {
           mid: "hsl(var(--gradient-mid))",
           end: "hsl(var(--gradient-end))",
           accent: "hsl(var(--gradient-accent))",
+          warm: "hsl(var(--gradient-warm))",
+        },
+        "bg-gradient": {
+          1: "hsl(var(--bg-gradient-1))",
+          2: "hsl(var(--bg-gradient-2))",
+          3: "hsl(var(--bg-gradient-3))",
         },
       },
       borderRadius: {
