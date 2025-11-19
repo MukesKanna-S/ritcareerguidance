@@ -20,9 +20,10 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // Calculate dynamic stats from localStorage
+  // Calculate dynamic stats from localStorage - updates on refreshKey change
   const stats = useMemo(() => {
     const resumeData = localStorage.getItem("resumeData");
+    const profileData = localStorage.getItem("profileData");
     const goals = JSON.parse(localStorage.getItem("goals") || "[]");
     const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
     
@@ -32,18 +33,29 @@ const Dashboard = () => {
       ? Math.round(goals.filter((g: any) => g.status === "in-progress").reduce((sum: number, g: any) => sum + g.progress, 0) / activeGoals)
       : 0;
 
-    const profileCompletion = resumeData ? 85 : 60;
+    // Calculate profile completion based on actual data
+    let profileCompletion = 20; // Base score
+    if (resumeData) profileCompletion += 30;
+    if (profileData) {
+      const profile = JSON.parse(profileData);
+      if (profile.firstName) profileCompletion += 10;
+      if (profile.email) profileCompletion += 10;
+      if (profile.phone) profileCompletion += 10;
+      if (profile.location) profileCompletion += 10;
+      if (profile.linkedin) profileCompletion += 10;
+    }
+
     const applicationsSent = bookmarkedJobs.length;
     const interviewReady = avgGoalProgress;
 
     return {
-      profileCompletion,
+      profileCompletion: Math.min(profileCompletion, 100),
       applicationsSent,
       interviewReady,
       activeGoals,
       completedGoals,
     };
-  }, []);
+  }, [refreshKey]);
 
   // Get user name from localStorage - updates when profile changes
   const userName = useMemo(() => {
@@ -89,11 +101,53 @@ const Dashboard = () => {
     { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
   ];
 
-  const recentActivity = [
-    { action: "Updated resume", time: "2 hours ago", icon: FileText },
-    { action: "Generated cover letter for Google", time: "1 day ago", icon: Mail },
-    { action: "Completed interview quiz", time: "3 days ago", icon: CheckCircle2 },
-  ];
+  // Dynamic recent activity from localStorage
+  const recentActivity = useMemo(() => {
+    const activities: any[] = [];
+    
+    // Check resume updates
+    const resumeData = localStorage.getItem("resumeData");
+    const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
+    if (resumeData && resumeTimestamp) {
+      const timeAgo = getTimeAgo(new Date(resumeTimestamp));
+      activities.push({ action: "Updated resume", time: timeAgo, icon: FileText });
+    }
+    
+    // Check goals
+    const goals = JSON.parse(localStorage.getItem("goals") || "[]");
+    const completedGoals = goals.filter((g: any) => g.status === "completed");
+    if (completedGoals.length > 0) {
+      activities.push({ action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`, time: "Recently", icon: CheckCircle2 });
+    }
+    
+    // Check bookmarked jobs
+    const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
+    if (bookmarkedJobs.length > 0) {
+      activities.push({ action: `Bookmarked ${bookmarkedJobs.length} job${bookmarkedJobs.length > 1 ? 's' : ''}`, time: "Recently", icon: Briefcase });
+    }
+
+    // Show placeholder if no activities
+    if (activities.length === 0) {
+      activities.push({ action: "Start by building your resume", time: "Get started", icon: FileText });
+      activities.push({ action: "Set your career goals", time: "Recommended", icon: CheckCircle2 });
+    }
+    
+    return activities.slice(0, 3); // Show max 3 activities
+  }, [refreshKey]);
+
+  // Helper function to calculate time ago
+  const getTimeAgo = (date: Date) => {
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMins / 60);
+    const diffDays = Math.floor(diffHours / 24);
+    
+    if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
+    if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+    if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+    return "Recently";
+  };
 
   return (
     <AppLayout>

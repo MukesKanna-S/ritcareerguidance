@@ -1,8 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, TrendingUp, BookOpen, Target, Loader2, RefreshCw } from "lucide-react";
+import { Sparkles, TrendingUp, BookOpen, Target, Loader2, RefreshCw, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -43,6 +44,7 @@ interface AIRecommendationsProps {
 }
 
 export default function AIRecommendations({ userProfile = {} }: AIRecommendationsProps) {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [activeType, setActiveType] = useState<RecommendationType>('jobs');
   const [recommendations, setRecommendations] = useState<any>(null);
@@ -121,6 +123,13 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
                 ))}
               </div>
             </div>
+            <Button 
+              className="w-full gap-2 mt-2"
+              onClick={() => navigate('/jobs')}
+            >
+              View Jobs
+              <ExternalLink className="h-4 w-4" />
+            </Button>
           </CardContent>
         </Card>
       ))}
@@ -153,6 +162,13 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
               <span className="font-medium text-foreground">Impact: </span>
               {path.impact}
             </p>
+            <Button 
+              className="w-full gap-2 mt-2"
+              onClick={() => navigate('/learning')}
+            >
+              Explore Learning
+              <ExternalLink className="h-4 w-4" />
+            </Button>
           </CardContent>
         </Card>
       ))}
@@ -189,6 +205,13 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
               <span className="font-medium text-foreground">Benefit: </span>
               {skill.benefit}
             </p>
+            <Button 
+              className="w-full gap-2 mt-2"
+              onClick={() => navigate('/skills')}
+            >
+              Develop Skills
+              <ExternalLink className="h-4 w-4" />
+            </Button>
           </CardContent>
         </Card>
       ))}

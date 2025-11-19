@@ -74,6 +74,8 @@ const Resume = () => {
       educations,
       skills,
     }));
+    // Store timestamp for activity tracking
+    localStorage.setItem("resumeUpdatedAt", new Date().toISOString());
   }, [personalInfo, experiences, educations, skills]);
 
   const handleDownload = () => {
