@@ -14,6 +14,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import AIRecommendations from "@/components/dashboard/AIRecommendations";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -185,6 +186,17 @@ const Dashboard = () => {
             </CardContent>
           </Card>
         </div>
+
+        {/* AI Recommendations Section */}
+        <AIRecommendations 
+          userProfile={{
+            name: userName,
+            skills: ['JavaScript', 'React', 'TypeScript', 'Node.js'],
+            experience: '2-3 years',
+            goals: ['Career growth', 'Learn new technologies', 'Increase salary'],
+            currentRole: 'Software Developer'
+          }}
+        />
       </div>
     </AppLayout>
   );
