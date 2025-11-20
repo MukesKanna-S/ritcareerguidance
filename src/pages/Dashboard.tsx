@@ -101,6 +101,20 @@ const Dashboard = () => {
     { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
   ];
 
+  // Helper function to calculate time ago (moved before useMemo)
+  const getTimeAgo = (date: Date) => {
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMins / 60);
+    const diffDays = Math.floor(diffHours / 24);
+    
+    if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
+    if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+    if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+    return "Recently";
+  };
+
   // Dynamic recent activity from localStorage
   const recentActivity = useMemo(() => {
     const activities: any[] = [];
@@ -134,20 +148,6 @@ const Dashboard = () => {
     
     return activities.slice(0, 3); // Show max 3 activities
   }, [refreshKey]);
-
-  // Helper function to calculate time ago
-  const getTimeAgo = (date: Date) => {
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMins / 60);
-    const diffDays = Math.floor(diffHours / 24);
-    
-    if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
-    if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
-    if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
-    return "Recently";
-  };
 
   return (
     <AppLayout>
