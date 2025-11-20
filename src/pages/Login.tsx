@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Mail, Lock, User } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -24,38 +25,25 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      // Check if user exists in localStorage or create demo session
-      const users = JSON.parse(localStorage.getItem("users") || "[]");
-      const user = users.find((u: any) => u.email === loginData.email);
-      
-      if (!user) {
-        toast.error("User not found. Please sign up first.");
-        setIsLoading(false);
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: loginData.email,
+        password: loginData.password,
+      });
+
+      if (error) {
+        toast.error(error.message);
         return;
       }
 
-      // Save user session
-      localStorage.setItem("isAuthenticated", "true");
-      localStorage.setItem("currentUserId", user.id);
-      localStorage.setItem("userEmail", loginData.email);
-      
-      // Load or create profile
-      let profileData = JSON.parse(localStorage.getItem(`profile_${user.id}`) || "null");
-      if (!profileData) {
-        const nameParts = user.name.split(" ");
-        profileData = {
-          firstName: nameParts[0] || "User",
-          lastName: nameParts.slice(1).join(" ") || "",
-          email: loginData.email,
-          phone: "",
-          bio: "",
-        };
-        localStorage.setItem(`profile_${user.id}`, JSON.stringify(profileData));
+      if (data.user) {
+        // Sync to localStorage for backward compatibility
+        localStorage.setItem("isAuthenticated", "true");
+        localStorage.setItem("currentUserId", data.user.id);
+        localStorage.setItem("userEmail", loginData.email);
+        
+        toast.success("Welcome back! 🎉");
+        navigate("/dashboard");
       }
-      localStorage.setItem("profileData", JSON.stringify(profileData));
-      
-      toast.success("Welcome back! 🎉");
-      navigate("/dashboard");
     } catch (error) {
       toast.error("Login failed. Please try again.");
     } finally {
@@ -79,56 +67,51 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      // Check if user already exists
-      const users = JSON.parse(localStorage.getItem("users") || "[]");
-      if (users.find((u: any) => u.email === signupData.email)) {
-        toast.error("User already exists. Please sign in.");
-        setIsLoading(false);
+      const { data, error } = await supabase.auth.signUp({
+        email: signupData.email,
+        password: signupData.password,
+        options: {
+          data: {
+            name: signupData.name,
+          },
+        },
+      });
+
+      if (error) {
+        toast.error(error.message);
         return;
       }
 
-      // Create new user
-      const newUser = {
-        id: Date.now().toString(),
-        name: signupData.name,
-        email: signupData.email,
-        createdAt: new Date().toISOString(),
-      };
-      
-      users.push(newUser);
-      localStorage.setItem("users", JSON.stringify(users));
-      
-      // Save user session
-      localStorage.setItem("isAuthenticated", "true");
-      localStorage.setItem("currentUserId", newUser.id);
-      localStorage.setItem("userEmail", signupData.email);
-      
-      // Create profile
-      const nameParts = signupData.name.split(" ");
-      const profileData = {
-        firstName: nameParts[0] || "User",
-        lastName: nameParts.slice(1).join(" ") || "",
-        email: signupData.email,
-        phone: "",
-        bio: "",
-      };
-      localStorage.setItem(`profile_${newUser.id}`, JSON.stringify(profileData));
-      localStorage.setItem("profileData", JSON.stringify(profileData));
-      
-      // Try to sync with backend API
-      try {
-        await fetch("/api/me", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(profileData),
-        });
-      } catch (error) {
-        console.error("Failed to sync with API:", error);
-        // Continue anyway
+      if (data.user) {
+        // Create user profile
+        const nameParts = signupData.name.split(" ");
+        const { error: profileError } = await supabase
+          .from('user_profiles')
+          .insert({
+            user_id: data.user.id,
+            first_name: nameParts[0] || "User",
+            last_name: nameParts.slice(1).join(" ") || "",
+          });
+
+        if (profileError) {
+          console.error('Profile creation error:', profileError);
+        }
+
+        // Sync to localStorage for backward compatibility
+        localStorage.setItem("isAuthenticated", "true");
+        localStorage.setItem("currentUserId", data.user.id);
+        localStorage.setItem("userEmail", signupData.email);
+        
+        const profileData = {
+          firstName: nameParts[0] || "User",
+          lastName: nameParts.slice(1).join(" ") || "",
+          email: signupData.email,
+        };
+        localStorage.setItem("profileData", JSON.stringify(profileData));
+
+        toast.success("Account created successfully! 🎉");
+        navigate("/onboarding");
       }
-      
-      toast.success("Account created successfully! 🎉");
-      navigate("/onboarding");
     } catch (error) {
       toast.error("Signup failed. Please try again.");
     } finally {
