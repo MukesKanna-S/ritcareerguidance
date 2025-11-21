@@ -1,13 +1,15 @@
+"use client"
+
 import { useMemo, useEffect, useState } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
 import { Progress } from "@/src/components/ui/progress";
-import { 
-  FileText, 
-  Mail, 
-  Briefcase, 
-  MessageSquare, 
+import {
+  FileText,
+  Mail,
+  Briefcase,
+  MessageSquare,
   TrendingUp,
   Clock,
   CheckCircle2,
@@ -17,16 +19,71 @@ import { useRouter } from "next/navigation";
 import AIRecommendations from "@/src/components/dashboard/AIRecommendations";
 
 const Dashboard = () => {
-  const navigate = useRouter();
+  const router = useRouter();
   const [refreshKey, setRefreshKey] = useState(0);
+  const [userName, setUserName] = useState("User");
+
+  // Helper function for time ago
+  const getTimeAgo = (date: Date) => {
+    const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000);
+    let interval = seconds / 31536000;
+    if (interval > 1) return Math.floor(interval) + " years ago";
+    interval = seconds / 2592000;
+    if (interval > 1) return Math.floor(interval) + " months ago";
+    interval = seconds / 86400;
+    if (interval > 1) return Math.floor(interval) + " days ago";
+    interval = seconds / 3600;
+    if (interval > 1) return Math.floor(interval) + " hours ago";
+    interval = seconds / 60;
+    if (interval > 1) return Math.floor(interval) + " minutes ago";
+    return Math.floor(seconds) + " seconds ago";
+  };
+
+  const handleProfileUpdate = () => {
+    setRefreshKey(prev => prev + 1);
+  };
+
+  // Effect for initial load and subscriptions
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      // Set username
+      const profileData = localStorage.getItem("profileData");
+      if (profileData) {
+        try {
+          const profile = JSON.parse(profileData);
+          setUserName(profile.name || "User");
+        } catch (e) {
+          console.error("Error parsing profile data", e);
+        }
+      }
+
+      // Listen for storage events (from other tabs)
+      window.addEventListener("storage", handleProfileUpdate);
+      // Listen for custom events (from same tab)
+      window.addEventListener("profileUpdated", handleProfileUpdate);
+
+      // Also check periodically
+      const interval = setInterval(() => {
+        setRefreshKey(prev => prev + 1);
+      }, 2000);
+
+      return () => {
+        window.removeEventListener("storage", handleProfileUpdate);
+        window.removeEventListener("profileUpdated", handleProfileUpdate);
+        clearInterval(interval);
+      };
+    }
+  }, []);
 
   // Calculate dynamic stats from localStorage - updates on refreshKey change
   const stats = useMemo(() => {
+    if (typeof window === 'undefined') return { profileCompletion: 0, applicationsSent: 0, interviewReady: 0, activeGoals: 0, completedGoals: 0 };
+
     const resumeData = localStorage.getItem("resumeData");
     const profileData = localStorage.getItem("profileData");
     const goals = JSON.parse(localStorage.getItem("goals") || "[]");
     const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
-    
+
     const activeGoals = goals.filter((g: any) => g.status === "in-progress").length;
     const completedGoals = goals.filter((g: any) => g.status === "completed").length;
     const avgGoalProgress = activeGoals > 0
@@ -37,12 +94,16 @@ const Dashboard = () => {
     let profileCompletion = 20; // Base score
     if (resumeData) profileCompletion += 30;
     if (profileData) {
-      const profile = JSON.parse(profileData);
-      if (profile.firstName) profileCompletion += 10;
-      if (profile.email) profileCompletion += 10;
-      if (profile.phone) profileCompletion += 10;
-      if (profile.location) profileCompletion += 10;
-      if (profile.linkedin) profileCompletion += 10;
+      try {
+        const profile = JSON.parse(profileData);
+        if (profile.firstName) profileCompletion += 10;
+        if (profile.email) profileCompletion += 10;
+        if (profile.phone) profileCompletion += 10;
+        if (profile.location) profileCompletion += 10;
+        if (profile.linkedin) profileCompletion += 10;
+      } catch (e) {
+        console.error("Error parsing profile data for stats", e);
+      }
     }
 
     const applicationsSent = bookmarkedJobs.length;
@@ -53,46 +114,9 @@ const Dashboard = () => {
       applicationsSent,
       interviewReady,
       activeGoals,
-      completedGoals,
+      completedGoals
     };
   }, [refreshKey]);
-
-  // Get user name from localStorage - updates when profile changes
-  const userName = useMemo(() => {
-    try {
-      const profileData = localStorage.getItem("profileData");
-      if (profileData) {
-        const profile = JSON.parse(profileData);
-        return profile.firstName || profile.name?.split(" ")[0] || "User";
-      }
-    } catch (e) {
-      // Ignore errors
-    }
-    return "User";
-  }, [refreshKey]);
-
-  // Listen for profile updates
-  useEffect(() => {
-    const handleProfileUpdate = () => {
-      setRefreshKey(prev => prev + 1);
-    };
-    
-    // Listen for storage events (from other tabs)
-    window.addEventListener("storage", handleProfileUpdate);
-    // Listen for custom events (from same tab)
-    window.addEventListener("profileUpdated", handleProfileUpdate);
-    
-    // Also check periodically
-    const interval = setInterval(() => {
-      setRefreshKey(prev => prev + 1);
-    }, 2000);
-    
-    return () => {
-      window.removeEventListener("storage", handleProfileUpdate);
-      window.removeEventListener("profileUpdated", handleProfileUpdate);
-      clearInterval(interval);
-    };
-  }, []);
 
   const quickActions = [
     { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
@@ -103,8 +127,10 @@ const Dashboard = () => {
 
   // Dynamic recent activity from localStorage
   const recentActivity = useMemo(() => {
+    if (typeof window === 'undefined') return [];
+
     const activities: any[] = [];
-    
+
     // Check resume updates
     const resumeData = localStorage.getItem("resumeData");
     const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
@@ -112,14 +138,14 @@ const Dashboard = () => {
       const timeAgo = getTimeAgo(new Date(resumeTimestamp));
       activities.push({ action: "Updated resume", time: timeAgo, icon: FileText });
     }
-    
+
     // Check goals
     const goals = JSON.parse(localStorage.getItem("goals") || "[]");
     const completedGoals = goals.filter((g: any) => g.status === "completed");
     if (completedGoals.length > 0) {
       activities.push({ action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`, time: "Recently", icon: CheckCircle2 });
     }
-    
+
     // Check bookmarked jobs
     const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
     if (bookmarkedJobs.length > 0) {
@@ -131,23 +157,9 @@ const Dashboard = () => {
       activities.push({ action: "Start by building your resume", time: "Get started", icon: FileText });
       activities.push({ action: "Set your career goals", time: "Recommended", icon: CheckCircle2 });
     }
-    
+
     return activities.slice(0, 3); // Show max 3 activities
   }, [refreshKey]);
-
-  // Helper function to calculate time ago
-  const getTimeAgo = (date: Date) => {
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMins / 60);
-    const diffDays = Math.floor(diffHours / 24);
-    
-    if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
-    if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
-    if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
-    return "Recently";
-  };
 
   return (
     <AppLayout>
@@ -242,7 +254,7 @@ const Dashboard = () => {
         </div>
 
         {/* AI Recommendations Section */}
-        <AIRecommendations 
+        <AIRecommendations
           userProfile={{
             name: userName,
             skills: ['JavaScript', 'React', 'TypeScript', 'Node.js'],

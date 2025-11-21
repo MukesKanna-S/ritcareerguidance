@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { formatSalaryRange, INDIAN_COMPANIES, INDIAN_CITIES } from "@/src/lib/india-localization";
 
 type Job = {
-  id: number;
+  id: string;
   title: string;
   company: string;
   location: string;
@@ -24,87 +24,37 @@ type Job = {
 };
 
 const Jobs = () => {
-  const [jobs, setJobs] = useState<Job[]>([
-    {
-      id: 1,
-      title: "Senior Software Engineer",
-      company: "TCS",
-      location: "Bangalore",
-      type: "Full-time",
-      salary: formatSalaryRange(1200000, 1800000),
-      posted: "2 days ago",
-      match: 95,
-      tags: ["React", "Node.js", "AWS"],
-      description: "TCS is looking for a Senior Software Engineer to join our team. You will work on cutting-edge projects using React, Node.js, and AWS. This role requires 5+ years of experience and strong problem-solving skills. Experience with Indian market and clients preferred.",
-    },
-    {
-      id: 2,
-      title: "Full Stack Developer",
-      company: "Infosys",
-      location: "Hyderabad",
-      type: "Full-time",
-      salary: formatSalaryRange(1000000, 1500000),
-      posted: "1 week ago",
-      match: 90,
-      tags: ["JavaScript", "Python", "Docker"],
-      description: "Join Infosys as a Full Stack Developer. You will build scalable applications using JavaScript and Python, with experience in Docker and containerization. Work on projects for global clients with focus on Indian market.",
-    },
-    {
-      id: 3,
-      title: "Frontend Engineer",
-      company: "Flipkart",
-      location: "Bangalore",
-      type: "Full-time",
-      salary: formatSalaryRange(1500000, 2200000),
-      posted: "3 days ago",
-      match: 88,
-      tags: ["React", "TypeScript", "CSS"],
-      description: "Flipkart is seeking a Frontend Engineer with expertise in React, TypeScript, and modern CSS. You will work on user-facing features for millions of Indian users. Experience with e-commerce platforms preferred.",
-    },
-    {
-      id: 4,
-      title: "Backend Developer",
-      company: "Paytm",
-      location: "Noida",
-      type: "Full-time",
-      salary: formatSalaryRange(1300000, 1900000),
-      posted: "5 days ago",
-      match: 85,
-      tags: ["Java", "Spring", "Kubernetes"],
-      description: "Paytm is hiring a Backend Developer. Experience with Java, Spring framework, and Kubernetes is required. You will work on high-scale distributed systems handling millions of transactions.",
-    },
-    {
-      id: 5,
-      title: "Data Scientist",
-      company: "Zomato",
-      location: "Gurgaon",
-      type: "Full-time",
-      salary: formatSalaryRange(1400000, 2000000),
-      posted: "1 day ago",
-      match: 92,
-      tags: ["Python", "ML", "Data Science"],
-      description: "Zomato is looking for a Data Scientist to join our analytics team. You will work on ML models for recommendation systems, demand forecasting, and customer insights for the Indian market.",
-    },
-    {
-      id: 6,
-      title: "DevOps Engineer",
-      company: "Wipro",
-      location: "Pune",
-      type: "Full-time",
-      salary: formatSalaryRange(1100000, 1600000),
-      posted: "4 days ago",
-      match: 87,
-      tags: ["Docker", "Kubernetes", "AWS", "CI/CD"],
-      description: "Wipro is seeking a DevOps Engineer to manage cloud infrastructure and CI/CD pipelines. Experience with AWS, Docker, and Kubernetes required. Work with global teams on enterprise solutions.",
-    },
-  ]);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [locationFilter, setLocationFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [bookmarkedJobs, setBookmarkedJobs] = useState<Set<number>>(new Set());
+  const [bookmarkedJobs, setBookmarkedJobs] = useState<Set<string>>(new Set());
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  // Fetch jobs from API
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await fetch('/api/jobs');
+        if (response.ok) {
+          const data = await response.json();
+          setJobs(data);
+        } else {
+          toast.error("Failed to load jobs");
+        }
+      } catch (error) {
+        console.error("Error loading jobs:", error);
+        toast.error("Error loading jobs");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
 
   // Load bookmarks from localStorage
   useEffect(() => {
@@ -119,18 +69,24 @@ const Jobs = () => {
     localStorage.setItem("bookmarkedJobs", JSON.stringify(Array.from(bookmarkedJobs)));
   }, [bookmarkedJobs]);
 
-  const toggleBookmark = (jobId: number) => {
-    setBookmarkedJobs((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(jobId)) {
+  const toggleBookmark = (jobId: string) => {
+    const isBookmarked = bookmarkedJobs.has(jobId);
+
+    if (isBookmarked) {
+      toast.success("Job removed from bookmarks");
+      setBookmarkedJobs((prev) => {
+        const newSet = new Set(prev);
         newSet.delete(jobId);
-        toast.success("Job removed from bookmarks");
-      } else {
+        return newSet;
+      });
+    } else {
+      toast.success("Job bookmarked");
+      setBookmarkedJobs((prev) => {
+        const newSet = new Set(prev);
         newSet.add(jobId);
-        toast.success("Job bookmarked");
-      }
-      return newSet;
-    });
+        return newSet;
+      });
+    }
   };
 
   const handleApply = async (job: Job) => {
@@ -142,7 +98,7 @@ const Jobs = () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ jobId: job.id.toString() }),
         });
-        
+
         if (response.ok) {
           const data = await response.json();
           toast.success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
@@ -166,11 +122,11 @@ const Jobs = () => {
 
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
-      const matchesSearch = 
+      const matchesSearch =
         job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         job.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
         job.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-      
+
       const matchesLocation = locationFilter === "all" || job.location.includes(locationFilter);
       const matchesType = typeFilter === "all" || job.type === typeFilter;
 
@@ -201,8 +157,8 @@ const Jobs = () => {
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input 
-                    placeholder="Search by title, company, or skill" 
+                  <Input
+                    placeholder="Search by title, company, or skill"
                     className="pl-10"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -266,8 +222,8 @@ const Jobs = () => {
                       </div>
                       <CardDescription className="text-base">{job.company}</CardDescription>
                     </div>
-                    <Button 
-                      variant="ghost" 
+                    <Button
+                      variant="ghost"
                       size="icon"
                       onClick={() => toggleBookmark(job.id)}
                     >

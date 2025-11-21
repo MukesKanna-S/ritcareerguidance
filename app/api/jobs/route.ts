@@ -1,106 +1,49 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getCurrentUser } from '@/lib/auth'
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
 
-/**
- * GET /api/jobs - List jobs with filters
- */
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    const searchParams = request.nextUrl.searchParams
-    const search = searchParams.get('search') || ''
-    const location = searchParams.get('location') || ''
-    const type = searchParams.get('type') || ''
-    const tags = searchParams.get('tags')?.split(',') || []
-
-    const where: any = {
-      isActive: true,
-    }
-
-    if (search) {
-      where.OR = [
-        { title: { contains: search, mode: 'insensitive' } },
-        { company: { contains: search, mode: 'insensitive' } },
-        { description: { contains: search, mode: 'insensitive' } },
-      ]
-    }
-
-    if (location) {
-      where.location = { contains: location, mode: 'insensitive' }
-    }
-
-    if (type) {
-      where.type = type
-    }
-
-    if (tags.length > 0) {
-      where.tags = { hasSome: tags }
-    }
-
     const jobs = await prisma.job.findMany({
-      where,
-      orderBy: { postedAt: 'desc' },
-      take: 50,
-    })
-
-    return NextResponse.json({ jobs })
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 500 }
-    )
-  }
-}
-
-/**
- * POST /api/jobs/bookmark - Bookmark a job
- */
-export async function POST(request: NextRequest) {
-  try {
-    const user = await getCurrentUser()
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const body = await request.json()
-    const { jobId } = body
-
-    if (!jobId) {
-      return NextResponse.json({ error: 'jobId required' }, { status: 400 })
-    }
-
-    // Check if already bookmarked
-    const existing = await prisma.jobBookmark.findUnique({
       where: {
-        userId_jobId: {
-          userId: user.id,
-          jobId,
-        },
+        isActive: true,
       },
-    })
-
-    if (existing) {
-      // Unbookmark
-      await prisma.jobBookmark.delete({
-        where: { id: existing.id },
-      })
-      return NextResponse.json({ bookmarked: false })
-    }
-
-    // Bookmark
-    await prisma.jobBookmark.create({
-      data: {
-        userId: user.id,
-        jobId,
+      orderBy: {
+        postedAt: 'desc',
       },
-    })
+    });
 
-    return NextResponse.json({ bookmarked: true })
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 500 }
-    )
+    // Transform data to match frontend expectations if needed
+    // But since we seeded based on frontend data, it should be close.
+    // We might need to format the salary range string.
+
+    const formattedJobs = jobs.map(job => ({
+      id: job.id, // This is now a string (CUID)
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      type: job.type,
+      salary: job.salaryMin && job.salaryMax
+        ? `₹${(job.salaryMin / 100000).toFixed(1)}L - ₹${(job.salaryMax / 100000).toFixed(1)}L`
+        : "Competitive",
+      posted: getTimeAgo(job.postedAt),
+      match: Math.floor(Math.random() * (98 - 85 + 1) + 85), // Simulate match score for now
+      tags: job.tags,
+      description: job.description,
+    }));
+
+    return NextResponse.json(formattedJobs);
+  } catch (error) {
+    console.error('Error fetching jobs:', error);
+    return NextResponse.json({ error: 'Failed to fetch jobs' }, { status: 500 });
   }
 }
 
+function getTimeAgo(date: Date) {
+  const now = new Date();
+  const diffMs = now.getTime() - new Date(date).getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) return "Today";
+  if (diffDays === 1) return "1 day ago";
+  return `${diffDays} days ago`;
+}
