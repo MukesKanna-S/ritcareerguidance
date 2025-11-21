@@ -2125,62 +2125,94 @@ const Jobs = ()=>{
         };
         fetchJobs();
     }, []);
-    // Load bookmarks from localStorage
+    // Fetch bookmarks from API
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        const saved = localStorage.getItem("bookmarkedJobs");
-        if (saved) {
-            setBookmarkedJobs(new Set(JSON.parse(saved)));
-        }
+        const fetchBookmarks = async ()=>{
+            try {
+                const response = await fetch('/api/bookmarks');
+                if (response.ok) {
+                    const data = await response.json();
+                    setBookmarkedJobs(new Set(data));
+                }
+            } catch (error) {
+                console.error("Error loading bookmarks:", error);
+            }
+        };
+        fetchBookmarks();
     }, []);
-    // Save bookmarks to localStorage
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        localStorage.setItem("bookmarkedJobs", JSON.stringify(Array.from(bookmarkedJobs)));
-    }, [
-        bookmarkedJobs
-    ]);
-    const toggleBookmark = (jobId)=>{
+    const toggleBookmark = async (jobId)=>{
         const isBookmarked = bookmarkedJobs.has(jobId);
-        if (isBookmarked) {
-            __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success("Job removed from bookmarks");
-            setBookmarkedJobs((prev)=>{
-                const newSet = new Set(prev);
+        // Optimistic update
+        setBookmarkedJobs((prev)=>{
+            const newSet = new Set(prev);
+            if (isBookmarked) {
                 newSet.delete(jobId);
-                return newSet;
+            } else {
+                newSet.add(jobId);
+            }
+            return newSet;
+        });
+        try {
+            const response = await fetch('/api/bookmarks', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    jobId
+                })
             });
-        } else {
-            __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success("Job bookmarked");
+            if (response.ok) {
+                const data = await response.json();
+                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success(data.message);
+            } else {
+                // Revert on failure
+                setBookmarkedJobs((prev)=>{
+                    const newSet = new Set(prev);
+                    if (isBookmarked) {
+                        newSet.add(jobId);
+                    } else {
+                        newSet.delete(jobId);
+                    }
+                    return newSet;
+                });
+                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error("Failed to update bookmark");
+            }
+        } catch (error) {
+            console.error("Error toggling bookmark:", error);
+            // Revert on error
             setBookmarkedJobs((prev)=>{
                 const newSet = new Set(prev);
-                newSet.add(jobId);
+                if (isBookmarked) {
+                    newSet.add(jobId);
+                } else {
+                    newSet.delete(jobId);
+                }
                 return newSet;
             });
+            __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error("Failed to update bookmark");
         }
     };
     const handleApply = async (job)=>{
         try {
-            // Sync with API
-            try {
-                const response = await fetch("/api/apply", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        jobId: job.id.toString()
-                    })
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
-                } else {
-                    const error = await response.json();
-                    __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(error.error || "Failed to submit application");
-                }
-            } catch (error) {
-                console.error("Failed to sync application:", error);
-                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success(`Application saved locally for ${job.title} at ${job.company}!`);
+            const response = await fetch("/api/apply", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    jobId: job.id
+                })
+            });
+            if (response.ok) {
+                const data = await response.json();
+                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
+            } else {
+                const error = await response.json();
+                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error(error.error || "Failed to submit application");
             }
         } catch (error) {
+            console.error("Failed to submit application:", error);
             __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error("Failed to submit application. Please try again.");
         }
     };
@@ -2223,7 +2255,7 @@ const Jobs = ()=>{
                             children: "Job Recommendations"
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                            lineNumber: 150,
+                            lineNumber: 182,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2231,13 +2263,13 @@ const Jobs = ()=>{
                             children: "Personalized opportunities based on your profile"
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                            lineNumber: 151,
+                            lineNumber: 183,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                    lineNumber: 149,
+                    lineNumber: 181,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -2255,7 +2287,7 @@ const Jobs = ()=>{
                                                 className: "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 159,
+                                                lineNumber: 191,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -2265,18 +2297,18 @@ const Jobs = ()=>{
                                                 onChange: (e)=>setSearchQuery(e.target.value)
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 160,
+                                                lineNumber: 192,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 158,
+                                        lineNumber: 190,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                    lineNumber: 157,
+                                    lineNumber: 189,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2293,20 +2325,20 @@ const Jobs = ()=>{
                                                             className: "h-4 w-4 mr-2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 171,
+                                                            lineNumber: 203,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {
                                                             placeholder: "Location"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 172,
+                                                            lineNumber: 204,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 170,
+                                                    lineNumber: 202,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2316,7 +2348,7 @@ const Jobs = ()=>{
                                                             children: "All Locations"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 175,
+                                                            lineNumber: 207,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         uniqueLocations.map((loc)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2324,19 +2356,19 @@ const Jobs = ()=>{
                                                                 children: loc
                                                             }, loc, false, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                                lineNumber: 177,
+                                                                lineNumber: 209,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 174,
+                                                    lineNumber: 206,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                            lineNumber: 169,
+                                            lineNumber: 201,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -2349,12 +2381,12 @@ const Jobs = ()=>{
                                                         placeholder: "Job Type"
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 183,
+                                                        lineNumber: 215,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 182,
+                                                    lineNumber: 214,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2364,7 +2396,7 @@ const Jobs = ()=>{
                                                             children: "All Types"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 186,
+                                                            lineNumber: 218,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         uniqueTypes.map((type)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2372,41 +2404,41 @@ const Jobs = ()=>{
                                                                 children: type
                                                             }, type, false, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                                lineNumber: 188,
+                                                                lineNumber: 220,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 185,
+                                                    lineNumber: 217,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                            lineNumber: 181,
+                                            lineNumber: 213,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                    lineNumber: 168,
+                                    lineNumber: 200,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                            lineNumber: 156,
+                            lineNumber: 188,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                        lineNumber: 155,
+                        lineNumber: 187,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                    lineNumber: 154,
+                    lineNumber: 186,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2417,12 +2449,12 @@ const Jobs = ()=>{
                             children: "No jobs found matching your criteria. Try adjusting your filters."
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                            lineNumber: 200,
+                            lineNumber: 232,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                        lineNumber: 199,
+                        lineNumber: 231,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0)) : filteredJobs.map((job)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
                             className: "hover:shadow-lg transition-all duration-300",
@@ -2442,7 +2474,7 @@ const Jobs = ()=>{
                                                                 children: job.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                                lineNumber: 211,
+                                                                lineNumber: 243,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2454,13 +2486,13 @@ const Jobs = ()=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                                lineNumber: 212,
+                                                                lineNumber: 244,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 210,
+                                                        lineNumber: 242,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -2468,13 +2500,13 @@ const Jobs = ()=>{
                                                         children: job.company
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 223,
+                                                        lineNumber: 255,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 209,
+                                                lineNumber: 241,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2485,29 +2517,29 @@ const Jobs = ()=>{
                                                     className: "h-5 w-5 text-primary fill-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 231,
+                                                    lineNumber: 263,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bookmark$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Bookmark$3e$__["Bookmark"], {
                                                     className: "h-5 w-5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 233,
+                                                    lineNumber: 265,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 225,
+                                                lineNumber: 257,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 208,
+                                        lineNumber: 240,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                    lineNumber: 207,
+                                    lineNumber: 239,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2523,14 +2555,14 @@ const Jobs = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 241,
+                                                            lineNumber: 273,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         job.location
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 240,
+                                                    lineNumber: 272,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2540,14 +2572,14 @@ const Jobs = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 245,
+                                                            lineNumber: 277,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         job.type
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 244,
+                                                    lineNumber: 276,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2557,14 +2589,14 @@ const Jobs = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 249,
+                                                            lineNumber: 281,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         job.salary
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 248,
+                                                    lineNumber: 280,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2574,20 +2606,20 @@ const Jobs = ()=>{
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                            lineNumber: 253,
+                                                            lineNumber: 285,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         job.posted
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 252,
+                                                    lineNumber: 284,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                            lineNumber: 239,
+                                            lineNumber: 271,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2597,12 +2629,12 @@ const Jobs = ()=>{
                                                     children: tag
                                                 }, tag, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 259,
+                                                    lineNumber: 291,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                            lineNumber: 257,
+                                            lineNumber: 289,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2614,7 +2646,7 @@ const Jobs = ()=>{
                                                     children: "Apply Now"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 265,
+                                                    lineNumber: 297,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2624,30 +2656,30 @@ const Jobs = ()=>{
                                                     children: "View Details"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                    lineNumber: 266,
+                                                    lineNumber: 298,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                            lineNumber: 264,
+                                            lineNumber: 296,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                    lineNumber: 238,
+                                    lineNumber: 270,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, job.id, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                            lineNumber: 206,
+                            lineNumber: 238,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)))
                 }, void 0, false, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                    lineNumber: 197,
+                    lineNumber: 229,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -2662,7 +2694,7 @@ const Jobs = ()=>{
                                         children: selectedJob?.title
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 279,
+                                        lineNumber: 311,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogDescription"], {
@@ -2673,13 +2705,13 @@ const Jobs = ()=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 312,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                lineNumber: 278,
+                                lineNumber: 310,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2692,12 +2724,12 @@ const Jobs = ()=>{
                                                 children: tag
                                             }, tag, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 285,
+                                                lineNumber: 317,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 283,
+                                        lineNumber: 315,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2708,7 +2740,7 @@ const Jobs = ()=>{
                                                 children: "Job Description"
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 289,
+                                                lineNumber: 321,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2716,13 +2748,13 @@ const Jobs = ()=>{
                                                 children: selectedJob?.description || "No description available."
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 290,
+                                                lineNumber: 322,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 288,
+                                        lineNumber: 320,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2735,7 +2767,7 @@ const Jobs = ()=>{
                                                         children: "Location:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 296,
+                                                        lineNumber: 328,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -2743,7 +2775,7 @@ const Jobs = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 295,
+                                                lineNumber: 327,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2753,7 +2785,7 @@ const Jobs = ()=>{
                                                         children: "Type:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 299,
+                                                        lineNumber: 331,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -2761,7 +2793,7 @@ const Jobs = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 298,
+                                                lineNumber: 330,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2771,7 +2803,7 @@ const Jobs = ()=>{
                                                         children: "Salary:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 302,
+                                                        lineNumber: 334,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -2779,7 +2811,7 @@ const Jobs = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 301,
+                                                lineNumber: 333,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2789,7 +2821,7 @@ const Jobs = ()=>{
                                                         children: "Match:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                        lineNumber: 305,
+                                                        lineNumber: 337,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -2798,19 +2830,19 @@ const Jobs = ()=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                                lineNumber: 304,
+                                                lineNumber: 336,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 294,
+                                        lineNumber: 326,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                lineNumber: 282,
+                                lineNumber: 314,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -2821,7 +2853,7 @@ const Jobs = ()=>{
                                         children: "Close"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 310,
+                                        lineNumber: 342,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2834,35 +2866,35 @@ const Jobs = ()=>{
                                         children: "Apply Now"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                        lineNumber: 311,
+                                        lineNumber: 343,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                                lineNumber: 309,
+                                lineNumber: 341,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                        lineNumber: 277,
+                        lineNumber: 309,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-                    lineNumber: 276,
+                    lineNumber: 308,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-            lineNumber: 148,
+            lineNumber: 180,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/ritcareerguidance/src/components-pages/Jobs.tsx",
-        lineNumber: 147,
+        lineNumber: 179,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

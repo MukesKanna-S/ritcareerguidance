@@ -56,61 +56,93 @@ const Jobs = () => {
     fetchJobs();
   }, []);
 
-  // Load bookmarks from localStorage
+  // Fetch bookmarks from API
   useEffect(() => {
-    const saved = localStorage.getItem("bookmarkedJobs");
-    if (saved) {
-      setBookmarkedJobs(new Set(JSON.parse(saved)));
-    }
+    const fetchBookmarks = async () => {
+      try {
+        const response = await fetch('/api/bookmarks');
+        if (response.ok) {
+          const data = await response.json();
+          setBookmarkedJobs(new Set(data));
+        }
+      } catch (error) {
+        console.error("Error loading bookmarks:", error);
+      }
+    };
+
+    fetchBookmarks();
   }, []);
 
-  // Save bookmarks to localStorage
-  useEffect(() => {
-    localStorage.setItem("bookmarkedJobs", JSON.stringify(Array.from(bookmarkedJobs)));
-  }, [bookmarkedJobs]);
-
-  const toggleBookmark = (jobId: string) => {
+  const toggleBookmark = async (jobId: string) => {
     const isBookmarked = bookmarkedJobs.has(jobId);
 
-    if (isBookmarked) {
-      toast.success("Job removed from bookmarks");
-      setBookmarkedJobs((prev) => {
-        const newSet = new Set(prev);
+    // Optimistic update
+    setBookmarkedJobs((prev) => {
+      const newSet = new Set(prev);
+      if (isBookmarked) {
         newSet.delete(jobId);
-        return newSet;
+      } else {
+        newSet.add(jobId);
+      }
+      return newSet;
+    });
+
+    try {
+      const response = await fetch('/api/bookmarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jobId }),
       });
-    } else {
-      toast.success("Job bookmarked");
+
+      if (response.ok) {
+        const data = await response.json();
+        toast.success(data.message);
+      } else {
+        // Revert on failure
+        setBookmarkedJobs((prev) => {
+          const newSet = new Set(prev);
+          if (isBookmarked) {
+            newSet.add(jobId);
+          } else {
+            newSet.delete(jobId);
+          }
+          return newSet;
+        });
+        toast.error("Failed to update bookmark");
+      }
+    } catch (error) {
+      console.error("Error toggling bookmark:", error);
+      // Revert on error
       setBookmarkedJobs((prev) => {
         const newSet = new Set(prev);
-        newSet.add(jobId);
+        if (isBookmarked) {
+          newSet.add(jobId);
+        } else {
+          newSet.delete(jobId);
+        }
         return newSet;
       });
+      toast.error("Failed to update bookmark");
     }
   };
 
   const handleApply = async (job: Job) => {
     try {
-      // Sync with API
-      try {
-        const response = await fetch("/api/apply", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jobId: job.id.toString() }),
-        });
+      const response = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobId: job.id }),
+      });
 
-        if (response.ok) {
-          const data = await response.json();
-          toast.success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
-        } else {
-          const error = await response.json();
-          toast.error(error.error || "Failed to submit application");
-        }
-      } catch (error) {
-        console.error("Failed to sync application:", error);
-        toast.success(`Application saved locally for ${job.title} at ${job.company}!`);
+      if (response.ok) {
+        const data = await response.json();
+        toast.success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
+      } else {
+        const error = await response.json();
+        toast.error(error.error || "Failed to submit application");
       }
     } catch (error) {
+      console.error("Failed to submit application:", error);
       toast.error("Failed to submit application. Please try again.");
     }
   };

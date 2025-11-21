@@ -75,7 +75,7 @@ async function main() {
   console.log('Start seeding ...');
 
   // Clear existing jobs to avoid duplicates if re-running
-  // await prisma.job.deleteMany(); 
+  await prisma.job.deleteMany();
 
   for (const job of jobs) {
     const createdJob = await prisma.job.create({
