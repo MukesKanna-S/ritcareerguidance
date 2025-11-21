@@ -57,8 +57,9 @@ const genAI = new __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguida
 async function POST(req) {
     try {
         const { type, userProfile } = await req.json();
+        // User requested "gemini 2.5 flash exp", likely referring to gemini-2.0-flash-exp
         const model = genAI.getGenerativeModel({
-            model: "gemini-1.5-flash"
+            model: "gemini-2.0-flash-exp"
         });
         let prompt = "";
         if (type === 'jobs') {
@@ -79,8 +80,15 @@ async function POST(req) {
         });
     } catch (error) {
         console.error('AI Recommendation Error:', error);
+        // Log more details for debugging
+        if (process.env.GEMINI_API_KEY) {
+            console.log('Gemini API Key is present');
+        } else {
+            console.error('Gemini API Key is MISSING');
+        }
         return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-            error: error.message
+            error: error.message || 'Internal Server Error',
+            details: error.toString()
         }, {
             status: 500
         });

@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useEffect, useMemo } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
@@ -127,7 +129,7 @@ export default function Goals() {
       if (saved) {
         setGoals(JSON.parse(saved));
       }
-      
+
       // Try to load from API
       try {
         const response = await fetch("/api/goals");
@@ -157,7 +159,7 @@ export default function Goals() {
         // Continue with localStorage data
       }
     };
-    
+
     loadGoals();
   }, []);
 
@@ -190,21 +192,97 @@ export default function Goals() {
     toast.success("Progress updated!");
   };
 
-  const toggleMilestone = (goalId: number, milestoneIndex: number) => {
+  const toggleMilestone = async (goalId: number, milestoneIndex: number) => {
+    const goal = goals.find(g => g.id === goalId);
+    if (!goal) return;
+
+    const milestone = goal.milestones[milestoneIndex];
+    const newDoneState = !milestone.done;
+
+    // Optimistically update UI
     setGoals((prev) =>
-      prev.map((goal) => {
-        if (goal.id === goalId) {
-          const updatedMilestones = [...goal.milestones];
+      prev.map((g) => {
+        if (g.id === goalId) {
+          const updatedMilestones = [...g.milestones];
           updatedMilestones[milestoneIndex] = {
             ...updatedMilestones[milestoneIndex],
-            done: !updatedMilestones[milestoneIndex].done,
+            done: newDoneState,
           };
-          return { ...goal, milestones: updatedMilestones };
+          return { ...g, milestones: updatedMilestones };
         }
-        return goal;
+        return g;
       })
     );
-    setTimeout(() => updateProgress(goalId), 100);
+
+    // Sync with API
+    try {
+      const response = await fetch(`/api/goals/${goalId}/milestones`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          milestoneIndex: milestoneIndex,
+          done: newDoneState,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Update goal with server response (includes recalculated progress)
+        if (data.goal) {
+          setGoals((prev) =>
+            prev.map((g) =>
+              g.id === goalId
+                ? {
+                  ...g,
+                  progress: data.goal.progress,
+                  status: data.goal.status,
+                  milestones: data.goal.milestones?.map((m: any) => ({
+                    name: m.name,
+                    done: m.done,
+                  })) || g.milestones,
+                }
+                : g
+            )
+          );
+        } else {
+          // Fallback: recalculate progress locally
+          setTimeout(() => updateProgress(goalId), 100);
+        }
+      } else {
+        // Revert on error
+        setGoals((prev) =>
+          prev.map((g) => {
+            if (g.id === goalId) {
+              const revertedMilestones = [...g.milestones];
+              revertedMilestones[milestoneIndex] = {
+                ...revertedMilestones[milestoneIndex],
+                done: !newDoneState,
+              };
+              return { ...g, milestones: revertedMilestones };
+            }
+            return g;
+          })
+        );
+        toast.error("Failed to update milestone");
+      }
+    } catch (error) {
+      console.error("Failed to sync milestone:", error);
+      // Revert on error
+      setGoals((prev) =>
+        prev.map((g) => {
+          if (g.id === goalId) {
+            const revertedMilestones = [...g.milestones];
+            revertedMilestones[milestoneIndex] = {
+              ...revertedMilestones[milestoneIndex],
+              done: !newDoneState,
+            };
+            return { ...g, milestones: revertedMilestones };
+          }
+          return g;
+        })
+      );
+      toast.error("Failed to update milestone");
+    }
   };
 
   const handleOpenDialog = (goal?: Goal) => {
@@ -255,13 +333,13 @@ export default function Goals() {
           ...formData,
           milestones: milestones,
         };
-        
+
         setGoals((prev) =>
           prev.map((goal) =>
             goal.id === editingGoal.id ? updatedGoal : goal
           )
         );
-        
+
         // Sync with API
         try {
           await fetch(`/api/goals/${editingGoal.id}`, {
@@ -282,7 +360,7 @@ export default function Goals() {
         } catch (error) {
           console.error("Failed to sync goal:", error);
         }
-        
+
         toast.success("Goal updated! ✅");
       } else {
         // Create new goal
@@ -293,9 +371,9 @@ export default function Goals() {
           status: "in-progress",
           milestones: milestones,
         };
-        
+
         setGoals((prev) => [...prev, newGoal]);
-        
+
         // Sync with API
         try {
           const response = await fetch("/api/goals", {
@@ -313,7 +391,7 @@ export default function Goals() {
               })),
             }),
           });
-          
+
           if (response.ok) {
             const data = await response.json();
             // Update goal with server ID if returned
@@ -328,10 +406,10 @@ export default function Goals() {
         } catch (error) {
           console.error("Failed to sync goal:", error);
         }
-        
+
         toast.success("Goal created! ✅");
       }
-      
+
       setIsDialogOpen(false);
       setMilestones([]);
       setNewMilestone("");
@@ -343,7 +421,7 @@ export default function Goals() {
   const handleDeleteGoal = async (goalId: number) => {
     try {
       setGoals((prev) => prev.filter((goal) => goal.id !== goalId));
-      
+
       // Sync with API
       try {
         await fetch(`/api/goals/${goalId}`, {
@@ -352,7 +430,7 @@ export default function Goals() {
       } catch (error) {
         console.error("Failed to sync deletion:", error);
       }
-      
+
       toast.success("Goal deleted! ✅");
     } catch (error) {
       toast.error("Failed to delete goal. Please try again.");

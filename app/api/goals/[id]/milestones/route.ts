@@ -12,11 +12,11 @@ export async function PUT(
   try {
     const user = await requireAuth()
     const body = await request.json()
-    const { milestoneId, done } = body
+    const { milestoneIndex, done } = body
 
-    if (!milestoneId || typeof done !== 'boolean') {
+    if (typeof milestoneIndex !== 'number' || typeof done !== 'boolean') {
       return NextResponse.json(
-        { error: 'milestoneId and done required' },
+        { error: 'milestoneIndex and done required' },
         { status: 400 }
       )
     }
@@ -27,15 +27,26 @@ export async function PUT(
         id: params.id,
         userId: user.id,
       },
+      include: {
+        milestones: {
+          orderBy: { order: 'asc' },
+        },
+      },
     })
 
     if (!goal) {
       return NextResponse.json({ error: 'Goal not found' }, { status: 404 })
     }
 
+    // Find milestone by index
+    const milestone = goal.milestones[milestoneIndex]
+    if (!milestone) {
+      return NextResponse.json({ error: 'Milestone not found' }, { status: 404 })
+    }
+
     // Update milestone
-    const milestone = await prisma.goalMilestone.update({
-      where: { id: milestoneId },
+    const updatedMilestone = await prisma.goalMilestone.update({
+      where: { id: milestone.id },
       data: { done },
     })
 
@@ -62,7 +73,7 @@ export async function PUT(
     })
 
     return NextResponse.json({
-      milestone,
+      milestone: updatedMilestone,
       goal: updatedGoal,
     })
   } catch (error: any) {
@@ -72,4 +83,5 @@ export async function PUT(
     )
   }
 }
+
 

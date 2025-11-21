@@ -18,10 +18,20 @@ import {
 import { useRouter } from "next/navigation";
 import AIRecommendations from "@/src/components/dashboard/AIRecommendations";
 
+import { useSession } from "next-auth/react";
+
 const Dashboard = () => {
   const router = useRouter();
+  const { data: session } = useSession();
   const [refreshKey, setRefreshKey] = useState(0);
   const [userName, setUserName] = useState("User");
+
+  // Update username from session
+  useEffect(() => {
+    if (session?.user?.name) {
+      setUserName(session.user.name);
+    }
+  }, [session]);
 
   // Helper function for time ago
   const getTimeAgo = (date: Date) => {
@@ -46,17 +56,6 @@ const Dashboard = () => {
   // Effect for initial load and subscriptions
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Set username
-      const profileData = localStorage.getItem("profileData");
-      if (profileData) {
-        try {
-          const profile = JSON.parse(profileData);
-          setUserName(profile.name || "User");
-        } catch (e) {
-          console.error("Error parsing profile data", e);
-        }
-      }
-
       // Listen for storage events (from other tabs)
       window.addEventListener("storage", handleProfileUpdate);
       // Listen for custom events (from same tab)
@@ -75,9 +74,19 @@ const Dashboard = () => {
     }
   }, []);
 
+  const [stats, setStats] = useState({
+    profileCompletion: 0,
+    applicationsSent: 0,
+    interviewReady: 0,
+    activeGoals: 0,
+    completedGoals: 0
+  });
+
+  const [recentActivity, setRecentActivity] = useState<any[]>([]);
+
   // Calculate dynamic stats from localStorage - updates on refreshKey change
-  const stats = useMemo(() => {
-    if (typeof window === 'undefined') return { profileCompletion: 0, applicationsSent: 0, interviewReady: 0, activeGoals: 0, completedGoals: 0 };
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
 
     const resumeData = localStorage.getItem("resumeData");
     const profileData = localStorage.getItem("profileData");
@@ -109,45 +118,28 @@ const Dashboard = () => {
     const applicationsSent = bookmarkedJobs.length;
     const interviewReady = avgGoalProgress;
 
-    return {
+    setStats({
       profileCompletion: Math.min(profileCompletion, 100),
       applicationsSent,
       interviewReady,
       activeGoals,
       completedGoals
-    };
-  }, [refreshKey]);
+    });
 
-  const quickActions = [
-    { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
-    { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
-    { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-success to-success/80" },
-    { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
-  ];
-
-  // Dynamic recent activity from localStorage
-  const recentActivity = useMemo(() => {
-    if (typeof window === 'undefined') return [];
-
+    // Calculate recent activity
     const activities: any[] = [];
 
     // Check resume updates
-    const resumeData = localStorage.getItem("resumeData");
     const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
     if (resumeData && resumeTimestamp) {
       const timeAgo = getTimeAgo(new Date(resumeTimestamp));
       activities.push({ action: "Updated resume", time: timeAgo, icon: FileText });
     }
 
-    // Check goals
-    const goals = JSON.parse(localStorage.getItem("goals") || "[]");
-    const completedGoals = goals.filter((g: any) => g.status === "completed");
     if (completedGoals.length > 0) {
       activities.push({ action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`, time: "Recently", icon: CheckCircle2 });
     }
 
-    // Check bookmarked jobs
-    const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
     if (bookmarkedJobs.length > 0) {
       activities.push({ action: `Bookmarked ${bookmarkedJobs.length} job${bookmarkedJobs.length > 1 ? 's' : ''}`, time: "Recently", icon: Briefcase });
     }
@@ -158,8 +150,15 @@ const Dashboard = () => {
       activities.push({ action: "Set your career goals", time: "Recommended", icon: CheckCircle2 });
     }
 
-    return activities.slice(0, 3); // Show max 3 activities
+    setRecentActivity(activities.slice(0, 3));
   }, [refreshKey]);
+
+  const quickActions = [
+    { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
+    { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
+    { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-success to-success/80" },
+    { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
+  ];
 
   return (
     <AppLayout>

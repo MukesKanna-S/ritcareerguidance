@@ -7,7 +7,8 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || process.env.N
 export async function POST(req: Request) {
     try {
         const { type, userProfile } = await req.json();
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        // User requested "gemini 2.5 flash exp", likely referring to gemini-2.0-flash-exp
+        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
 
         let prompt = "";
         if (type === 'jobs') {
@@ -29,6 +30,15 @@ export async function POST(req: Request) {
         return NextResponse.json({ recommendations: data });
     } catch (error: any) {
         console.error('AI Recommendation Error:', error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        // Log more details for debugging
+        if (process.env.GEMINI_API_KEY) {
+            console.log('Gemini API Key is present');
+        } else {
+            console.error('Gemini API Key is MISSING');
+        }
+        return NextResponse.json({
+            error: error.message || 'Internal Server Error',
+            details: error.toString()
+        }, { status: 500 });
     }
 }

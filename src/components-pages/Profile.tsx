@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useEffect } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
@@ -10,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/ta
 import { Switch } from "@/src/components/ui/switch";
 import { User, Settings, Bell, Lock } from "lucide-react";
 import { toast } from "sonner";
+import { useSession } from "next-auth/react";
 
 type ProfileData = {
   firstName: string;
@@ -32,13 +35,27 @@ type NotificationData = {
 };
 
 const Profile = () => {
+  const { data: session } = useSession();
   const [profileData, setProfileData] = useState<ProfileData>({
-    firstName: "John",
-    lastName: "Doe",
-    email: "john@example.com",
-    phone: "+1 234 567 8900",
-    bio: "Experienced software engineer passionate about building great products",
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    bio: "",
   });
+
+  // Initialize from session
+  useEffect(() => {
+    if (session?.user) {
+      const nameParts = session.user.name?.split(" ") || ["", ""];
+      setProfileData(prev => ({
+        ...prev,
+        firstName: prev.firstName || nameParts[0] || "",
+        lastName: prev.lastName || nameParts.slice(1).join(" ") || "",
+        email: prev.email || session.user.email || "",
+      }));
+    }
+  }, [session]);
 
   const [settings, setSettings] = useState<SettingsData>({
     emailNotifications: true,
@@ -66,33 +83,51 @@ const Profile = () => {
       const savedSettings = localStorage.getItem("settingsData");
       const savedNotifications = localStorage.getItem("notificationData");
 
+      // Clear stale "John Doe" data from localStorage
       if (savedProfile) {
-        setProfileData(JSON.parse(savedProfile));
+        const parsed = JSON.parse(savedProfile);
+        if (parsed.firstName === "John" && parsed.lastName === "Doe" && parsed.email === "john@example.com") {
+          localStorage.removeItem("profileData");
+        } else {
+          setProfileData(parsed);
+        }
       }
+
       if (savedSettings) {
         setSettings(JSON.parse(savedSettings));
       }
       if (savedNotifications) {
         setNotifications(JSON.parse(savedNotifications));
       }
-      
+
       // Try to load from API and merge
       try {
         const response = await fetch("/api/me");
         if (response.ok) {
           const apiProfile = await response.json();
           if (apiProfile) {
+            // If firstName/lastName are missing from DB, use session.user.name
+            let firstName = apiProfile.firstName || "";
+            let lastName = apiProfile.lastName || "";
+
+            if (!firstName && !lastName && session?.user?.name) {
+              const nameParts = session.user.name.split(" ");
+              firstName = nameParts[0] || "";
+              lastName = nameParts.slice(1).join(" ") || "";
+            }
+
             setProfileData((prev) => ({
-              firstName: apiProfile.firstName || prev.firstName,
-              lastName: apiProfile.lastName || prev.lastName,
-              email: apiProfile.email || prev.email,
-              phone: apiProfile.phone || prev.phone,
-              bio: apiProfile.bio || prev.bio,
+              firstName: firstName || prev.firstName || "",
+              lastName: lastName || prev.lastName || "",
+              email: apiProfile.email || prev.email || "",
+              phone: apiProfile.phone || prev.phone || "",
+              bio: apiProfile.bio || prev.bio || "",
             }));
+
             // Update localStorage with API data
             const updatedProfile = {
-              firstName: apiProfile.firstName || profileData.firstName,
-              lastName: apiProfile.lastName || profileData.lastName,
+              firstName: firstName,
+              lastName: lastName,
               email: apiProfile.email || profileData.email,
               phone: apiProfile.phone || profileData.phone,
               bio: apiProfile.bio || profileData.bio,
@@ -102,12 +137,11 @@ const Profile = () => {
         }
       } catch (error) {
         console.error("Failed to load profile from API:", error);
-        // Continue with localStorage data
       }
     };
-    
+
     loadProfile();
-  }, []);
+  }, [session]);
 
   const handleProfileChange = (field: keyof ProfileData, value: string) => {
     setProfileData((prev) => ({ ...prev, [field]: value }));
@@ -117,13 +151,13 @@ const Profile = () => {
     try {
       // Save to localStorage immediately
       localStorage.setItem("profileData", JSON.stringify(profileData));
-      
+
       // Get current user ID
       const userId = localStorage.getItem("currentUserId");
       if (userId) {
         localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
       }
-      
+
       // Sync with backend API
       try {
         const response = await fetch("/api/me", {
@@ -136,7 +170,7 @@ const Profile = () => {
             bio: profileData.bio,
           }),
         });
-        
+
         if (response.ok) {
           toast.success("Profile updated and synced with database! ✅");
         } else {
@@ -146,7 +180,7 @@ const Profile = () => {
         console.error("Failed to sync with API:", error);
         toast.success("Profile updated locally! (Database sync failed)");
       }
-      
+
       // Trigger storage event to update Dashboard
       window.dispatchEvent(new Event("storage"));
       // Also trigger a custom event for same-tab updates
@@ -181,6 +215,7 @@ const Profile = () => {
     toast.success("Password updated successfully!");
     setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
   };
+
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto space-y-6">
@@ -220,7 +255,8 @@ const Profile = () => {
                   <Avatar className="h-20 w-20">
                     <AvatarImage src="" />
                     <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-primary-foreground text-2xl">
-                      JD
+                      {profileData.firstName ? profileData.firstName[0] : "U"}
+                      {profileData.lastName ? profileData.lastName[0] : ""}
                     </AvatarFallback>
                   </Avatar>
                   <Button variant="outline">Change Photo</Button>
@@ -229,33 +265,33 @@ const Profile = () => {
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
-                    <Input 
-                      id="firstName" 
+                    <Input
+                      id="firstName"
                       value={profileData.firstName}
                       onChange={(e) => handleProfileChange("firstName", e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="lastName">Last Name</Label>
-                    <Input 
-                      id="lastName" 
+                    <Input
+                      id="lastName"
                       value={profileData.lastName}
                       onChange={(e) => handleProfileChange("lastName", e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input 
-                      id="email" 
-                      type="email" 
+                    <Input
+                      id="email"
+                      type="email"
                       value={profileData.email}
                       onChange={(e) => handleProfileChange("email", e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone</Label>
-                    <Input 
-                      id="phone" 
+                    <Input
+                      id="phone"
                       value={profileData.phone}
                       onChange={(e) => handleProfileChange("phone", e.target.value)}
                     />
@@ -289,7 +325,7 @@ const Profile = () => {
                     <Label>Email Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive updates via email</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={settings.emailNotifications}
                     onCheckedChange={(checked) => handleSettingsChange("emailNotifications", checked)}
                   />
@@ -299,7 +335,7 @@ const Profile = () => {
                     <Label>Job Alerts</Label>
                     <p className="text-sm text-muted-foreground">Get notified about new job matches</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={settings.jobAlerts}
                     onCheckedChange={(checked) => handleSettingsChange("jobAlerts", checked)}
                   />
@@ -309,7 +345,7 @@ const Profile = () => {
                     <Label>Weekly Reports</Label>
                     <p className="text-sm text-muted-foreground">Receive weekly progress reports</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={settings.weeklyReports}
                     onCheckedChange={(checked) => handleSettingsChange("weeklyReports", checked)}
                   />
@@ -330,7 +366,7 @@ const Profile = () => {
                     <Label>Push Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={notifications.pushNotifications}
                     onCheckedChange={(checked) => handleNotificationChange("pushNotifications", checked)}
                   />
@@ -340,7 +376,7 @@ const Profile = () => {
                     <Label>Application Updates</Label>
                     <p className="text-sm text-muted-foreground">Updates on your job applications</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={notifications.applicationUpdates}
                     onCheckedChange={(checked) => handleNotificationChange("applicationUpdates", checked)}
                   />
@@ -350,7 +386,7 @@ const Profile = () => {
                     <Label>Interview Reminders</Label>
                     <p className="text-sm text-muted-foreground">Reminders before scheduled interviews</p>
                   </div>
-                  <Switch 
+                  <Switch
                     checked={notifications.interviewReminders}
                     onCheckedChange={(checked) => handleNotificationChange("interviewReminders", checked)}
                   />
@@ -368,8 +404,8 @@ const Profile = () => {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="currentPassword">Current Password</Label>
-                  <Input 
-                    id="currentPassword" 
+                  <Input
+                    id="currentPassword"
                     type="password"
                     value={passwordData.currentPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
@@ -377,8 +413,8 @@ const Profile = () => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="newPassword">New Password</Label>
-                  <Input 
-                    id="newPassword" 
+                  <Input
+                    id="newPassword"
                     type="password"
                     value={passwordData.newPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
@@ -386,8 +422,8 @@ const Profile = () => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="confirmPassword">Confirm New Password</Label>
-                  <Input 
-                    id="confirmPassword" 
+                  <Input
+                    id="confirmPassword"
                     type="password"
                     value={passwordData.confirmPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}

@@ -2097,20 +2097,14 @@ function AIRecommendations({ userProfile = {} }) {
             });
             if (!response.ok) {
                 const error = await response.json();
-                throw new Error(error.message || 'Failed to fetch recommendations');
+                throw new Error(error.details || error.error || 'Failed to fetch recommendations');
             }
             const data = await response.json();
             setRecommendations(data.recommendations);
             __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].success('AI recommendations generated!');
         } catch (error) {
             console.error('Error fetching recommendations:', error);
-            if (error.message?.includes('429')) {
-                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error('Rate limit exceeded. Please try again later.');
-            } else if (error.message?.includes('402')) {
-                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error('AI credits needed. Please add funds to continue.');
-            } else {
-                __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error('Failed to generate recommendations');
-            }
+            __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(`Error: ${error.message}`);
         } finally{
             setLoading(false);
         }
@@ -2131,20 +2125,20 @@ function AIRecommendations({ userProfile = {} }) {
                                                 children: job.title
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                lineNumber: 102,
+                                                lineNumber: 96,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                                 children: job.company
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                lineNumber: 103,
+                                                lineNumber: 97,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 101,
+                                        lineNumber: 95,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2156,18 +2150,18 @@ function AIRecommendations({ userProfile = {} }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 105,
+                                        lineNumber: 99,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 100,
+                                lineNumber: 94,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 99,
+                            lineNumber: 93,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2180,7 +2174,7 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: "Why it's a great fit:"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 112,
+                                            lineNumber: 106,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -2193,31 +2187,31 @@ function AIRecommendations({ userProfile = {} }) {
                                                             children: "•"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                            lineNumber: 116,
+                                                            lineNumber: 110,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: reason
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                            lineNumber: 117,
+                                                            lineNumber: 111,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, i, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 115,
+                                                    lineNumber: 109,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 113,
+                                            lineNumber: 107,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 111,
+                                    lineNumber: 105,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2227,7 +2221,7 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: "Skills to highlight:"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 123,
+                                            lineNumber: 117,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2238,18 +2232,18 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: skill
                                                 }, i, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 126,
+                                                    lineNumber: 120,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 124,
+                                            lineNumber: 118,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 122,
+                                    lineNumber: 116,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2261,30 +2255,30 @@ function AIRecommendations({ userProfile = {} }) {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 137,
+                                            lineNumber: 131,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 132,
+                                    lineNumber: 126,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 110,
+                            lineNumber: 104,
                             columnNumber: 11
                         }, this)
                     ]
                 }, idx, true, {
                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                    lineNumber: 98,
+                    lineNumber: 92,
                     columnNumber: 9
                 }, this))
         }, void 0, false, {
             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-            lineNumber: 96,
+            lineNumber: 90,
             columnNumber: 5
         }, this);
     const renderLearningPaths = (paths)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2299,7 +2293,7 @@ function AIRecommendations({ userProfile = {} }) {
                                     children: path.title
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 150,
+                                    lineNumber: 144,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2310,7 +2304,7 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: path.difficulty
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 152,
+                                            lineNumber: 146,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2318,19 +2312,19 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: path.duration
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 153,
+                                            lineNumber: 147,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 151,
+                                    lineNumber: 145,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 149,
+                            lineNumber: 143,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2343,7 +2337,7 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: "Skills you'll gain:"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 158,
+                                            lineNumber: 152,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2354,18 +2348,18 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: skill
                                                 }, i, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 161,
+                                                    lineNumber: 155,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 159,
+                                            lineNumber: 153,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 157,
+                                    lineNumber: 151,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2376,14 +2370,14 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: "Impact: "
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 168,
+                                            lineNumber: 162,
                                             columnNumber: 15
                                         }, this),
                                         path.impact
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 167,
+                                    lineNumber: 161,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2395,30 +2389,30 @@ function AIRecommendations({ userProfile = {} }) {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 176,
+                                            lineNumber: 170,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 171,
+                                    lineNumber: 165,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 156,
+                            lineNumber: 150,
                             columnNumber: 11
                         }, this)
                     ]
                 }, idx, true, {
                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                    lineNumber: 148,
+                    lineNumber: 142,
                     columnNumber: 9
                 }, this))
         }, void 0, false, {
             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-            lineNumber: 146,
+            lineNumber: 140,
             columnNumber: 5
         }, this);
     const renderSkillRecommendations = (skills)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2435,7 +2429,7 @@ function AIRecommendations({ userProfile = {} }) {
                                         children: skill.name
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 190,
+                                        lineNumber: 184,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2447,18 +2441,18 @@ function AIRecommendations({ userProfile = {} }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 191,
+                                        lineNumber: 185,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 189,
+                                lineNumber: 183,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 188,
+                            lineNumber: 182,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2474,7 +2468,7 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: "Market Demand"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 202,
+                                                    lineNumber: 196,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2482,13 +2476,13 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: skill.demand
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 203,
+                                                    lineNumber: 197,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 201,
+                                            lineNumber: 195,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2498,7 +2492,7 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: "Learn via"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 206,
+                                                    lineNumber: 200,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2506,19 +2500,19 @@ function AIRecommendations({ userProfile = {} }) {
                                                     children: skill.resourceType
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                    lineNumber: 207,
+                                                    lineNumber: 201,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 205,
+                                            lineNumber: 199,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 200,
+                                    lineNumber: 194,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2529,14 +2523,14 @@ function AIRecommendations({ userProfile = {} }) {
                                             children: "Benefit: "
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 211,
+                                            lineNumber: 205,
                                             columnNumber: 15
                                         }, this),
                                         skill.benefit
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 210,
+                                    lineNumber: 204,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2548,30 +2542,30 @@ function AIRecommendations({ userProfile = {} }) {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 219,
+                                            lineNumber: 213,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 214,
+                                    lineNumber: 208,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 199,
+                            lineNumber: 193,
                             columnNumber: 11
                         }, this)
                     ]
                 }, idx, true, {
                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                    lineNumber: 187,
+                    lineNumber: 181,
                     columnNumber: 9
                 }, this))
         }, void 0, false, {
             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-            lineNumber: 185,
+            lineNumber: 179,
             columnNumber: 5
         }, this);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -2592,19 +2586,19 @@ function AIRecommendations({ userProfile = {} }) {
                                                 className: "h-5 w-5 text-white"
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                                lineNumber: 234,
+                                                lineNumber: 228,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                            lineNumber: 233,
+                                            lineNumber: 227,
                                             columnNumber: 15
                                         }, this),
                                         "AI-Powered Recommendations"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 232,
+                                    lineNumber: 226,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -2612,13 +2606,13 @@ function AIRecommendations({ userProfile = {} }) {
                                     children: "Personalized suggestions based on your profile and goals"
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 238,
+                                    lineNumber: 232,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 231,
+                            lineNumber: 225,
                             columnNumber: 11
                         }, this),
                         recommendations && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2632,25 +2626,25 @@ function AIRecommendations({ userProfile = {} }) {
                                     className: `h-4 w-4 ${loading ? 'animate-spin' : ''}`
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 250,
+                                    lineNumber: 244,
                                     columnNumber: 15
                                 }, this),
                                 "Refresh"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                            lineNumber: 243,
+                            lineNumber: 237,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                    lineNumber: 230,
+                    lineNumber: 224,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                lineNumber: 229,
+                lineNumber: 223,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -2670,14 +2664,14 @@ function AIRecommendations({ userProfile = {} }) {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 265,
+                                        lineNumber: 259,
                                         columnNumber: 13
                                     }, this),
                                     "Job Matches"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 258,
+                                lineNumber: 252,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2691,14 +2685,14 @@ function AIRecommendations({ userProfile = {} }) {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 275,
+                                        lineNumber: 269,
                                         columnNumber: 13
                                     }, this),
                                     "Learning Paths"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 268,
+                                lineNumber: 262,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2712,20 +2706,20 @@ function AIRecommendations({ userProfile = {} }) {
                                         className: "h-4 w-4 mr-2"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 285,
+                                        lineNumber: 279,
                                         columnNumber: 13
                                     }, this),
                                     "Skill Development"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 278,
+                                lineNumber: 272,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                        lineNumber: 257,
+                        lineNumber: 251,
                         columnNumber: 9
                     }, this),
                     loading && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2735,7 +2729,7 @@ function AIRecommendations({ userProfile = {} }) {
                                 className: "h-12 w-12 animate-spin text-primary"
                             }, void 0, false, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 292,
+                                lineNumber: 286,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2743,24 +2737,24 @@ function AIRecommendations({ userProfile = {} }) {
                                 children: "Generating AI recommendations..."
                             }, void 0, false, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 293,
+                                lineNumber: 287,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                        lineNumber: 291,
+                        lineNumber: 285,
                         columnNumber: 11
                     }, this),
                     !loading && recommendations && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
-                            activeType === 'jobs' && renderJobRecommendations(recommendations),
-                            activeType === 'learning' && renderLearningPaths(recommendations),
-                            activeType === 'skills' && renderSkillRecommendations(recommendations)
+                            activeType === 'jobs' && renderJobRecommendations(recommendations.jobs || recommendations || []),
+                            activeType === 'learning' && renderLearningPaths(recommendations.learningPaths || recommendations || []),
+                            activeType === 'skills' && renderSkillRecommendations(recommendations.skills || recommendations || [])
                         ]
                     }, void 0, true, {
                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                        lineNumber: 298,
+                        lineNumber: 292,
                         columnNumber: 11
                     }, this),
                     !loading && !recommendations && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2772,12 +2766,12 @@ function AIRecommendations({ userProfile = {} }) {
                                     className: "h-8 w-8 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                    lineNumber: 308,
+                                    lineNumber: 302,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 307,
+                                lineNumber: 301,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2787,7 +2781,7 @@ function AIRecommendations({ userProfile = {} }) {
                                         children: "Get Personalized Recommendations"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 311,
+                                        lineNumber: 305,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2795,31 +2789,31 @@ function AIRecommendations({ userProfile = {} }) {
                                         children: "Click on any category above to get AI-powered suggestions"
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                        lineNumber: 312,
+                                        lineNumber: 306,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                                lineNumber: 310,
+                                lineNumber: 304,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                        lineNumber: 306,
+                        lineNumber: 300,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-                lineNumber: 256,
+                lineNumber: 250,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx",
-        lineNumber: 228,
+        lineNumber: 222,
         columnNumber: 5
     }, this);
 }
@@ -2858,6 +2852,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_mo
 var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/ritcareerguidance/node_modules/lucide-react/dist/esm/icons/arrow-right.js [app-client] (ecmascript) <export default as ArrowRight>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/ritcareerguidance/node_modules/next/navigation.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$dashboard$2f$AIRecommendations$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/ritcareerguidance/src/components/dashboard/AIRecommendations.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2d$auth$2f$react$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/ritcareerguidance/node_modules/next-auth/react.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
@@ -2869,11 +2864,23 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 const Dashboard = ()=>{
     _s();
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const { data: session } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2d$auth$2f$react$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSession"])();
     const [refreshKey, setRefreshKey] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
     const [userName, setUserName] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("User");
+    // Update username from session
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Dashboard.useEffect": ()=>{
+            if (session?.user?.name) {
+                setUserName(session.user.name);
+            }
+        }
+    }["Dashboard.useEffect"], [
+        session
+    ]);
     // Helper function for time ago
     const getTimeAgo = (date)=>{
         const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000);
@@ -2896,16 +2903,6 @@ const Dashboard = ()=>{
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Dashboard.useEffect": ()=>{
             if ("TURBOPACK compile-time truthy", 1) {
-                // Set username
-                const profileData = localStorage.getItem("profileData");
-                if (profileData) {
-                    try {
-                        const profile = JSON.parse(profileData);
-                        setUserName(profile.name || "User");
-                    } catch (e) {
-                        console.error("Error parsing profile data", e);
-                    }
-                }
                 // Listen for storage events (from other tabs)
                 window.addEventListener("storage", handleProfileUpdate);
                 // Listen for custom events (from same tab)
@@ -2928,9 +2925,17 @@ const Dashboard = ()=>{
             }
         }
     }["Dashboard.useEffect"], []);
+    const [stats, setStats] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        profileCompletion: 0,
+        applicationsSent: 0,
+        interviewReady: 0,
+        activeGoals: 0,
+        completedGoals: 0
+    });
+    const [recentActivity, setRecentActivity] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     // Calculate dynamic stats from localStorage - updates on refreshKey change
-    const stats = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "Dashboard.useMemo[stats]": ()=>{
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Dashboard.useEffect": ()=>{
             if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
             ;
             const resumeData = localStorage.getItem("resumeData");
@@ -2938,16 +2943,16 @@ const Dashboard = ()=>{
             const goals = JSON.parse(localStorage.getItem("goals") || "[]");
             const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
             const activeGoals = goals.filter({
-                "Dashboard.useMemo[stats]": (g)=>g.status === "in-progress"
-            }["Dashboard.useMemo[stats]"]).length;
+                "Dashboard.useEffect": (g)=>g.status === "in-progress"
+            }["Dashboard.useEffect"]).length;
             const completedGoals = goals.filter({
-                "Dashboard.useMemo[stats]": (g)=>g.status === "completed"
-            }["Dashboard.useMemo[stats]"]).length;
+                "Dashboard.useEffect": (g)=>g.status === "completed"
+            }["Dashboard.useEffect"]).length;
             const avgGoalProgress = activeGoals > 0 ? Math.round(goals.filter({
-                "Dashboard.useMemo[stats]": (g)=>g.status === "in-progress"
-            }["Dashboard.useMemo[stats]"]).reduce({
-                "Dashboard.useMemo[stats]": (sum, g)=>sum + g.progress
-            }["Dashboard.useMemo[stats]"], 0) / activeGoals) : 0;
+                "Dashboard.useEffect": (g)=>g.status === "in-progress"
+            }["Dashboard.useEffect"]).reduce({
+                "Dashboard.useEffect": (sum, g)=>sum + g.progress
+            }["Dashboard.useEffect"], 0) / activeGoals) : 0;
             // Calculate profile completion based on actual data
             let profileCompletion = 20; // Base score
             if (resumeData) profileCompletion += 30;
@@ -2965,15 +2970,55 @@ const Dashboard = ()=>{
             }
             const applicationsSent = bookmarkedJobs.length;
             const interviewReady = avgGoalProgress;
-            return {
+            setStats({
                 profileCompletion: Math.min(profileCompletion, 100),
                 applicationsSent,
                 interviewReady,
                 activeGoals,
                 completedGoals
-            };
+            });
+            // Calculate recent activity
+            const activities = [];
+            // Check resume updates
+            const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
+            if (resumeData && resumeTimestamp) {
+                const timeAgo = getTimeAgo(new Date(resumeTimestamp));
+                activities.push({
+                    action: "Updated resume",
+                    time: timeAgo,
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$text$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileText$3e$__["FileText"]
+                });
+            }
+            if (completedGoals.length > 0) {
+                activities.push({
+                    action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`,
+                    time: "Recently",
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"]
+                });
+            }
+            if (bookmarkedJobs.length > 0) {
+                activities.push({
+                    action: `Bookmarked ${bookmarkedJobs.length} job${bookmarkedJobs.length > 1 ? 's' : ''}`,
+                    time: "Recently",
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__["Briefcase"]
+                });
+            }
+            // Show placeholder if no activities
+            if (activities.length === 0) {
+                activities.push({
+                    action: "Start by building your resume",
+                    time: "Get started",
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$text$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileText$3e$__["FileText"]
+                });
+                activities.push({
+                    action: "Set your career goals",
+                    time: "Recommended",
+                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"]
+                });
+            }
+            setRecentActivity(activities.slice(0, 3));
         }
-    }["Dashboard.useMemo[stats]"], [
+    }["Dashboard.useEffect"], [
         refreshKey
     ]);
     const quickActions = [
@@ -3006,62 +3051,6 @@ const Dashboard = ()=>{
             color: "from-primary to-accent"
         }
     ];
-    // Dynamic recent activity from localStorage
-    const recentActivity = (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "Dashboard.useMemo[recentActivity]": ()=>{
-            if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-            ;
-            const activities = [];
-            // Check resume updates
-            const resumeData = localStorage.getItem("resumeData");
-            const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
-            if (resumeData && resumeTimestamp) {
-                const timeAgo = getTimeAgo(new Date(resumeTimestamp));
-                activities.push({
-                    action: "Updated resume",
-                    time: timeAgo,
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$text$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileText$3e$__["FileText"]
-                });
-            }
-            // Check goals
-            const goals = JSON.parse(localStorage.getItem("goals") || "[]");
-            const completedGoals = goals.filter({
-                "Dashboard.useMemo[recentActivity].completedGoals": (g)=>g.status === "completed"
-            }["Dashboard.useMemo[recentActivity].completedGoals"]);
-            if (completedGoals.length > 0) {
-                activities.push({
-                    action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`,
-                    time: "Recently",
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"]
-                });
-            }
-            // Check bookmarked jobs
-            const bookmarkedJobs = JSON.parse(localStorage.getItem("bookmarkedJobs") || "[]");
-            if (bookmarkedJobs.length > 0) {
-                activities.push({
-                    action: `Bookmarked ${bookmarkedJobs.length} job${bookmarkedJobs.length > 1 ? 's' : ''}`,
-                    time: "Recently",
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__["Briefcase"]
-                });
-            }
-            // Show placeholder if no activities
-            if (activities.length === 0) {
-                activities.push({
-                    action: "Start by building your resume",
-                    time: "Get started",
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$text$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileText$3e$__["FileText"]
-                });
-                activities.push({
-                    action: "Set your career goals",
-                    time: "Recommended",
-                    icon: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"]
-                });
-            }
-            return activities.slice(0, 3); // Show max 3 activities
-        }
-    }["Dashboard.useMemo[recentActivity]"], [
-        refreshKey
-    ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$AppLayout$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AppLayout"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "space-y-6 max-w-7xl mx-auto",
@@ -3077,7 +3066,7 @@ const Dashboard = ()=>{
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                            lineNumber: 168,
+                            lineNumber: 167,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3085,13 +3074,13 @@ const Dashboard = ()=>{
                             children: "Here's your career progress overview"
                         }, void 0, false, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                            lineNumber: 169,
+                            lineNumber: 168,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                    lineNumber: 167,
+                    lineNumber: 166,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3109,12 +3098,12 @@ const Dashboard = ()=>{
                                                 className: "h-6 w-6 text-white"
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                lineNumber: 181,
+                                                lineNumber: 180,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 180,
+                                            lineNumber: 179,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardTitle"], {
@@ -3122,20 +3111,20 @@ const Dashboard = ()=>{
                                             children: action.title
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 183,
+                                            lineNumber: 182,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                             children: action.description
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 184,
+                                            lineNumber: 183,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 179,
+                                    lineNumber: 178,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3148,29 +3137,29 @@ const Dashboard = ()=>{
                                                 className: "h-4 w-4 transition-transform group-hover:translate-x-1"
                                             }, void 0, false, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                lineNumber: 189,
+                                                lineNumber: 188,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                        lineNumber: 187,
+                                        lineNumber: 186,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 186,
+                                    lineNumber: 185,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, action.title, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                            lineNumber: 174,
+                            lineNumber: 173,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)))
                 }, void 0, false, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                    lineNumber: 172,
+                    lineNumber: 171,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3187,27 +3176,27 @@ const Dashboard = ()=>{
                                                     className: "h-5 w-5 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 200,
+                                                    lineNumber: 199,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Career Progress"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 199,
+                                            lineNumber: 198,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                             children: "Your journey to landing your dream job"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 203,
+                                            lineNumber: 202,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 198,
+                                    lineNumber: 197,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3224,7 +3213,7 @@ const Dashboard = ()=>{
                                                             children: "Profile Completion"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 208,
+                                                            lineNumber: 207,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3235,26 +3224,26 @@ const Dashboard = ()=>{
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 209,
+                                                            lineNumber: 208,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 207,
+                                                    lineNumber: 206,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$progress$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Progress"], {
                                                     value: stats.profileCompletion
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 211,
+                                                    lineNumber: 210,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 206,
+                                            lineNumber: 205,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3268,7 +3257,7 @@ const Dashboard = ()=>{
                                                             children: "Applications Sent"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 215,
+                                                            lineNumber: 214,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3279,26 +3268,26 @@ const Dashboard = ()=>{
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 216,
+                                                            lineNumber: 215,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 214,
+                                                    lineNumber: 213,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$progress$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Progress"], {
                                                     value: Math.min(stats.applicationsSent / 20 * 100, 100)
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 218,
+                                                    lineNumber: 217,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 213,
+                                            lineNumber: 212,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3312,7 +3301,7 @@ const Dashboard = ()=>{
                                                             children: "Interview Ready"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 222,
+                                                            lineNumber: 221,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3323,38 +3312,38 @@ const Dashboard = ()=>{
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 223,
+                                                            lineNumber: 222,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 221,
+                                                    lineNumber: 220,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$progress$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Progress"], {
                                                     value: stats.interviewReady
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 225,
+                                                    lineNumber: 224,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 220,
+                                            lineNumber: 219,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 205,
+                                    lineNumber: 204,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                            lineNumber: 197,
+                            lineNumber: 196,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -3368,27 +3357,27 @@ const Dashboard = ()=>{
                                                     className: "h-5 w-5 text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                    lineNumber: 233,
+                                                    lineNumber: 232,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Recent Activity"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 232,
+                                            lineNumber: 231,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                             children: "Your latest career actions"
                                         }, void 0, false, {
                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                            lineNumber: 236,
+                                            lineNumber: 235,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 231,
+                                    lineNumber: 230,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -3403,12 +3392,12 @@ const Dashboard = ()=>{
                                                             className: "h-5 w-5 text-primary"
                                                         }, void 0, false, {
                                                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                            lineNumber: 243,
+                                                            lineNumber: 242,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                        lineNumber: 242,
+                                                        lineNumber: 241,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3419,7 +3408,7 @@ const Dashboard = ()=>{
                                                                 children: activity.action
                                                             }, void 0, false, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                                lineNumber: 246,
+                                                                lineNumber: 245,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3427,41 +3416,41 @@ const Dashboard = ()=>{
                                                                 children: activity.time
                                                             }, void 0, false, {
                                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                                lineNumber: 247,
+                                                                lineNumber: 246,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                        lineNumber: 245,
+                                                        lineNumber: 244,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, i, true, {
                                                 fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                                lineNumber: 241,
+                                                lineNumber: 240,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                        lineNumber: 239,
+                                        lineNumber: 238,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                                    lineNumber: 238,
+                                    lineNumber: 237,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                            lineNumber: 230,
+                            lineNumber: 229,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                    lineNumber: 196,
+                    lineNumber: 195,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$src$2f$components$2f$dashboard$2f$AIRecommendations$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3483,24 +3472,25 @@ const Dashboard = ()=>{
                     }
                 }, void 0, false, {
                     fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-                    lineNumber: 257,
+                    lineNumber: 256,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-            lineNumber: 166,
+            lineNumber: 165,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/ritcareerguidance/src/components-pages/Dashboard.tsx",
-        lineNumber: 165,
+        lineNumber: 164,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(Dashboard, "bqEVl6irPcHFMDq9gMQY/+XkxN0=", false, function() {
+_s(Dashboard, "r1SjQ7KDzSv8Sm21ZBYigoRbF+0=", false, function() {
     return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
+        __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2d$auth$2f$react$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSession"]
     ];
 });
 _c = Dashboard;

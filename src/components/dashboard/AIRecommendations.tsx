@@ -72,7 +72,7 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || 'Failed to fetch recommendations');
+        throw new Error(error.details || error.error || 'Failed to fetch recommendations');
       }
 
       const data = await response.json();
@@ -80,13 +80,7 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
       toast.success('AI recommendations generated!');
     } catch (error: any) {
       console.error('Error fetching recommendations:', error);
-      if (error.message?.includes('429')) {
-        toast.error('Rate limit exceeded. Please try again later.');
-      } else if (error.message?.includes('402')) {
-        toast.error('AI credits needed. Please add funds to continue.');
-      } else {
-        toast.error('Failed to generate recommendations');
-      }
+      toast.error(`Error: ${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -296,9 +290,9 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
 
         {!loading && recommendations && (
           <div>
-            {activeType === 'jobs' && renderJobRecommendations(recommendations)}
-            {activeType === 'learning' && renderLearningPaths(recommendations)}
-            {activeType === 'skills' && renderSkillRecommendations(recommendations)}
+            {activeType === 'jobs' && renderJobRecommendations(recommendations.jobs || recommendations || [])}
+            {activeType === 'learning' && renderLearningPaths(recommendations.learningPaths || recommendations || [])}
+            {activeType === 'skills' && renderSkillRecommendations(recommendations.skills || recommendations || [])}
           </div>
         )}
 

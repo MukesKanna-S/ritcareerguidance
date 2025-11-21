@@ -9,7 +9,7 @@ import { profileUpdateSchema } from '@/lib/validations'
 export async function GET(request: NextRequest) {
   try {
     const user = await requireAuth()
-    
+
     const profile = await prisma.user.findUnique({
       where: { id: user.id },
       select: {
@@ -42,9 +42,9 @@ export async function PUT(request: NextRequest) {
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = profileUpdateSchema.parse(body)
-    
+
     const updated = await prisma.user.update({
       where: { id: user.id },
       data: validated,
