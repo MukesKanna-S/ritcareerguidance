@@ -1,6 +1,6 @@
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/AppSidebar";
-import { ParticleBackground } from "@/components/ParticleBackground";
+import { SidebarProvider, SidebarTrigger } from "@/src/components/ui/sidebar";
+import { AppSidebar } from "@/src/components/AppSidebar";
+import { ParticleBackground } from "@/src/components/ParticleBackground";
 import { ReactNode } from "react";
 
 interface AppLayoutProps {

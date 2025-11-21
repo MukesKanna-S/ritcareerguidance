@@ -1,6 +1,6 @@
 "use client";
 
-import Onboarding from "@/src/pages/Onboarding";
+import Onboarding from "@/src/components-pages/Onboarding";
 
 export default function OnboardingPage() {
   return <Onboarding />;

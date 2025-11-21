@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Handle, Position, NodeProps } from "reactflow";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/src/components/ui/badge";
 import { CheckCircle2, Circle, Lock } from "lucide-react";
 
 export type NodeData = {

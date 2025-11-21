@@ -1,70 +1,42 @@
-import { auth, currentUser } from '@clerk/nextjs/server'
-import { prisma } from './prisma'
+import { auth } from "@/auth"
+import { prisma } from "@/lib/prisma"
 
 /**
- * Get current authenticated user from Clerk and sync with DB
- */
-export async function getCurrentUser() {
-  const { userId } = await auth()
-  
-  if (!userId) {
-    return null
-  }
-  
-  const clerkUser = await currentUser()
-  
-  if (!clerkUser) {
-    return null
-  }
-  
-  // Sync user with DB
-  let user = await prisma.user.findUnique({
-    where: { clerkId: userId },
-  })
-  
-  if (!user) {
-    // Create user on first login
-    user = await prisma.user.create({
-      data: {
-        clerkId: userId,
-        email: clerkUser.emailAddresses[0]?.emailAddress || '',
-        firstName: clerkUser.firstName || null,
-        lastName: clerkUser.lastName || null,
-      },
-    })
-  } else {
-    // Update user if email changed
-    const email = clerkUser.emailAddresses[0]?.emailAddress || ''
-    if (user.email !== email) {
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: { email },
-      })
-    }
-  }
-  
-  return user
-}
-
-/**
- * Require authentication - throws if not authenticated
+ * Get the current authenticated user from NextAuth session
+ * Returns the user object or throws an error if not authenticated
  */
 export async function requireAuth() {
-  const user = await getCurrentUser()
-  if (!user) {
-    throw new Error('Unauthorized')
+  const session = await auth()
+
+  if (!session || !session.user?.email) {
+    throw new Error("Unauthorized")
   }
+
+  // Get full user from database
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email }
+  })
+
+  if (!user) {
+    throw new Error("User not found")
+  }
+
   return user
 }
 
 /**
- * Check if user is admin
+ * Get the current user (optional - returns null if not authenticated)
  */
-export async function requireAdmin() {
-  const user = await requireAuth()
-  if (!user.isAdmin) {
-    throw new Error('Forbidden: Admin access required')
+export async function getCurrentUser() {
+  const session = await auth()
+
+  if (!session || !session.user?.email) {
+    return null
   }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email }
+  })
+
   return user
 }
-
