@@ -254,7 +254,7 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
             size="sm"
             onClick={() => fetchRecommendations('jobs')}
             disabled={loading}
-            className={activeType === 'jobs' ? 'bg-gradient-primary text-white' : ''}
+            className={activeType === 'jobs' ? 'bg-gradient-primary text-white hover:glow-accent' : 'hover:glow-accent'}
           >
             <Target className="h-4 w-4 mr-2" />
             Job Matches
@@ -264,7 +264,7 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
             size="sm"
             onClick={() => fetchRecommendations('learning')}
             disabled={loading}
-            className={activeType === 'learning' ? 'bg-gradient-accent text-white' : ''}
+            className={activeType === 'learning' ? 'bg-gradient-accent text-white hover:glow-accent' : 'hover:glow-accent'}
           >
             <BookOpen className="h-4 w-4 mr-2" />
             Learning Paths
@@ -274,7 +274,7 @@ export default function AIRecommendations({ userProfile = {} }: AIRecommendation
             size="sm"
             onClick={() => fetchRecommendations('skills')}
             disabled={loading}
-            className={activeType === 'skills' ? 'bg-gradient-success text-white' : ''}
+            className={activeType === 'skills' ? 'bg-gradient-success text-white hover:glow-accent' : 'hover:glow-accent'}
           >
             <TrendingUp className="h-4 w-4 mr-2" />
             Skill Development

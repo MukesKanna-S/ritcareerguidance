@@ -1,0 +1,1235 @@
+﻿
+> vite_react_shadcn_ts@0.0.0 lint
+> eslint .
+
+
+C:\TestFYProject\ritcareerguidance\.next\build\chunks\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\build\chunks\be57d_94444778._.js
+  5937:1   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6161:36  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6617:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6620:13  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6623:40  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\build\chunks\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\dev\build\chunks\be57d_94444778._.js
+  5946:1   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6173:25  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6179:36  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6642:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6645:13  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  6648:40  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_2fdbfc3a._.js
+  7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_3e16ca80._.js
+  7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_@clerk_backend_dist_72a49b52._.js
+  5372:17  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+  5454:17  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_0de774c8._.js
+  7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_2666bf89._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_55ae9f7a._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_55d17695._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_76becb92._.js
+  7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_79df1101._.js
+  7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_9367397c._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_9487448d._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_9840d3d7._.js
+   7004:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7007:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+   7404:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  15084:9    warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_next_ab9d2e76._.js
+  984:9  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\be57d_zod_v3_0d21fe7e._.js
+    55:57  error    Definition for rule 'ban/ban' was not found                           ban/ban
+    56:32  error    Definition for rule 'ban/ban' was not found                           ban/ban
+    72:92  error    Definition for rule 'ban/ban' was not found                           ban/ban
+   214:13  error    Definition for rule 'ban/ban' was not found                           ban/ban
+  1209:1   warning  Unused eslint-disable directive (no problems were reported)
+  3241:9   error    Definition for rule 'ban/ban' was not found                           ban/ban
+  3818:13  error    Definition for rule '@typescript-eslint/no-this-alias' was not found  @typescript-eslint/no-this-alias
+  3836:13  error    Definition for rule '@typescript-eslint/no-this-alias' was not found  @typescript-eslint/no-this-alias
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_1b2563f0._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_28dbed64._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_2db529e5._.js
+  3875:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  3887:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4642:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5734:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5957:26  error  Definition for rule 'jsx-a11y/anchor-has-content' was not found  jsx-a11y/anchor-has-content
+  5979:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6303:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6429:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6443:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6456:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_2eaffdc3._.js
+   4557:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+  14373:9  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                   react-hooks/rules-of-hooks
+  15153:1  error    Definition for rule 'import/no-extraneous-dependencies' was not found            import/no-extraneous-dependencies
+  15497:5  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                   react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_374f7ae3._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_43d274d7._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_4466b055._.js
+  3875:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  3887:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4642:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5734:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5957:26  error  Definition for rule 'jsx-a11y/anchor-has-content' was not found  jsx-a11y/anchor-has-content
+  5979:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6303:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6429:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6443:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6456:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_4531851e._.js
+   3567:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3576:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8537:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8549:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9304:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10396:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10619:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10641:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  10965:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11091:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11105:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11118:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_4fa75b6d._.js
+  5311:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_60a18060._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_740b78a0._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_77a8baff._.js
+   3087:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3311:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3655:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3674:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3695:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3804:12  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   3842:12  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+   4018:21  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+   4115:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  15092:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found                react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_8a7a6a0d._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_94f8b4f3._.js
+  289:9  warning  Unused eslint-disable directive (no problems were reported from 'default-case')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_9b2d7dda._.js
+   2905:9   warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  10536:17  error    Definition for rule '@typescript-eslint/no-non-null-assertion' was not found       @typescript-eslint/no-non-null-assertion
+  10618:17  error    Definition for rule '@typescript-eslint/no-non-null-assertion' was not found       @typescript-eslint/no-non-null-assertion
+  17332:1   error    Definition for rule 'import/no-extraneous-dependencies' was not found              import/no-extraneous-dependencies
+  19797:1   error    Definition for rule 'import/no-extraneous-dependencies' was not found              import/no-extraneous-dependencies
+  20083:9   warning  Unused eslint-disable directive (no problems were reported)
+  20086:9   warning  Unused eslint-disable directive (no problems were reported)
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_@reactflow_core_dist_esm_index_mjs_a1809caf._.js
+   331:1  error  Definition for rule '@typescript-eslint/no-explicit-any' was not found    @typescript-eslint/no-explicit-any
+   333:1  error  Definition for rule '@typescript-eslint/no-explicit-any' was not found    @typescript-eslint/no-explicit-any
+  2053:1  error  Definition for rule '@typescript-eslint/no-empty-function' was not found  @typescript-eslint/no-empty-function
+  2156:1  error  Definition for rule '@typescript-eslint/no-explicit-any' was not found    @typescript-eslint/no-explicit-any
+  2471:1  error  Definition for rule '@typescript-eslint/ban-ts-comment' was not found     @typescript-eslint/ban-ts-comment
+  4767:1  error  Definition for rule '@typescript-eslint/no-explicit-any' was not found    @typescript-eslint/no-explicit-any
+  5440:1  error  Definition for rule '@typescript-eslint/no-explicit-any' was not found    @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_@remix-run_router_dist_router_fa4de2db.js
+  301:9  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  310:9  warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_@supabase_auth-js_dist_module_526c430f._.js
+   589:9   error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+   592:13  error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+   630:9   error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+  1834:1   error  Definition for rule '@typescript-eslint/ban-ts-comment' was not found  @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_af78dc5c._.js
+   3567:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3576:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8537:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8549:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9304:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10396:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10619:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10641:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  10965:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11091:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11105:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11118:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_b7ba9d3e._.js
+  5311:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_b84341a5._.js
+  5442:37  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+  5506:15  warning  Unused eslint-disable directive (no problems were reported from 'no-prototype-builtins')
+  7365:40  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+  8509:59  warning  Unused eslint-disable directive (no problems were reported from 'no-prototype-builtins')
+  9561:1   error    Definition for rule '@typescript-eslint/ban-ts-comment' was not found                     @typescript-eslint/ban-ts-comment
+  9595:1   error    Definition for rule '@typescript-eslint/ban-ts-comment' was not found                     @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_babae9c0._.js
+  5311:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_c281afcf._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_ce6925cb._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_d9ef0263._.js
+   301:9  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   310:9  warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+  5271:9  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  5283:5  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  6038:5  error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_dacf49e7._.js
+   3567:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3576:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8537:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8549:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9304:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10396:5   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10619:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10641:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  10965:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11091:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11105:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11118:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_e464eae2._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_e5fc198d._.js
+  6633:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_f9487f04._.js
+  4557:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_4720ffe2._.js
+  15083:9  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_7b324fe7._.js
+  3171:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_b3f11d4a._.js
+  289:9  warning  Unused eslint-disable directive (no problems were reported from 'default-case')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_dist_8fbbe697._.js
+   6636:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+   7188:1    error    Definition for rule '@typescript-eslint/no-unused-vars' was not found                    @typescript-eslint/no-unused-vars
+  14386:1    error    Definition for rule '@next/internal/no-ambiguous-jsx' was not found                      @next/internal/no-ambiguous-jsx
+  14391:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  14393:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  15771:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  15774:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  16171:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  16370:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  16380:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_dist_a96c35cb._.js
+   405:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found         react-hooks/rules-of-hooks
+  1185:1  error  Definition for rule 'import/no-extraneous-dependencies' was not found  import/no-extraneous-dependencies
+  1529:5  error  Definition for rule 'react-hooks/rules-of-hooks' was not found         react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_dist_b3f63dc0._.js
+   6656:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+   7208:1    error    Definition for rule '@typescript-eslint/no-unused-vars' was not found                    @typescript-eslint/no-unused-vars
+  14406:1    error    Definition for rule '@next/internal/no-ambiguous-jsx' was not found                      @next/internal/no-ambiguous-jsx
+  14411:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  14413:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  15791:81   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  15794:55   warning  Unused eslint-disable directive (no problems were reported from 'eqeqeq')
+  16191:179  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  16390:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+  16400:1    error    Definition for rule 'import/no-extraneous-dependencies' was not found                    import/no-extraneous-dependencies
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_next_f41ca940._.js
+  3332:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found  react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\chunks\ssr\be57d_swr_dist_712fba83._.js
+  1183:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1407:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1751:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1770:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1791:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1900:12  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1938:12  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  2032:21  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+  2129:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\edge\chunks\be57d_@clerk_backend_dist_cab20d3e._.js
+  5373:17  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+  5455:17  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\edge\chunks\ritcareerguidance_0f9d79b2._.js
+  12618:9  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\edge\chunks\ritcareerguidance_ea597ead._.js
+  12145:9  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\edge\chunks\turbopack-ritcareerguidance_edge-wrapper_dc51bf77.js
+    19:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+   500:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+   728:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  1618:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  1727:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\dev\server\edge\chunks\turbopack-ritcareerguidance_edge-wrapper_de84b356.js
+    19:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+   500:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+   728:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  1618:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  1727:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_2f6741f3._.js
+  6336:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_31ebdd0c._.js
+  6336:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_4e01e49b._.js
+  4861:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_567e7b10._.js
+  3129:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3370:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3729:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3756:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3779:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3897:44  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  3937:45  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  4114:25  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+  4223:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_588bd947._.js
+  3988:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4000:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4786:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5947:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  6223:26  error  Definition for rule 'jsx-a11y/anchor-has-content' was not found  jsx-a11y/anchor-has-content
+  6245:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6577:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6723:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6739:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6760:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_7ee5f53b._.js
+  6336:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_@remix-run_router_dist_router_247284ce.js
+  301:9  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+  310:9  warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_@supabase_auth-js_dist_module_5e60dc99._.js
+   610:9   error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+   613:13  error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+   651:9   error  Definition for rule '@typescript-eslint/no-extra-semi' was not found   @typescript-eslint/no-extra-semi
+  1855:1   error  Definition for rule '@typescript-eslint/ban-ts-comment' was not found  @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_a0f0520e._.js
+  4861:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-const')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_ab132ff6._.js
+   3677:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3686:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8650:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8662:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9448:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10609:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10885:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10907:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11239:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11385:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11401:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11422:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_bc20f670._.js
+  146:9  warning  Unused eslint-disable directive (no problems were reported from 'no-var')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_c2688ae5._.js
+   5771:37  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+   5835:15  warning  Unused eslint-disable directive (no problems were reported from 'no-prototype-builtins')
+   7017:40  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+   7548:59  warning  Unused eslint-disable directive (no problems were reported from 'no-prototype-builtins')
+   9915:1   error    Definition for rule '@typescript-eslint/no-explicit-any' was not found                    @typescript-eslint/no-explicit-any
+   9917:1   error    Definition for rule '@typescript-eslint/no-explicit-any' was not found                    @typescript-eslint/no-explicit-any
+  11671:1   error    Definition for rule '@typescript-eslint/no-empty-function' was not found                  @typescript-eslint/no-empty-function
+  11800:1   error    Definition for rule '@typescript-eslint/no-explicit-any' was not found                    @typescript-eslint/no-explicit-any
+  12205:1   error    Definition for rule '@typescript-eslint/ban-ts-comment' was not found                     @typescript-eslint/ban-ts-comment
+  14599:1   error    Definition for rule '@typescript-eslint/no-explicit-any' was not found                    @typescript-eslint/no-explicit-any
+  15280:1   error    Definition for rule '@typescript-eslint/no-explicit-any' was not found                    @typescript-eslint/no-explicit-any
+  15688:1   error    Definition for rule '@typescript-eslint/ban-ts-comment' was not found                     @typescript-eslint/ban-ts-comment
+  15722:1   error    Definition for rule '@typescript-eslint/ban-ts-comment' was not found                     @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_c494da0b._.js
+  146:9  warning  Unused eslint-disable directive (no problems were reported from 'no-var')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_cb0b47aa._.js
+  3988:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4000:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  4786:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  5947:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+  6223:26  error  Definition for rule 'jsx-a11y/anchor-has-content' was not found  jsx-a11y/anchor-has-content
+  6245:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6577:5   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6723:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6739:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+  6760:9   error  Definition for rule 'react-hooks/rules-of-hooks' was not found   react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_e063687c._.js
+   3677:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3686:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8650:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8662:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9448:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10609:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10885:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10907:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11239:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11385:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11401:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11422:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_e913af96._.js
+   301:9  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   310:9  warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+  5274:9  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  5286:5  error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  6072:9  error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_fc681af1._.js
+   3677:9   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+   3686:9   warning  Unused eslint-disable directive (no problems were reported from 'no-empty')
+   8650:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   8662:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+   9448:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10609:9   error    Definition for rule 'react-hooks/exhaustive-deps' was not found                react-hooks/exhaustive-deps
+  10885:26  error    Definition for rule 'jsx-a11y/anchor-has-content' was not found                jsx-a11y/anchor-has-content
+  10907:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11239:5   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11385:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11401:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+  11422:9   error    Definition for rule 'react-hooks/rules-of-hooks' was not found                 react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_11607939._.js
+  699:5  error  Definition for rule '@next/internal/typechecked-require' was not found  @next/internal/typechecked-require
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_3f7a8962._.js
+  699:5  error  Definition for rule '@next/internal/typechecked-require' was not found  @next/internal/typechecked-require
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_ae80770c._.js
+  1502:5  error  Definition for rule '@next/internal/typechecked-require' was not found  @next/internal/typechecked-require
+  3507:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found          react-hooks/rules-of-hooks
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_client_dc07faeb._.js
+    829:5  error  Definition for rule 'react-hooks/rules-of-hooks' was not found          react-hooks/rules-of-hooks
+   1438:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found          react-hooks/rules-of-hooks
+  10963:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found          react-hooks/rules-of-hooks
+  11149:9  error  Definition for rule 'react-hooks/rules-of-hooks' was not found          react-hooks/rules-of-hooks
+  13084:1  error  Definition for rule '@next/internal/typechecked-require' was not found  @next/internal/typechecked-require
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_compiled_76aad6aa._.js
+  686:35  warning  Unused eslint-disable directive (no problems were reported from 'no-proto')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_compiled_a7ae4eed._.js
+  686:35  warning  Unused eslint-disable directive (no problems were reported from 'no-proto')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_shared_lib_1f75f21d._.js
+    61:13  warning  Unused eslint-disable directive (no problems were reported from 'array-callback-return')
+  3307:9   warning  Unused eslint-disable directive (no problems were reported from 'array-callback-return')
+  6245:9   warning  Unused eslint-disable directive (no problems were reported from 'default-case')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_next_dist_shared_lib_817dbf33._.js
+    61:13  warning  Unused eslint-disable directive (no problems were reported from 'array-callback-return')
+  3307:9   warning  Unused eslint-disable directive (no problems were reported from 'array-callback-return')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_react-dom_cjs_react-dom_development_cf91f294.js
+     65:19  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+     71:17  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+    211:13  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+    282:9   warning  Unused eslint-disable directive (no problems were reported from 'max-len')
+    323:21  warning  Unused eslint-disable directive (no problems were reported)
+    629:9   warning  Unused eslint-disable directive (no problems were reported from 'max-len')
+    659:25  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+    672:31  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+    695:79  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+    849:21  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+    871:17  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+    879:21  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+    907:17  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+   1352:13  error    Definition for rule 'react-internal/safe-string-coercion' was not found                   react-internal/safe-string-coercion
+   1578:21  warning  Unused eslint-disable directive (no problems were reported)
+   1764:42  warning  Unused eslint-disable directive (no problems were reported from 'no-redeclare')
+   3845:29  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+   3848:29  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+   5769:17  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+   5776:17  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+   5779:17  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+   5804:17  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+   7048:82  warning  Unused eslint-disable directive (no problems were reported from 'no-self-compare')
+   7143:17  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-expressions')
+   8466:63  warning  Unused eslint-disable directive (no problems were reported)
+  10185:33  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  15610:62  warning  Unused eslint-disable directive (no problems were reported from 'no-new')
+  16795:68  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  17619:25  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  18116:21  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  18131:25  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  18137:29  error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  21981:13  warning  Unused eslint-disable directive (no problems were reported from 'no-unreachable')
+  22080:9   warning  Unused eslint-disable directive (no problems were reported from 'no-redeclare')
+  23249:9   error    Definition for rule 'react-internal/prod-error-codes' was not found                       react-internal/prod-error-codes
+  23575:17  warning  Unused eslint-disable directive (no problems were reported from 'no-new')
+  23872:21  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  23874:21  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  23876:21  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  23878:21  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  23880:21  warning  Unused eslint-disable directive (no problems were reported from 'no-fallthrough')
+  24599:13  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+  25034:9   warning  Unused eslint-disable directive (no problems were reported from 'no-redeclare')
+  25055:25  error    Definition for rule 'react-internal/no-production-logging' was not found                  react-internal/no-production-logging
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_react_cfa3b3a6._.js
+   160:19   error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+   166:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+   356:42   warning  Unused eslint-disable directive (no problems were reported from 'no-redeclare')
+   410:13   error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+   861:107  error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+   900:21   error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+  1399:21   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  1421:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  1429:21   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  1457:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  1690:33   error    Definition for rule 'react-internal/prod-error-codes' was not found              react-internal/prod-error-codes
+  2096:29   warning  Unused eslint-disable directive (no problems were reported from 'no-undef')
+  2334:19   error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+  2340:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  2464:21   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  2486:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  2494:21   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  2522:17   error    Definition for rule 'react-internal/no-production-logging' was not found         react-internal/no-production-logging
+  2756:33   error    Definition for rule 'react-internal/prod-error-codes' was not found              react-internal/prod-error-codes
+  2782:42   warning  Unused eslint-disable directive (no problems were reported from 'no-redeclare')
+  2836:13   error    Definition for rule 'react-internal/safe-string-coercion' was not found          react-internal/safe-string-coercion
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\be57d_swr_dist_c031a812._.js
+  1217:9   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1458:5   error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1817:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1844:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1867:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  1985:44  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  2025:45  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+  2120:25  error  Definition for rule '@typescript-eslint/no-non-null-assertion' was not found  @typescript-eslint/no-non-null-assertion
+  2229:13  error  Definition for rule 'react-hooks/exhaustive-deps' was not found               react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_5878e1db._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_7b3902b8._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_pages__app_688b34d1._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_pages__app_cadd84e1._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_pages__error_c9ee14d5._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\static\chunks\turbopack-ritcareerguidance_pages__error_d46d7250._.js
+    19:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   500:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+   728:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1577:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1739:5  error    Definition for rule '@typescript-eslint/no-unused-vars' was not found       @typescript-eslint/no-unused-vars
+  1824:5  warning  Unused eslint-disable directive (no problems were reported from 'no-eval')
+
+C:\TestFYProject\ritcareerguidance\.next\dev\types\routes.d.ts
+  14:8   error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  15:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  16:30  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  17:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  19:23  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  20:21  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  21:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  22:26  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  23:33  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  24:21  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  25:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  28:16  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  30:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  31:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  32:32  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  33:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  35:35  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  36:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  38:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  39:27  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  40:20  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  41:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  42:13  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  43:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  44:12  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  45:16  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  46:13  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  47:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  48:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  49:15  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  50:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  51:15  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  52:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+
+C:\TestFYProject\ritcareerguidance\.next\dev\types\validator.ts
+   10:71   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   10:126  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   11:74   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   11:83   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   13:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   15:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   15:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   17:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   19:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   19:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   20:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   21:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   26:74   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   26:83   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   28:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   30:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   30:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   32:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   34:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   34:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   35:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   36:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   55:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   64:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   73:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   82:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   91:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  100:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  109:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  118:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  127:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  136:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  145:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  154:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  163:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  172:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  181:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  190:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  199:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  208:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  217:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  226:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  235:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  244:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  253:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  262:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  271:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  280:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  289:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  298:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  307:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  316:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  325:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  334:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  343:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  352:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  361:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  370:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  379:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  388:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  397:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  410:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\.next\server\chunks\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\server\chunks\ssr\[turbopack]_runtime.js
+    9:5  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  525:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  546:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+  567:1  error  Definition for rule '@typescript-eslint/no-unused-vars' was not found  @typescript-eslint/no-unused-vars
+
+C:\TestFYProject\ritcareerguidance\.next\types\routes.d.ts
+  14:8   error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  15:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  16:30  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  17:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  19:23  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  20:21  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  21:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  22:26  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  23:33  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  24:21  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  25:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  28:16  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  30:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  31:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  32:32  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  33:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  35:35  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  36:19  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  38:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  39:27  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  40:20  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  41:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  42:13  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  43:17  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  44:12  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  45:16  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  46:13  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  47:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  48:18  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  49:15  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  50:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  51:15  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  52:14  error  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+
+C:\TestFYProject\ritcareerguidance\.next\types\validator.ts
+   10:71   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   10:126  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   11:74   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   11:83   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   13:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   15:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   15:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   17:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   19:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   19:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   20:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   21:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   26:74   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   26:83   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   28:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   30:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   30:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   32:51   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   34:16   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   34:23   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   35:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   36:14   error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   55:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   64:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   73:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   82:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   91:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  100:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  109:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  118:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  127:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  136:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  145:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  154:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  163:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  172:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  181:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  190:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  199:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  208:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  217:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  226:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  235:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  244:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  253:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  262:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  271:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  280:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  289:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  298:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  307:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  316:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  325:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  334:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  343:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  352:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  361:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  370:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  379:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  388:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  397:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  410:3    error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+C:\TestFYProject\ritcareerguidance\app\api\ai-recommendations\route.ts
+  31:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\apply\route.ts
+  52:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\courses\enroll\route.ts
+  60:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\courses\route.ts
+  15:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  61:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\cover-letter\generate\route.ts
+  61:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\dashboard\route.ts
+  120:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  128:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\goals\[id]\milestones\route.ts
+  79:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\goals\[id]\route.ts
+   33:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   66:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   81:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  121:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\goals\route.ts
+  24:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  63:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\jobs\[id]\route.ts
+  46:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\me\route.ts
+  30:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  57:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\mentors\book-session\route.ts
+  56:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\mentors\route.ts
+  12:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  31:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\quizzes\[id]\submit\route.ts
+  29:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  80:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  94:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\quizzes\route.ts
+  14:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\recommendations\courses\route.ts
+  105:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\resumes\[id]\route.ts
+   28:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   66:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  100:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\resumes\route.ts
+  19:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\api\uploads\presign\route.ts
+  37:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\app\layout.tsx
+  9:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\lib\ai.ts
+  154:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  155:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\scripts\test-connection.ts
+  27:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Dashboard.tsx
+   85:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   96:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   97:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   99:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   99:97  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  130:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Goals.tsx
+  140:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  148:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  239:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Jobs.API.example.tsx
+   50:6   warning  React Hook useEffect has a missing dependency: 'loadJobs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   97:6   warning  React Hook useEffect has a missing dependency: 'loadJobs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  154:21  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Learning.tsx
+  202:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  217:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  218:24  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Profile.tsx
+  144:6  warning  React Hook useEffect has missing dependencies: 'profileData.bio', 'profileData.email', and 'profileData.phone'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Resume.tsx
+  70:6  warning  React Hook useEffect has missing dependencies: 'educations', 'experiences', 'personalInfo', and 'skills'. Either include them or remove the dependency array. You can also do a functional update 'setPersonalInfo(p => ...)' if you only need 'personalInfo' in the 'setPersonalInfo' call  react-hooks/exhaustive-deps
+
+C:\TestFYProject\ritcareerguidance\src\components-pages\Roadmap.tsx
+  114:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  172:73  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components\dashboard\AIRecommendations.tsx
+  49:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  81:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components\roadmap\RoadmapControls.tsx
+  13:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\button.tsx
+  49:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\command.tsx
+  24:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\textarea.tsx
+  5:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\TestFYProject\ritcareerguidance\src\components\ui\toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\TestFYProject\ritcareerguidance\src\lib\api-client.ts
+   8:12  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  66:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  73:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\src\lib\clerk.ts
+  26:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\TestFYProject\ritcareerguidance\tailwind.config.ts
+  110:13  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+Γ£û 739 problems (583 errors, 156 warnings)
+  0 errors and 144 warnings potentially fixable with the `--fix` option.
+

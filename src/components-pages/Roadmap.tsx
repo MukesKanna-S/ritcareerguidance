@@ -1,3 +1,5 @@
+"use client"
+
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
@@ -73,9 +75,9 @@ export default function Roadmap() {
       id: `${nodes.length + 1}`,
       type: "custom",
       position: { x: Math.random() * 400, y: Math.random() * 400 },
-      data: { 
-        label, 
-        status: status as NodeData["status"], 
+      data: {
+        label,
+        status: status as NodeData["status"],
         category,
         resources: Math.floor(Math.random() * 10) + 3
       },
@@ -265,9 +267,9 @@ export default function Roadmap() {
         </Tabs>
       </div>
 
-      <NodeDetailsModal 
-        open={modalOpen} 
-        onOpenChange={setModalOpen} 
+      <NodeDetailsModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
         nodeData={selectedNode}
       />
     </AppLayout>

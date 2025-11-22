@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useEffect } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
@@ -6,7 +8,8 @@ import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/tabs";
-import { Plus, Download, Eye, Trash2 } from "lucide-react";
+import { Plus, Download, Eye, Trash2, Mail } from "lucide-react";
+import { Badge } from "@/src/components/ui/badge";
 import { toast } from "sonner";
 
 type Experience = {
@@ -130,15 +133,15 @@ const Resume = () => {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Resume Builder</h1>
+            <h1 className="text-3xl font-bold gradient-text">Resume Builder</h1>
             <p className="text-muted-foreground">Create a professional resume in minutes</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" className="gap-2" onClick={() => setActiveTab(activeTab === "edit" ? "preview" : "edit")}>
+            <Button variant="outline" className="gap-2 hover:glow-accent" onClick={() => setActiveTab(activeTab === "edit" ? "preview" : "edit")}>
               <Eye className="h-4 w-4" />
               {activeTab === "edit" ? "Preview" : "Edit"}
             </Button>
-            <Button className="gap-2" onClick={handleDownload}>
+            <Button className="gap-2 hover:glow-accent" onClick={handleDownload}>
               <Download className="h-4 w-4" />
               Download PDF
             </Button>
@@ -161,8 +164,8 @@ const Resume = () => {
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="fullName">Full Name</Label>
-                    <Input 
-                      id="fullName" 
+                    <Input
+                      id="fullName"
                       placeholder="John Doe"
                       value={personalInfo.fullName}
                       onChange={(e) => setPersonalInfo({ ...personalInfo, fullName: e.target.value })}
@@ -170,9 +173,9 @@ const Resume = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input 
-                      id="email" 
-                      type="email" 
+                    <Input
+                      id="email"
+                      type="email"
                       placeholder="john@example.com"
                       value={personalInfo.email}
                       onChange={(e) => setPersonalInfo({ ...personalInfo, email: e.target.value })}
@@ -180,8 +183,8 @@ const Resume = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone</Label>
-                    <Input 
-                      id="phone" 
+                    <Input
+                      id="phone"
                       placeholder="+1 234 567 8900"
                       value={personalInfo.phone}
                       onChange={(e) => setPersonalInfo({ ...personalInfo, phone: e.target.value })}
@@ -189,8 +192,8 @@ const Resume = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="location">Location</Label>
-                    <Input 
-                      id="location" 
+                    <Input
+                      id="location"
                       placeholder="New York, NY"
                       value={personalInfo.location}
                       onChange={(e) => setPersonalInfo({ ...personalInfo, location: e.target.value })}
@@ -237,7 +240,7 @@ const Resume = () => {
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="space-y-2">
                         <Label>Job Title</Label>
-                        <Input 
+                        <Input
                           placeholder="Senior Software Engineer"
                           value={exp.jobTitle}
                           onChange={(e) => updateExperience(exp.id, "jobTitle", e.target.value)}
@@ -245,7 +248,7 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Company</Label>
-                        <Input 
+                        <Input
                           placeholder="Tech Company Inc."
                           value={exp.company}
                           onChange={(e) => updateExperience(exp.id, "company", e.target.value)}
@@ -253,7 +256,7 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Start Date</Label>
-                        <Input 
+                        <Input
                           type="month"
                           value={exp.startDate}
                           onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)}
@@ -261,8 +264,8 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>End Date</Label>
-                        <Input 
-                          type="month" 
+                        <Input
+                          type="month"
                           placeholder="Present"
                           value={exp.endDate}
                           onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)}
@@ -271,8 +274,8 @@ const Resume = () => {
                     </div>
                     <div className="space-y-2">
                       <Label>Description</Label>
-                      <Textarea 
-                        placeholder="Describe your responsibilities and achievements" 
+                      <Textarea
+                        placeholder="Describe your responsibilities and achievements"
                         rows={3}
                         value={exp.description}
                         onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
@@ -310,7 +313,7 @@ const Resume = () => {
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="space-y-2">
                         <Label>Degree</Label>
-                        <Input 
+                        <Input
                           placeholder="Bachelor of Science"
                           value={edu.degree}
                           onChange={(e) => updateEducation(edu.id, "degree", e.target.value)}
@@ -318,7 +321,7 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Field of Study</Label>
-                        <Input 
+                        <Input
                           placeholder="Computer Science"
                           value={edu.field}
                           onChange={(e) => updateEducation(edu.id, "field", e.target.value)}
@@ -326,7 +329,7 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>School</Label>
-                        <Input 
+                        <Input
                           placeholder="University Name"
                           value={edu.school}
                           onChange={(e) => updateEducation(edu.id, "school", e.target.value)}
@@ -334,8 +337,8 @@ const Resume = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Graduation Year</Label>
-                        <Input 
-                          type="number" 
+                        <Input
+                          type="number"
                           placeholder="2020"
                           value={edu.graduationYear}
                           onChange={(e) => updateEducation(edu.id, "graduationYear", e.target.value)}
@@ -364,68 +367,104 @@ const Resume = () => {
           </TabsContent>
 
           <TabsContent value="preview">
-            <Card className="p-8">
-              <div className="max-w-3xl mx-auto space-y-6 bg-white text-gray-900">
-                <div className="text-center border-b pb-6">
-                  <h2 className="text-3xl font-bold">{personalInfo.fullName || "Your Name"}</h2>
-                  <p className="text-gray-600 mt-2">
-                    {personalInfo.email} • {personalInfo.phone} • {personalInfo.location}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2">Professional Summary</h3>
-                  <p className="text-gray-700 whitespace-pre-line">
-                    {personalInfo.summary || "Your professional summary will appear here..."}
-                  </p>
-                </div>
-                {experiences.length > 0 && (
-                  <div>
-                    <h3 className="text-xl font-bold mb-4">Work Experience</h3>
+            <Card className="glass-card border-primary/20">
+              <CardContent className="p-8">
+                <div className="max-w-3xl mx-auto space-y-6">
+                  {/* Header Section */}
+                  <div className="text-center pb-6 border-b border-primary/20">
+                    <h2 className="text-4xl font-bold gradient-text mb-3">{personalInfo.fullName || "Your Name"}</h2>
+                    <div className="flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Mail className="h-3 w-3" />
+                        {personalInfo.email || "email@example.com"}
+                      </span>
+                      <span>•</span>
+                      <span>{personalInfo.phone || "+1 234 567 8900"}</span>
+                      <span>•</span>
+                      <span>{personalInfo.location || "Location"}</span>
+                    </div>
+                  </div>
+
+                  {/* Professional Summary */}
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-bold text-primary flex items-center gap-2">
+                      <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
+                      Professional Summary
+                    </h3>
+                    <p className="text-foreground/90 whitespace-pre-line leading-relaxed pl-10">
+                      {personalInfo.summary || "Your professional summary will appear here..."}
+                    </p>
+                  </div>
+
+                  {/* Work Experience */}
+                  {experiences.length > 0 && (
                     <div className="space-y-4">
-                      {experiences.map((exp) => (
-                        <div key={exp.id}>
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <h4 className="font-semibold">{exp.jobTitle || "Job Title"}</h4>
-                              <p className="text-gray-600">{exp.company || "Company Name"}</p>
+                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
+                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
+                        Work Experience
+                      </h3>
+                      <div className="space-y-5 pl-10">
+                        {experiences.map((exp) => (
+                          <div key={exp.id} className="space-y-2">
+                            <div className="flex justify-between items-start flex-wrap gap-2">
+                              <div>
+                                <h4 className="font-semibold text-lg text-foreground">{exp.jobTitle || "Job Title"}</h4>
+                                <p className="text-muted-foreground font-medium">{exp.company || "Company Name"}</p>
+                              </div>
+                              <span className="text-sm text-muted-foreground bg-secondary px-3 py-1 rounded-full">
+                                {exp.startDate ? new Date(exp.startDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Start"} - {exp.endDate ? new Date(exp.endDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present"}
+                              </span>
                             </div>
-                            <span className="text-gray-500 text-sm">
-                              {exp.startDate ? new Date(exp.startDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : ""} - {exp.endDate ? new Date(exp.endDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present"}
-                            </span>
+                            {exp.description && (
+                              <ul className="list-disc list-inside space-y-1 text-foreground/80 text-sm">
+                                {exp.description.split("\n").filter(line => line.trim()).map((line, i) => (
+                                  <li key={i} className="leading-relaxed">{line}</li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
-                          {exp.description && (
-                            <ul className="list-disc list-inside mt-2 text-gray-700 space-y-1">
-                              {exp.description.split("\n").map((line, i) => (
-                                <li key={i}>{line}</li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-                {educations.length > 0 && (
-                  <div>
-                    <h3 className="text-xl font-bold mb-4">Education</h3>
+                  )}
+
+                  {/* Education */}
+                  {educations.length > 0 && (
                     <div className="space-y-4">
-                      {educations.map((edu) => (
-                        <div key={edu.id}>
-                          <h4 className="font-semibold">{edu.degree} in {edu.field}</h4>
-                          <p className="text-gray-600">{edu.school}</p>
-                          <p className="text-gray-500 text-sm">{edu.graduationYear}</p>
-                        </div>
-                      ))}
+                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
+                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
+                        Education
+                      </h3>
+                      <div className="space-y-4 pl-10">
+                        {educations.map((edu) => (
+                          <div key={edu.id} className="space-y-1">
+                            <h4 className="font-semibold text-foreground">{edu.degree} in {edu.field}</h4>
+                            <p className="text-muted-foreground font-medium">{edu.school}</p>
+                            <p className="text-sm text-muted-foreground">{edu.graduationYear}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-                {skills && (
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">Skills</h3>
-                    <p className="text-gray-700">{skills}</p>
-                  </div>
-                )}
-              </div>
+                  )}
+
+                  {/* Skills */}
+                  {skills && (
+                    <div className="space-y-3">
+                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
+                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
+                        Skills
+                      </h3>
+                      <div className="flex flex-wrap gap-2 pl-10">
+                        {skills.split(",").map((skill, i) => (
+                          <Badge key={i} variant="secondary" className="px-3 py-1">
+                            {skill.trim()}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
             </Card>
           </TabsContent>
         </Tabs>

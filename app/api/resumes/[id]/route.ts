@@ -8,14 +8,15 @@ import { resumeCreateSchema } from '@/lib/validations'
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
-    
+
     const resume = await prisma.resume.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
     })
@@ -38,17 +39,18 @@ export async function GET(
  */
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = resumeCreateSchema.partial().parse(body)
-    
+
     const existing = await prisma.resume.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
     })
@@ -58,7 +60,7 @@ export async function PUT(
     }
 
     const resume = await prisma.resume.update({
-      where: { id: params.id },
+      where: { id: id },
       data: validated,
     })
 
@@ -76,14 +78,15 @@ export async function PUT(
  */
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
-    
+
     const resume = await prisma.resume.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
     })
@@ -93,7 +96,7 @@ export async function DELETE(
     }
 
     await prisma.resume.delete({
-      where: { id: params.id },
+      where: { id: id },
     })
 
     return NextResponse.json({ success: true })

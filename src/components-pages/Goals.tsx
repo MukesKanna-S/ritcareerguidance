@@ -442,23 +442,23 @@ export default function Goals() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Career Goals</h1>
+            <h1 className="text-3xl font-bold gradient-text mb-2">Career Goals</h1>
             <p className="text-muted-foreground">
               Set, track, and achieve your career objectives
             </p>
           </div>
-          <Button onClick={() => handleOpenDialog()}>
+          <Button onClick={() => handleOpenDialog()} className="hover:glow-accent">
             <Plus className="h-4 w-4 mr-2" />
             New Goal
           </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="border-primary/20">
+          <Card className="glass-card border-primary/20">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Target className="h-5 w-5 text-primary" />
-                <CardTitle className="text-lg">Active Goals</CardTitle>
+                <CardTitle className="text-lg gradient-text">Active Goals</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -467,11 +467,11 @@ export default function Goals() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card border-primary/20">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-primary" />
-                <CardTitle className="text-lg">Completed</CardTitle>
+                <CardTitle className="text-lg gradient-text">Completed</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -480,11 +480,11 @@ export default function Goals() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card border-primary/20">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
-                <CardTitle className="text-lg">Avg Progress</CardTitle>
+                <CardTitle className="text-lg gradient-text">Avg Progress</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -496,7 +496,7 @@ export default function Goals() {
 
         <div className="space-y-4">
           {goals.map((goal) => (
-            <Card key={goal.id} className={goal.status === "completed" ? "opacity-75" : ""}>
+            <Card key={goal.id} className={`glass-card transition-all hover:border-accent/50 ${goal.status === "completed" ? "opacity-75" : "hover:glow-accent"}`}>
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="flex-1">

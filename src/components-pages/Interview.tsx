@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
@@ -54,13 +56,13 @@ const Interview = () => {
       <AppLayout>
         <div className="max-w-4xl mx-auto space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Interview Practice</h1>
+            <h1 className="text-3xl font-bold gradient-text">Interview Practice</h1>
             <p className="text-muted-foreground">Prepare for your next interview with AI-powered practice</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             <Card
-              className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 glass-card hover:glow-accent hover:border-accent/50"
               onClick={() => setMode("quiz")}
             >
               <CardHeader>
@@ -91,7 +93,7 @@ const Interview = () => {
             </Card>
 
             <Card
-              className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 glass-card hover:glow-accent hover:border-accent/50"
               onClick={() => setMode("mock")}
             >
               <CardHeader>
@@ -164,7 +166,7 @@ const Interview = () => {
 
     if (showResult) {
       const correctAnswers = quizAnswers.filter((answer, index) => answer === quizQuestions[index].correct).length;
-      
+
       return (
         <AppLayout>
           <div className="max-w-3xl mx-auto space-y-6">
@@ -209,13 +211,12 @@ const Interview = () => {
                           {question.options.map((option, optIndex) => (
                             <div
                               key={optIndex}
-                              className={`text-sm p-2 rounded ${
-                                optIndex === question.correct
-                                  ? "bg-success/20 text-success font-medium"
-                                  : optIndex === userAnswer && !isCorrect
+                              className={`text-sm p-2 rounded ${optIndex === question.correct
+                                ? "bg-success/20 text-success font-medium"
+                                : optIndex === userAnswer && !isCorrect
                                   ? "bg-destructive/20 text-destructive"
                                   : "bg-secondary"
-                              }`}
+                                }`}
                             >
                               {optIndex === question.correct && "✓ "}
                               {option}
@@ -258,8 +259,8 @@ const Interview = () => {
               <CardTitle className="text-2xl">{currentQuestion.question}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <RadioGroup 
-                value={selectedAnswer?.toString()} 
+              <RadioGroup
+                value={selectedAnswer?.toString()}
                 onValueChange={(value) => handleAnswerSelect(parseInt(value))}
                 className="space-y-3"
               >

@@ -20,9 +20,7 @@ const NavLink = React.forwardRef<HTMLAnchorElement, NavLinkProps>(
         ref={ref}
         href={href}
         className={cn(
-          typeof className === "function"
-            ? className({ isActive, isPending: false })
-            : className,
+          className,
           isActive && activeClassName
         )}
         {...props}

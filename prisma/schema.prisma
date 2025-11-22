@@ -40,7 +40,9 @@ model User {
   applications  Application[]
   enrollments   Enrollment[]
   bookings      Booking[]
-  messages      Message[]
+
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
   quizResults   QuizResult[]
   assessments   Assessment[]
   bookmarks     JobBookmark[]
@@ -334,17 +336,19 @@ model Booking {
 // Message
 model Message {
   id          String   @id @default(cuid())
-  userId      String
-  recipientId String?  // For future 1-on-1 messaging
+  senderId    String
+  receiverId  String
   content     String   @db.Text
-  type        String   @default("text") // text, system
+  read        Boolean  @default(false)
   
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sender      User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver    User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
   
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
   
-  @@index([userId])
-  @@index([recipientId])
+  @@index([senderId])
+  @@index([receiverId])
 }
 
 // Quiz

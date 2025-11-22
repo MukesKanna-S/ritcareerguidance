@@ -7,8 +7,9 @@ import { requireAuth } from '@/lib/auth'
  */
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
     const body = await request.json()
@@ -24,7 +25,7 @@ export async function PUT(
     // Verify goal ownership
     const goal = await prisma.goal.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
       include: {
@@ -52,7 +53,7 @@ export async function PUT(
 
     // Recalculate progress
     const allMilestones = await prisma.goalMilestone.findMany({
-      where: { goalId: params.id },
+      where: { goalId: id },
     })
     const doneCount = allMilestones.filter(m => m.done).length
     const totalCount = allMilestones.length
@@ -60,7 +61,7 @@ export async function PUT(
     const newStatus = newProgress === 100 ? 'completed' : 'in-progress'
 
     const updatedGoal = await prisma.goal.update({
-      where: { id: params.id },
+      where: { id: id },
       data: {
         progress: newProgress,
         status: newStatus,

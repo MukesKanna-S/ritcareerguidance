@@ -8,14 +8,15 @@ import { goalUpdateSchema } from '@/lib/validations'
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
-    
+
     const goal = await prisma.goal.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
       include: {
@@ -43,18 +44,19 @@ export async function GET(
  */
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = goalUpdateSchema.parse(body)
-    
+
     // Check ownership
     const existing = await prisma.goal.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
     })
@@ -70,7 +72,7 @@ export async function PUT(
     if (validated.deadline) updateData.deadline = new Date(validated.deadline)
 
     const goal = await prisma.goal.update({
-      where: { id: params.id },
+      where: { id: id },
       data: updateData,
       include: {
         milestones: true,
@@ -97,14 +99,15 @@ export async function PUT(
  */
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
-    
+
     const goal = await prisma.goal.findFirst({
       where: {
-        id: params.id,
+        id: id,
         userId: user.id,
       },
     })
@@ -114,7 +117,7 @@ export async function DELETE(
     }
 
     await prisma.goal.delete({
-      where: { id: params.id },
+      where: { id: id },
     })
 
     return NextResponse.json({ success: true })

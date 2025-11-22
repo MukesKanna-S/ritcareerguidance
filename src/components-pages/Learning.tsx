@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useMemo, useEffect } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
@@ -189,7 +191,7 @@ export default function Learning() {
         const enrollments = JSON.parse(saved);
         setEnrolledCourses(new Set(enrollments));
       }
-      
+
       // Try to load courses and enrollments from API
       try {
         const response = await fetch("/api/courses");
@@ -209,7 +211,7 @@ export default function Learning() {
               category: c.category,
               level: c.level,
             })));
-            
+
             // Update enrollments
             const enrolled = data.courses
               .filter((c: any) => c.enrolled)
@@ -225,16 +227,24 @@ export default function Learning() {
         // Continue with default courses
       }
     };
-    
+
     loadEnrollments();
   }, []);
 
-  const handleEnroll = async (courseId: number) => {
+  const handleEnroll = async (courseId: number | string) => {
     try {
-      // Update UI immediately
-      setEnrolledCourses((prev) => new Set([...prev, courseId]));
-      setCourseProgress((prev) => ({ ...prev, [courseId]: 0 }));
-      
+      // Optimistic UI update
+      const id = typeof courseId === 'string' ? parseInt(courseId) : courseId;
+      setEnrolledCourses((prev) => new Set([...prev, id]));
+      setCourseProgress((prev) => ({ ...prev, [id]: 0 }));
+
+      // Save to localStorage as backup
+      const currentEnrollments = Array.from(enrolledCourses);
+      if (!currentEnrollments.includes(id)) {
+        currentEnrollments.push(id);
+        localStorage.setItem("courseEnrollments", JSON.stringify(currentEnrollments));
+      }
+
       // Sync with API
       try {
         const response = await fetch('/api/courses/enroll', {
@@ -242,35 +252,31 @@ export default function Learning() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ courseId: courseId.toString() }),
         });
-        
+
         if (response.ok) {
           toast.success("Successfully enrolled in course! 🎉");
         } else {
-          toast.success("Enrolled locally! (Database sync failed)");
+          const data = await response.json();
+          // If 401 (unauthorized), we just keep the local state and warn user
+          if (response.status === 401) {
+            toast.info("Course saved locally. Sign in to sync across devices.");
+          } else if (data.error !== "Already enrolled") {
+            console.warn("API sync failed:", data.error);
+            // Don't show error to user if it's just a sync issue, as local state is updated
+          }
         }
-      } catch (error) {
-        console.error("Failed to sync enrollment:", error);
-        toast.success("Enrolled locally! (Database sync failed)");
+      } catch (apiError) {
+        console.warn("API unavailable, saved locally:", apiError);
+        // Fallback is already handled by local state update
       }
-      
-      // Update localStorage to persist enrollment
-      const enrollments = Array.from(enrolledCourses);
-      enrollments.push(courseId);
-      localStorage.setItem("courseEnrollments", JSON.stringify(enrollments));
-      
-      // Trigger update event
-      window.dispatchEvent(new CustomEvent("courseEnrolled", { detail: { courseId } }));
     } catch (error) {
+      console.error("Enrollment error:", error);
       toast.error("Failed to enroll. Please try again.");
     }
   };
 
   const handleContinue = (courseId: number) => {
     toast.success("Opening course...");
-  };
-
-  const handleUpdateProgress = (courseId: number, newProgress: number) => {
-    setCourseProgress((prev) => ({ ...prev, [courseId]: newProgress }));
   };
 
   const filteredCourses = useMemo(() => {
@@ -310,15 +316,15 @@ export default function Learning() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Learning Resources</h1>
+            <h1 className="text-3xl font-bold gradient-text mb-2">Learning Resources</h1>
             <p className="text-muted-foreground">
               Curated courses and materials for your career growth
             </p>
           </div>
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search resources..." 
+            <Input
+              placeholder="Search resources..."
               className="pl-9"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -327,7 +333,7 @@ export default function Learning() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-primary" />
@@ -340,7 +346,7 @@ export default function Learning() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
@@ -353,7 +359,7 @@ export default function Learning() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
@@ -366,7 +372,7 @@ export default function Learning() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Star className="h-5 w-5 text-primary" />
@@ -424,7 +430,7 @@ export default function Learning() {
                             </span>
                           </CardDescription>
                         </div>
-                        <Button onClick={() => handleContinue(course.id)}>Continue</Button>
+                        <Button onClick={() => handleContinue(course.id)} className="hover:glow-accent">Continue</Button>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -452,33 +458,33 @@ export default function Learning() {
               </Card>
             ) : (
               filteredResources.map((resource, idx) => (
-              <Card key={idx} className="hover:bg-accent/5 transition-colors">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        {getTypeIcon(resource.type)}
-                        <CardTitle className="text-lg">{resource.title}</CardTitle>
+                <Card key={idx} className="hover:bg-accent/5 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          {getTypeIcon(resource.type)}
+                          <CardTitle className="text-lg">{resource.title}</CardTitle>
+                        </div>
+                        <CardDescription>
+                          by {resource.author}
+                        </CardDescription>
                       </div>
-                      <CardDescription>
-                        by {resource.author}
-                      </CardDescription>
+                      <Button size="sm" variant="outline">
+                        <ExternalLink className="h-4 w-4" />
+                      </Button>
                     </div>
-                    <Button size="sm" variant="outline">
-                      <ExternalLink className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between">
-                    <Badge variant="outline">{resource.category}</Badge>
-                    <div className="flex items-center gap-1 text-sm">
-                      <Star className="h-4 w-4 fill-primary text-primary" />
-                      <span className="font-medium text-foreground">{resource.rating}</span>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-between">
+                      <Badge variant="outline">{resource.category}</Badge>
+                      <div className="flex items-center gap-1 text-sm">
+                        <Star className="h-4 w-4 fill-primary text-primary" />
+                        <span className="font-medium text-foreground">{resource.rating}</span>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
               ))
             )}
           </TabsContent>
@@ -492,33 +498,33 @@ export default function Learning() {
               </Card>
             ) : (
               filteredRecommendations.map((rec, idx) => (
-              <Card key={idx} className="hover:bg-accent/5 transition-colors">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <CardTitle className="text-xl">{rec.title}</CardTitle>
-                        <Badge className="bg-primary/20 text-primary border-primary/30">
-                          {rec.match}% Match
-                        </Badge>
+                <Card key={idx} className="hover:bg-accent/5 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <CardTitle className="text-xl">{rec.title}</CardTitle>
+                          <Badge className="bg-primary/20 text-primary border-primary/30">
+                            {rec.match}% Match
+                          </Badge>
+                        </div>
+                        <CardDescription className="flex items-center gap-4">
+                          <span>{rec.provider}</span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="h-4 w-4" />
+                            {rec.duration}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Star className="h-4 w-4 fill-primary text-primary" />
+                            {rec.rating}
+                          </span>
+                        </CardDescription>
+                        <p className="text-sm text-muted-foreground mt-2">{rec.reason}</p>
                       </div>
-                      <CardDescription className="flex items-center gap-4">
-                        <span>{rec.provider}</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          {rec.duration}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Star className="h-4 w-4 fill-primary text-primary" />
-                          {rec.rating}
-                        </span>
-                      </CardDescription>
-                      <p className="text-sm text-muted-foreground mt-2">{rec.reason}</p>
+                      <Button onClick={() => handleEnroll(rec.title.length)}>Enroll</Button>
                     </div>
-                    <Button onClick={() => handleEnroll(rec.title.length)}>Enroll</Button>
-                  </div>
-                </CardHeader>
-              </Card>
+                  </CardHeader>
+                </Card>
               ))
             )}
           </TabsContent>

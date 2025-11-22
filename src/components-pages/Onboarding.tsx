@@ -16,7 +16,7 @@ const Onboarding = () => {
     targetRole: "",
     experience: "",
   });
-  const navigate = useRouter();
+  const router = useRouter();
 
   // Pre-fill name from profile if available
   useEffect(() => {
@@ -24,7 +24,7 @@ const Onboarding = () => {
     if (profileData) {
       try {
         const profile = JSON.parse(profileData);
-        const fullName = profile.firstName 
+        const fullName = profile.firstName
           ? `${profile.firstName} ${profile.lastName || ""}`.trim()
           : profile.name || "";
         if (fullName) {
@@ -45,7 +45,7 @@ const Onboarding = () => {
         const nameParts = formData.name.split(" ");
         const userId = localStorage.getItem("currentUserId");
         const userEmail = localStorage.getItem("userEmail") || "";
-        
+
         const profileData = {
           firstName: nameParts[0] || formData.name || "User",
           lastName: nameParts.slice(1).join(" ") || "",
@@ -56,14 +56,14 @@ const Onboarding = () => {
           targetRole: formData.targetRole,
           experience: formData.experience,
         };
-        
+
         // Save to localStorage
         localStorage.setItem("profileData", JSON.stringify(profileData));
         if (userId) {
           localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
         }
         localStorage.setItem("onboardingCompleted", "true");
-        
+
         // Sync with backend API
         try {
           const response = await fetch("/api/me", {
@@ -76,7 +76,7 @@ const Onboarding = () => {
               bio: profileData.bio,
             }),
           });
-          
+
           if (response.ok) {
             console.log("Profile synced with database");
           }
@@ -84,10 +84,10 @@ const Onboarding = () => {
           console.error("Failed to sync profile:", error);
           // Continue anyway - localStorage is saved
         }
-        
+
         // Trigger profile update event
         window.dispatchEvent(new CustomEvent("profileUpdated", { detail: profileData }));
-        
+
         toast.success("Profile saved! Welcome to AI Career Coach! 🎉");
         router.push("/dashboard");
       } catch (error) {
@@ -100,13 +100,13 @@ const Onboarding = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl shadow-lg">
+      <Card className="w-full max-w-2xl shadow-lg glass-card">
         <CardHeader className="space-y-4">
           <div className="flex items-center gap-2">
             <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-primary-foreground" />
             </div>
-            <CardTitle className="text-2xl">Welcome to AI Career Coach</CardTitle>
+            <CardTitle className="text-2xl gradient-text">Welcome to AI Career Coach</CardTitle>
           </div>
           <CardDescription>Let's personalize your experience</CardDescription>
           <Progress value={progress} className="w-full" />
@@ -191,7 +191,7 @@ const Onboarding = () => {
             >
               Back
             </Button>
-            <Button onClick={handleNext} className="gap-2">
+            <Button onClick={handleNext} className="gap-2 hover:glow-accent">
               {step === 3 ? "Get Started" : "Next"}
               <ArrowRight className="h-4 w-4" />
             </Button>

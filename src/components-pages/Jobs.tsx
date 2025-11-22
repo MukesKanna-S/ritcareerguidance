@@ -126,7 +126,12 @@ const Jobs = () => {
     }
   };
 
-  const handleApply = async (job: Job) => {
+  const handleApply = async (job: Job & { link?: string }) => {
+    if (job.link) {
+      window.open(job.link, '_blank');
+      return;
+    }
+
     try {
       const response = await fetch("/api/apply", {
         method: "POST",
@@ -179,11 +184,11 @@ const Jobs = () => {
     <AppLayout>
       <div className="max-w-6xl mx-auto space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Job Recommendations</h1>
+          <h1 className="text-3xl font-bold gradient-text">Job Recommendations</h1>
           <p className="text-muted-foreground">Personalized opportunities based on your profile</p>
         </div>
 
-        <Card>
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div className="flex gap-2">
@@ -235,7 +240,7 @@ const Jobs = () => {
             </Card>
           ) : (
             filteredJobs.map((job) => (
-              <Card key={job.id} className="hover:shadow-lg transition-all duration-300">
+              <Card key={job.id} className="glass-card hover:shadow-lg transition-all duration-300 hover:glow-accent hover:border-accent/50">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
@@ -294,8 +299,8 @@ const Jobs = () => {
                     ))}
                   </div>
                   <div className="flex gap-2 pt-2">
-                    <Button className="flex-1" onClick={() => handleApply(job)}>Apply Now</Button>
-                    <Button variant="outline" className="flex-1" onClick={() => handleViewDetails(job)}>
+                    <Button className="flex-1 hover:glow-accent" onClick={() => handleApply(job)}>Apply Now</Button>
+                    <Button variant="outline" className="flex-1 hover:glow-accent" onClick={() => handleViewDetails(job)}>
                       View Details
                     </Button>
                   </div>

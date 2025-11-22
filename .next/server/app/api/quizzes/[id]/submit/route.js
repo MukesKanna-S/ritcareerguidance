@@ -1,0 +1,11 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/quizzes/[id]/submit/route.js")
+R.c("server/chunks/[root-of-the-server]__d9c9f037._.js")
+R.c("server/chunks/be57d_@google_generative-ai_dist_index_mjs_df7ffed1._.js")
+R.c("server/chunks/be57d_bcryptjs_index_6a523b8c.js")
+R.c("server/chunks/ritcareerguidance_lib_validations_ts_59bac733._.js")
+R.c("server/chunks/ritcareerguidance_310d634d._.js")
+R.c("server/chunks/[root-of-the-server]__d160890d._.js")
+R.c("server/chunks/ritcareerguidance_lib_ai_ts_3f6e4aaa._.js")
+R.c("server/chunks/5ce49__next-internal_server_app_api_quizzes_[id]_submit_route_actions_0401a51e.js")
+R.m(77077)
+module.exports=R.m(77077).exports

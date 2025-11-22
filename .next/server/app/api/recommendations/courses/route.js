@@ -1,0 +1,10 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/recommendations/courses/route.js")
+R.c("server/chunks/[root-of-the-server]__2d11bdc2._.js")
+R.c("server/chunks/be57d_@google_generative-ai_dist_index_mjs_df7ffed1._.js")
+R.c("server/chunks/be57d_bcryptjs_index_6a523b8c.js")
+R.c("server/chunks/ritcareerguidance_310d634d._.js")
+R.c("server/chunks/ritcareerguidance_lib_ai_ts_3f6e4aaa._.js")
+R.c("server/chunks/[root-of-the-server]__d160890d._.js")
+R.c("server/chunks/5ce49__next-internal_server_app_api_recommendations_courses_route_actions_126e2f22.js")
+R.m(89920)
+module.exports=R.m(89920).exports

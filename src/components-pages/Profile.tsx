@@ -220,46 +220,46 @@ const Profile = () => {
     <AppLayout>
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Profile & Settings</h1>
+          <h1 className="text-3xl font-bold gradient-text">Profile & Settings</h1>
           <p className="text-muted-foreground">Manage your account and preferences</p>
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full max-w-md grid-cols-4">
-            <TabsTrigger value="profile" className="gap-2">
+          <TabsList className="grid w-full max-w-md grid-cols-4 glass-card p-1">
+            <TabsTrigger value="profile" className="gap-2 data-[state=active]:gradient-primary data-[state=active]:text-white">
               <User className="h-4 w-4" />
               Profile
             </TabsTrigger>
-            <TabsTrigger value="settings" className="gap-2">
+            <TabsTrigger value="settings" className="gap-2 data-[state=active]:gradient-primary data-[state=active]:text-white">
               <Settings className="h-4 w-4" />
               Settings
             </TabsTrigger>
-            <TabsTrigger value="notifications" className="gap-2">
+            <TabsTrigger value="notifications" className="gap-2 data-[state=active]:gradient-primary data-[state=active]:text-white">
               <Bell className="h-4 w-4" />
               Alerts
             </TabsTrigger>
-            <TabsTrigger value="security" className="gap-2">
+            <TabsTrigger value="security" className="gap-2 data-[state=active]:gradient-primary data-[state=active]:text-white">
               <Lock className="h-4 w-4" />
               Security
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="profile" className="space-y-6">
-            <Card>
+          <TabsContent value="profile" className="space-y-6 mt-6">
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Personal Information</CardTitle>
+                <CardTitle className="gradient-text">Personal Information</CardTitle>
                 <CardDescription>Update your personal details</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center gap-4">
-                  <Avatar className="h-20 w-20">
+                  <Avatar className="h-20 w-20 border-2 border-primary/20">
                     <AvatarImage src="" />
                     <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-primary-foreground text-2xl">
                       {profileData.firstName ? profileData.firstName[0] : "U"}
                       {profileData.lastName ? profileData.lastName[0] : ""}
                     </AvatarFallback>
                   </Avatar>
-                  <Button variant="outline">Change Photo</Button>
+                  <Button variant="outline" className="hover:glow-accent hover:border-accent/50">Change Photo</Button>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -269,6 +269,7 @@ const Profile = () => {
                       id="firstName"
                       value={profileData.firstName}
                       onChange={(e) => handleProfileChange("firstName", e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary"
                     />
                   </div>
                   <div className="space-y-2">
@@ -277,6 +278,7 @@ const Profile = () => {
                       id="lastName"
                       value={profileData.lastName}
                       onChange={(e) => handleProfileChange("lastName", e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary"
                     />
                   </div>
                   <div className="space-y-2">
@@ -286,6 +288,7 @@ const Profile = () => {
                       type="email"
                       value={profileData.email}
                       onChange={(e) => handleProfileChange("email", e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary"
                     />
                   </div>
                   <div className="space-y-2">
@@ -294,6 +297,7 @@ const Profile = () => {
                       id="phone"
                       value={profileData.phone}
                       onChange={(e) => handleProfileChange("phone", e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary"
                     />
                   </div>
                 </div>
@@ -305,22 +309,23 @@ const Profile = () => {
                     value={profileData.bio}
                     onChange={(e) => handleProfileChange("bio", e.target.value)}
                     rows={4}
+                    className="bg-background/50 border-primary/20 focus:border-primary"
                   />
                 </div>
 
-                <Button onClick={handleSaveProfile}>Save Changes</Button>
+                <Button onClick={handleSaveProfile} className="hover:glow-accent">Save Changes</Button>
               </CardContent>
             </Card>
           </TabsContent>
 
-          <TabsContent value="settings" className="space-y-6">
-            <Card>
+          <TabsContent value="settings" className="space-y-6 mt-6">
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Preferences</CardTitle>
+                <CardTitle className="gradient-text">Preferences</CardTitle>
                 <CardDescription>Customize your experience</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Email Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive updates via email</p>
@@ -330,7 +335,7 @@ const Profile = () => {
                     onCheckedChange={(checked) => handleSettingsChange("emailNotifications", checked)}
                   />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Job Alerts</Label>
                     <p className="text-sm text-muted-foreground">Get notified about new job matches</p>
@@ -340,7 +345,7 @@ const Profile = () => {
                     onCheckedChange={(checked) => handleSettingsChange("jobAlerts", checked)}
                   />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Weekly Reports</Label>
                     <p className="text-sm text-muted-foreground">Receive weekly progress reports</p>
@@ -354,14 +359,14 @@ const Profile = () => {
             </Card>
           </TabsContent>
 
-          <TabsContent value="notifications" className="space-y-6">
-            <Card>
+          <TabsContent value="notifications" className="space-y-6 mt-6">
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Notification Settings</CardTitle>
+                <CardTitle className="gradient-text">Notification Settings</CardTitle>
                 <CardDescription>Manage how you receive notifications</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Push Notifications</Label>
                     <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
@@ -371,7 +376,7 @@ const Profile = () => {
                     onCheckedChange={(checked) => handleNotificationChange("pushNotifications", checked)}
                   />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Application Updates</Label>
                     <p className="text-sm text-muted-foreground">Updates on your job applications</p>
@@ -381,7 +386,7 @@ const Profile = () => {
                     onCheckedChange={(checked) => handleNotificationChange("applicationUpdates", checked)}
                   />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="space-y-0.5">
                     <Label>Interview Reminders</Label>
                     <p className="text-sm text-muted-foreground">Reminders before scheduled interviews</p>
@@ -395,10 +400,10 @@ const Profile = () => {
             </Card>
           </TabsContent>
 
-          <TabsContent value="security" className="space-y-6">
-            <Card>
+          <TabsContent value="security" className="space-y-6 mt-6">
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle>Security Settings</CardTitle>
+                <CardTitle className="gradient-text">Security Settings</CardTitle>
                 <CardDescription>Keep your account secure</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -409,6 +414,7 @@ const Profile = () => {
                     type="password"
                     value={passwordData.currentPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
+                    className="bg-background/50 border-primary/20 focus:border-primary"
                   />
                 </div>
                 <div className="space-y-2">
@@ -418,6 +424,7 @@ const Profile = () => {
                     type="password"
                     value={passwordData.newPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+                    className="bg-background/50 border-primary/20 focus:border-primary"
                   />
                 </div>
                 <div className="space-y-2">
@@ -427,9 +434,10 @@ const Profile = () => {
                     type="password"
                     value={passwordData.confirmPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+                    className="bg-background/50 border-primary/20 focus:border-primary"
                   />
                 </div>
-                <Button onClick={handlePasswordChange}>Update Password</Button>
+                <Button onClick={handlePasswordChange} className="hover:glow-accent">Update Password</Button>
               </CardContent>
             </Card>
           </TabsContent>

@@ -115,7 +115,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-lg">
+      <Card className="w-full max-w-md shadow-lg glass-card">
         <CardHeader className="space-y-4 text-center">
           <div className="flex justify-center">
             <div className="h-16 w-16 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
@@ -123,7 +123,7 @@ const Login = () => {
             </div>
           </div>
           <div>
-            <CardTitle className="text-2xl">AI Career Coach</CardTitle>
+            <CardTitle className="text-2xl gradient-text">AI Career Coach</CardTitle>
             <CardDescription>Your personalized career guidance platform</CardDescription>
           </div>
         </CardHeader>
@@ -166,7 +166,7 @@ const Login = () => {
                     />
                   </div>
                 </div>
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full hover:glow-accent" disabled={isLoading}>
                   {isLoading ? "Logging in..." : "Login"}
                 </Button>
               </form>
@@ -183,7 +183,7 @@ const Login = () => {
               <Button
                 type="button"
                 variant="outline"
-                className="w-full"
+                className="w-full hover:glow-accent"
                 onClick={handleGoogleSignIn}
                 disabled={isLoading}
               >
@@ -273,7 +273,7 @@ const Login = () => {
                     />
                   </div>
                 </div>
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full hover:glow-accent" disabled={isLoading}>
                   {isLoading ? "Creating account..." : "Create Account"}
                 </Button>
               </form>
@@ -290,7 +290,7 @@ const Login = () => {
               <Button
                 type="button"
                 variant="outline"
-                className="w-full"
+                className="w-full hover:glow-accent"
                 onClick={handleGoogleSignIn}
                 disabled={isLoading}
               >

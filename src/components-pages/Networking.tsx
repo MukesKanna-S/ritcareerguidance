@@ -1,4 +1,6 @@
-import { useState, useMemo } from "react";
+"use client"
+
+import { useState, useMemo, useEffect } from "react";
 import { AppLayout } from "@/src/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
@@ -6,41 +8,9 @@ import { Input } from "@/src/components/ui/input";
 import { Avatar, AvatarFallback } from "@/src/components/ui/avatar";
 import { Badge } from "@/src/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/tabs";
-import { Users, Search, MessageSquare, Calendar, Linkedin, Award, Building2, MapPin } from "lucide-react";
+import { Users, Search, MessageSquare, Calendar, Linkedin, Award, Building2, MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
-
-const mentors = [
-  {
-    name: "Sarah Johnson",
-    role: "Senior Software Engineer",
-    company: "Google",
-    location: "San Francisco, CA",
-    expertise: ["System Design", "React", "Leadership"],
-    sessions: 24,
-    rating: 4.9,
-    available: true
-  },
-  {
-    name: "Michael Chen",
-    role: "Tech Lead",
-    company: "Microsoft",
-    location: "Seattle, WA",
-    expertise: ["Cloud Architecture", "Microservices", "DevOps"],
-    sessions: 18,
-    rating: 4.8,
-    available: true
-  },
-  {
-    name: "Emily Rodriguez",
-    role: "Engineering Manager",
-    company: "Meta",
-    location: "New York, NY",
-    expertise: ["Career Growth", "Team Management", "Communication"],
-    sessions: 31,
-    rating: 5.0,
-    available: false
-  },
-];
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/src/components/ui/dialog";
 
 const connections = [
   {
@@ -121,13 +91,70 @@ export default function Networking() {
   const [searchQuery, setSearchQuery] = useState("");
   const [registeredEvents, setRegisteredEvents] = useState<Set<string>>(new Set(["React Advanced Conference 2024", "System Design Workshop"]));
   const [joinedGroups, setJoinedGroups] = useState<Set<string>>(new Set());
+  const [mentors, setMentors] = useState<any[]>([]);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [activeChatUser, setActiveChatUser] = useState<any>(null);
+  const [chatMessage, setChatMessage] = useState("");
+  const [messages, setMessages] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchMentors = async () => {
+      try {
+        const response = await fetch('/api/mentors');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.mentors) {
+            setMentors(data.mentors);
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch mentors:", error);
+      }
+    };
+
+    fetchMentors();
+  }, []);
 
   const handleBookSession = (mentorName: string) => {
     toast.success(`Session booking request sent to ${mentorName}!`);
   };
 
-  const handleMessage = (name: string) => {
-    toast.success(`Opening conversation with ${name}...`);
+  const handleMessage = async (user: any) => {
+    setActiveChatUser(user);
+    setChatOpen(true);
+    // In a real app, we would fetch messages here
+    // const response = await fetch(`/api/messages?userId=${user.id}`);
+    // if (response.ok) { setMessages(await response.json().messages); }
+    setMessages([
+      { id: 1, senderId: 'other', content: `Hi! How can I help you with your career goals?`, createdAt: new Date().toISOString() }
+    ]);
+  };
+
+  const sendMessage = async () => {
+    if (!chatMessage.trim()) return;
+
+    const newMessage = {
+      id: Date.now(),
+      senderId: 'me',
+      content: chatMessage,
+      createdAt: new Date().toISOString()
+    };
+
+    setMessages([...messages, newMessage]);
+    setChatMessage("");
+
+    // Persist to API (simulated for now as we don't have auth context fully wired in this component)
+    /*
+    try {
+      await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ receiverId: activeChatUser.id, content: chatMessage })
+      });
+    } catch (error) {
+      console.error("Failed to send message:", error);
+    }
+    */
   };
 
   const handleRegisterEvent = (eventTitle: string) => {
@@ -147,9 +174,9 @@ export default function Networking() {
       (m) =>
         m.name.toLowerCase().includes(query) ||
         m.company.toLowerCase().includes(query) ||
-        m.expertise.some((e) => e.toLowerCase().includes(query))
+        m.expertise.some((e: string) => e.toLowerCase().includes(query))
     );
-  }, [searchQuery]);
+  }, [searchQuery, mentors]);
 
   const filteredConnections = useMemo(() => {
     if (!searchQuery) return connections;
@@ -167,15 +194,15 @@ export default function Networking() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Networking & Mentorship</h1>
+            <h1 className="text-3xl font-bold gradient-text mb-2">Networking & Mentorship</h1>
             <p className="text-muted-foreground">
               Connect with professionals and grow your network
             </p>
           </div>
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search people..." 
+            <Input
+              placeholder="Search people..."
               className="pl-9"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -184,7 +211,7 @@ export default function Networking() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
@@ -197,7 +224,7 @@ export default function Networking() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
@@ -210,7 +237,7 @@ export default function Networking() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <Calendar className="h-5 w-5 text-primary" />
@@ -223,7 +250,7 @@ export default function Networking() {
             </CardContent>
           </Card>
 
-          <Card className="border-primary/20">
+          <Card className="glass-card">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
                 <MessageSquare className="h-5 w-5 text-primary" />
@@ -254,57 +281,57 @@ export default function Networking() {
               </Card>
             ) : (
               filteredMentors.map((mentor, idx) => (
-              <Card key={idx} className="hover:bg-accent/5 transition-colors">
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <Avatar className="h-16 w-16">
-                      <AvatarFallback className="bg-primary text-primary-foreground text-lg">
-                        {mentor.name.split(" ").map(n => n[0]).join("")}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <CardTitle className="text-lg mb-1">{mentor.name}</CardTitle>
-                      <CardDescription className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <Building2 className="h-4 w-4" />
-                          <span>{mentor.role} at {mentor.company}</span>
+                <Card key={idx} className="hover:bg-accent/5 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-start gap-4">
+                      <Avatar className="h-16 w-16">
+                        <AvatarFallback className="bg-primary text-primary-foreground text-lg">
+                          {mentor.name.split(" ").map((n: string) => n[0]).join("")}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg mb-1">{mentor.name}</CardTitle>
+                        <div className="space-y-1 text-sm text-muted-foreground">
+                          <div className="flex items-center gap-2">
+                            <Building2 className="h-4 w-4" />
+                            <span>{mentor.role} at {mentor.company}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <MapPin className="h-4 w-4" />
+                            <span>{mentor.location}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4" />
-                          <span>{mentor.location}</span>
-                        </div>
-                      </CardDescription>
+                      </div>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex flex-wrap gap-2">
-                    {mentor.expertise.map((skill, i) => (
-                      <Badge key={i} variant="outline">{skill}</Badge>
-                    ))}
-                  </div>
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
-                    <span>{mentor.sessions} sessions completed</span>
-                    <span className="flex items-center gap-1">
-                      <Award className="h-4 w-4 text-primary" />
-                      {mentor.rating} rating
-                    </span>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button 
-                      className="flex-1" 
-                      disabled={!mentor.available}
-                      onClick={() => handleBookSession(mentor.name)}
-                    >
-                      <Calendar className="h-4 w-4 mr-2" />
-                      {mentor.available ? "Book Session" : "Unavailable"}
-                    </Button>
-                    <Button variant="outline" onClick={() => handleMessage(mentor.name)}>
-                      <MessageSquare className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {mentor.expertise.map((skill: string, i: number) => (
+                        <Badge key={i} variant="outline">{skill}</Badge>
+                      ))}
+                    </div>
+                    <div className="flex items-center justify-between text-sm text-muted-foreground">
+                      <span>{mentor.sessions} sessions completed</span>
+                      <span className="flex items-center gap-1">
+                        <Award className="h-4 w-4 text-primary" />
+                        {mentor.rating} rating
+                      </span>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        className="flex-1 hover:glow-accent"
+                        disabled={!mentor.available}
+                        onClick={() => handleBookSession(mentor.name)}
+                      >
+                        <Calendar className="h-4 w-4 mr-2" />
+                        {mentor.available ? "Book Session" : "Unavailable"}
+                      </Button>
+                      <Button variant="outline" className="hover:glow-accent" onClick={() => handleMessage(mentor)}>
+                        <MessageSquare className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
               ))
             )}
           </TabsContent>
@@ -318,47 +345,47 @@ export default function Networking() {
               </Card>
             ) : (
               filteredConnections.map((connection, idx) => (
-              <Card key={idx} className="hover:bg-accent/5 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <Avatar className="h-12 w-12">
-                        <AvatarFallback className="bg-secondary text-secondary-foreground">
-                          {connection.name.split(" ").map(n => n[0]).join("")}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <CardTitle className="text-lg">{connection.name}</CardTitle>
-                        <CardDescription>
-                          {connection.role} at {connection.company}
-                        </CardDescription>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {connection.mutualConnections} mutual connections
-                        </p>
+                <Card key={idx} className="hover:bg-accent/5 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <Avatar className="h-12 w-12">
+                          <AvatarFallback className="bg-secondary text-secondary-foreground">
+                            {connection.name.split(" ").map(n => n[0]).join("")}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <CardTitle className="text-lg">{connection.name}</CardTitle>
+                          <div className="text-sm text-muted-foreground">
+                            {connection.role} at {connection.company}
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            {connection.mutualConnections} mutual connections
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm" onClick={() => handleMessage(connection)}>
+                          <MessageSquare className="h-4 w-4 mr-2" />
+                          Message
+                        </Button>
+                        <Button variant="outline" size="sm" onClick={() => toast.info("Opening LinkedIn profile...")}>
+                          <Linkedin className="h-4 w-4" />
+                        </Button>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm" onClick={() => handleMessage(connection.name)}>
-                        <MessageSquare className="h-4 w-4 mr-2" />
-                        Message
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={() => toast.info("Opening LinkedIn profile...")}>
-                        <Linkedin className="h-4 w-4" />
-                      </Button>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-between">
+                      <div className="flex gap-2">
+                        {connection.tags.map((tag, i) => (
+                          <Badge key={i} variant="outline">{tag}</Badge>
+                        ))}
+                      </div>
+                      <span className="text-sm text-muted-foreground">{connection.recent}</span>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-2">
-                      {connection.tags.map((tag, i) => (
-                        <Badge key={i} variant="outline">{tag}</Badge>
-                      ))}
-                    </div>
-                    <span className="text-sm text-muted-foreground">{connection.recent}</span>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
               ))
             )}
           </TabsContent>
@@ -367,42 +394,42 @@ export default function Networking() {
             {events.map((event, idx) => {
               const isRegistered = registeredEvents.has(event.title);
               return (
-              <Card key={idx}>
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <CardTitle className="text-xl">{event.title}</CardTitle>
-                        {isRegistered && (
-                          <Badge className="bg-primary/20 text-primary border-primary/30">
-                            Registered
-                          </Badge>
-                        )}
-                      </div>
-                      <CardDescription className="space-y-1">
-                        <div className="flex items-center gap-4">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" />
-                            {event.date}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <MapPin className="h-4 w-4" />
-                            {event.location}
-                          </span>
-                          <Badge variant="outline">{event.type}</Badge>
+                <Card key={idx}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <CardTitle className="text-xl">{event.title}</CardTitle>
+                          {isRegistered && (
+                            <Badge className="bg-primary/20 text-primary border-primary/30">
+                              Registered
+                            </Badge>
+                          )}
                         </div>
-                        <p className="text-sm">{event.attendees} attendees expected</p>
-                      </CardDescription>
+                        <div className="space-y-1 text-sm text-muted-foreground">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              {event.date}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <MapPin className="h-4 w-4" />
+                              {event.location}
+                            </span>
+                            <Badge variant="outline">{event.type}</Badge>
+                          </div>
+                          <p className="text-sm">{event.attendees} attendees expected</p>
+                        </div>
+                      </div>
+                      <Button
+                        disabled={isRegistered}
+                        onClick={() => !isRegistered && handleRegisterEvent(event.title)}
+                      >
+                        {isRegistered ? "Registered" : "Register"}
+                      </Button>
                     </div>
-                    <Button 
-                      disabled={isRegistered}
-                      onClick={() => !isRegistered && handleRegisterEvent(event.title)}
-                    >
-                      {isRegistered ? "Registered" : "Register"}
-                    </Button>
-                  </div>
-                </CardHeader>
-              </Card>
+                  </CardHeader>
+                </Card>
               );
             })}
           </TabsContent>
@@ -411,34 +438,72 @@ export default function Networking() {
             {groups.map((group, idx) => {
               const isJoined = joinedGroups.has(group.name);
               return (
-              <Card key={idx} className="hover:bg-accent/5 transition-colors">
-                <CardHeader>
-                  <CardTitle className="text-lg">{group.name}</CardTitle>
-                  <CardDescription>
-                    {group.members.toLocaleString()} members • {group.activity}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex flex-wrap gap-2">
-                    {group.topics.map((topic, i) => (
-                      <Badge key={i} variant="outline">{topic}</Badge>
-                    ))}
-                  </div>
-                  <Button 
-                    className="w-full"
-                    onClick={() => !isJoined && handleJoinGroup(group.name)}
-                    disabled={isJoined}
-                  >
-                    <Users className="h-4 w-4 mr-2" />
-                    {isJoined ? "Joined" : "Join Group"}
-                  </Button>
-                </CardContent>
-              </Card>
+                <Card key={idx} className="hover:bg-accent/5 transition-colors">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{group.name}</CardTitle>
+                    <CardDescription>
+                      {group.members.toLocaleString()} members • {group.activity}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {group.topics.map((topic, i) => (
+                        <Badge key={i} variant="outline">{topic}</Badge>
+                      ))}
+                    </div>
+                    <Button
+                      className="w-full"
+                      onClick={() => !isJoined && handleJoinGroup(group.name)}
+                      disabled={isJoined}
+                    >
+                      <Users className="h-4 w-4 mr-2" />
+                      {isJoined ? "Joined" : "Join Group"}
+                    </Button>
+                  </CardContent>
+                </Card>
               );
             })}
           </TabsContent>
         </Tabs>
+
+        <Dialog open={chatOpen} onOpenChange={setChatOpen}>
+          <DialogContent className="sm:max-w-[500px]">
+            <DialogHeader>
+              <DialogTitle>Chat with {activeChatUser?.name}</DialogTitle>
+            </DialogHeader>
+            <div className="h-[300px] overflow-y-auto border rounded-md p-4 space-y-4">
+              {messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex ${msg.senderId === 'me' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-[80%] rounded-lg p-3 ${msg.senderId === 'me'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted'
+                      }`}
+                  >
+                    <p className="text-sm">{msg.content}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <DialogFooter>
+              <div className="flex w-full gap-2">
+                <Input
+                  placeholder="Type a message..."
+                  value={chatMessage}
+                  onChange={(e) => setChatMessage(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
+                />
+                <Button onClick={sendMessage}>
+                  <Send className="h-4 w-4" />
+                </Button>
+              </div>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
-    </AppLayout>
+    </AppLayout >
   );
 }

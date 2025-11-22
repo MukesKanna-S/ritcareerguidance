@@ -9,17 +9,18 @@ import { quizSubmitSchema } from '@/lib/validations'
  */
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = quizSubmitSchema.parse(body)
-    
+
     // Get quiz
     const quiz = await prisma.quiz.findUnique({
-      where: { id: params.id },
+      where: { id: id },
     })
 
     if (!quiz) {
@@ -27,7 +28,7 @@ export async function POST(
     }
 
     const questions = quiz.questions as any[]
-    
+
     // Calculate score
     let correct = 0
     questions.forEach((q, i) => {
@@ -45,7 +46,7 @@ export async function POST(
         answers: validated.answers,
         transcription: validated.transcription,
       })
-      
+
       try {
         feedback = JSON.parse(aiResponse.content)
       } catch {
@@ -72,7 +73,7 @@ export async function POST(
     const result = await prisma.quizResult.create({
       data: {
         userId: user.id,
-        quizId: params.id,
+        quizId: id,
         score,
         answers: validated.answers,
         transcription: validated.transcription,

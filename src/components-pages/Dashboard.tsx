@@ -156,7 +156,7 @@ const Dashboard = () => {
   const quickActions = [
     { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
     { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
-    { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-success to-success/80" },
+    { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-primary to-primary/80" },
     { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
   ];
 
@@ -164,7 +164,7 @@ const Dashboard = () => {
     <AppLayout>
       <div className="space-y-6 max-w-7xl mx-auto">
         <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back, {userName}!</h1>
+          <h1 className="text-3xl font-bold gradient-text mb-2">Welcome back, {userName}!</h1>
           <p className="text-muted-foreground">Here's your career progress overview</p>
         </div>
 
@@ -172,20 +172,20 @@ const Dashboard = () => {
           {quickActions.map((action) => (
             <Card
               key={action.title}
-              className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              className="glass-card cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 hover:glow-accent"
               onClick={() => router.push(action.path)}
             >
               <CardHeader className="space-y-0 pb-4">
-                <div className={`h-12 w-12 rounded-lg bg-gradient-to-br ${action.color} flex items-center justify-center mb-4`}>
+                <div className={`h-12 w-12 rounded-lg bg-gradient-to-br ${action.color} flex items-center justify-center mb-4 shadow-lg`}>
                   <action.icon className="h-6 w-6 text-white" />
                 </div>
                 <CardTitle className="text-lg">{action.title}</CardTitle>
                 <CardDescription>{action.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Button variant="ghost" className="w-full justify-between group">
+                <Button variant="ghost" className="w-full justify-between group hover:bg-primary/10">
                   Get Started
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 text-primary" />
                 </Button>
               </CardContent>
             </Card>
@@ -193,11 +193,11 @@ const Dashboard = () => {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card className="glass-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
-                Career Progress
+                <span className="gradient-text">Career Progress</span>
               </CardTitle>
               <CardDescription>Your journey to landing your dream job</CardDescription>
             </CardHeader>
@@ -205,44 +205,44 @@ const Dashboard = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Profile Completion</span>
-                  <span className="font-medium">{stats.profileCompletion}%</span>
+                  <span className="font-medium text-primary">{stats.profileCompletion}%</span>
                 </div>
-                <Progress value={stats.profileCompletion} />
+                <Progress value={stats.profileCompletion} className="h-2" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Applications Sent</span>
-                  <span className="font-medium">{stats.applicationsSent}/20</span>
+                  <span className="font-medium text-primary">{stats.applicationsSent}/20</span>
                 </div>
-                <Progress value={Math.min((stats.applicationsSent / 20) * 100, 100)} />
+                <Progress value={Math.min((stats.applicationsSent / 20) * 100, 100)} className="h-2" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Interview Ready</span>
-                  <span className="font-medium">{stats.interviewReady}%</span>
+                  <span className="font-medium text-primary">{stats.interviewReady}%</span>
                 </div>
-                <Progress value={stats.interviewReady} />
+                <Progress value={stats.interviewReady} className="h-2" />
               </div>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="glass-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
-                Recent Activity
+                <span className="gradient-text">Recent Activity</span>
               </CardTitle>
               <CardDescription>Your latest career actions</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {recentActivity.map((activity, i) => (
-                  <div key={i} className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <div key={i} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
                       <activity.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium">{activity.action}</p>
+                      <p className="text-sm font-medium text-foreground">{activity.action}</p>
                       <p className="text-xs text-muted-foreground">{activity.time}</p>
                     </div>
                   </div>
