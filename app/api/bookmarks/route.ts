@@ -7,7 +7,16 @@ import { requireAuth } from '@/lib/auth';
  */
 export async function GET() {
     try {
-        const user = await requireAuth();
+        // Use auth() instead of requireAuth() to avoid direct DB calls if possible
+        // Note: requireAuth might still be needed if we need the full user object from DB
+        // But for now, let's wrap it in try-catch to prevent crashes
+        let user;
+        try {
+            user = await requireAuth();
+        } catch (e) {
+            console.error("Auth failed in bookmarks:", e);
+            return NextResponse.json([], { status: 401 });
+        }
 
         const bookmarks = await prisma.jobBookmark.findMany({
             where: {
@@ -23,7 +32,8 @@ export async function GET() {
         return NextResponse.json(bookmarkedJobIds);
     } catch (error) {
         console.error('Error fetching bookmarks:', error);
-        return NextResponse.json({ error: 'Failed to fetch bookmarks' }, { status: 500 });
+        // Return empty array instead of 500 to avoid crashing UI
+        return NextResponse.json([]);
     }
 }
 

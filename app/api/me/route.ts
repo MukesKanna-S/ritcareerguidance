@@ -26,8 +26,15 @@ export async function GET(request: NextRequest) {
       },
     })
 
+    if (!profile) {
+      return NextResponse.json({ error: "Profile not found" }, { status: 404 })
+    }
+
     return NextResponse.json(profile)
   } catch (error: any) {
+    if (error.message === "Unauthorized") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
     return NextResponse.json(
       { error: error.message },
       { status: 500 }

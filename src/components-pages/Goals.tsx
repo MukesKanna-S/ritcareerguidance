@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/tabs";
 import { Target, Plus, Calendar, TrendingUp, CheckCircle2, Clock, Trash2, Edit, X, ListChecks } from "lucide-react";
 import { toast } from "sonner";
+import { addActivity } from "@/src/lib/activity";
 
 type Milestone = {
   name: string;
@@ -214,6 +215,10 @@ export default function Goals() {
       })
     );
 
+    if (newDoneState) {
+      addActivity(`Completed milestone: ${milestone.name}`, 'CheckCircle2');
+    }
+
     // Sync with API
     try {
       const response = await fetch(`/api/goals/${goalId}/milestones`, {
@@ -408,6 +413,7 @@ export default function Goals() {
         }
 
         toast.success("Goal created! ✅");
+        addActivity(`Set new goal: ${formData.title}`, 'TrendingUp');
       }
 
       setIsDialogOpen(false);

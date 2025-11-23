@@ -11,6 +11,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/ta
 import { Plus, Download, Eye, Trash2, Mail } from "lucide-react";
 import { Badge } from "@/src/components/ui/badge";
 import { toast } from "sonner";
+import { addActivity } from "@/src/lib/activity";
+
+type PersonalInfo = {
+  fullName: string;
+  email: string;
+  phone: string;
+  location: string;
+  linkedin: string;
+  website: string;
+  summary: string;
+};
 
 type Experience = {
   id: number;
@@ -31,11 +42,13 @@ type Education = {
 
 const Resume = () => {
   const [activeTab, setActiveTab] = useState("edit");
-  const [personalInfo, setPersonalInfo] = useState({
+  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>({
     fullName: "John Doe",
     email: "john@example.com",
     phone: "+1 234 567 8900",
     location: "New York, NY",
+    linkedin: "",
+    website: "",
     summary: "Experienced software engineer with a passion for building scalable applications...",
   });
   const [experiences, setExperiences] = useState<Experience[]>([
@@ -80,6 +93,13 @@ const Resume = () => {
     // Store timestamp for activity tracking
     localStorage.setItem("resumeUpdatedAt", new Date().toISOString());
   }, [personalInfo, experiences, educations, skills]);
+
+  const handleSave = () => {
+    // In a real app, this would save to the backend
+    // For now, we just trigger the activity update
+    addActivity("Updated resume", "FileText");
+    toast.success("Resume saved successfully!");
+  };
 
   const handleDownload = () => {
     toast.success("Resume downloaded! (In a real app, this would generate a PDF)");
@@ -144,6 +164,9 @@ const Resume = () => {
             <Button className="gap-2 hover:glow-accent" onClick={handleDownload}>
               <Download className="h-4 w-4" />
               Download PDF
+            </Button>
+            <Button className="gap-2 hover:glow-accent" onClick={handleSave}>
+              Save Changes
             </Button>
           </div>
         </div>

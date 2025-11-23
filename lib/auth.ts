@@ -13,12 +13,26 @@ export async function requireAuth() {
   }
 
   // Get full user from database
-  const user = await prisma.user.findUnique({
+  let user = await prisma.user.findUnique({
     where: { email: session.user.email }
   })
 
+  // If user exists in session but not in DB (e.g. after DB reset), recreate them
   if (!user) {
-    throw new Error("User not found")
+    console.log("User found in session but not in DB. Recreating user:", session.user.email)
+    try {
+      user = await prisma.user.create({
+        data: {
+          email: session.user.email,
+          name: session.user.name,
+          image: session.user.image,
+          // Add default fields if needed
+        }
+      })
+    } catch (error) {
+      console.error("Failed to recreate user:", error)
+      throw new Error("Failed to sync user profile")
+    }
   }
 
   return user

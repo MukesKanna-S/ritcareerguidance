@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import AIRecommendations from "@/src/components/dashboard/AIRecommendations";
+import { getRecentActivities } from "@/src/lib/activity";
 
 import { useSession } from "next-auth/react";
 
@@ -127,30 +128,31 @@ const Dashboard = () => {
     });
 
     // Calculate recent activity
-    const activities: any[] = [];
+    const updateActivities = () => {
+      const activities = getRecentActivities();
+      if (activities.length === 0) {
+        setRecentActivity([
+          { action: "Start by building your resume", time: "Get started", icon: FileText },
+          { action: "Set your career goals", time: "Recommended", icon: CheckCircle2 }
+        ]);
+      } else {
+        // Format time ago for each activity
+        const formattedActivities = activities.map(activity => ({
+          ...activity,
+          time: getTimeAgo(new Date(activity.timestamp))
+        }));
+        setRecentActivity(formattedActivities);
+      }
+    };
 
-    // Check resume updates
-    const resumeTimestamp = localStorage.getItem("resumeUpdatedAt");
-    if (resumeData && resumeTimestamp) {
-      const timeAgo = getTimeAgo(new Date(resumeTimestamp));
-      activities.push({ action: "Updated resume", time: timeAgo, icon: FileText });
-    }
+    updateActivities();
 
-    if (completedGoals.length > 0) {
-      activities.push({ action: `Completed ${completedGoals.length} goal${completedGoals.length > 1 ? 's' : ''}`, time: "Recently", icon: CheckCircle2 });
-    }
+    // Listen for activity updates
+    window.addEventListener('activityUpdated', updateActivities);
 
-    if (bookmarkedJobs.length > 0) {
-      activities.push({ action: `Bookmarked ${bookmarkedJobs.length} job${bookmarkedJobs.length > 1 ? 's' : ''}`, time: "Recently", icon: Briefcase });
-    }
-
-    // Show placeholder if no activities
-    if (activities.length === 0) {
-      activities.push({ action: "Start by building your resume", time: "Get started", icon: FileText });
-      activities.push({ action: "Set your career goals", time: "Recommended", icon: CheckCircle2 });
-    }
-
-    setRecentActivity(activities.slice(0, 3));
+    return () => {
+      window.removeEventListener('activityUpdated', updateActivities);
+    };
   }, [refreshKey]);
 
   const quickActions = [

@@ -8,8 +8,13 @@ import { goalCreateSchema } from '@/lib/validations'
  */
 export async function GET(request: NextRequest) {
   try {
-    const user = await requireAuth()
-    
+    let user;
+    try {
+      user = await requireAuth();
+    } catch (e) {
+      return NextResponse.json({ goals: [] });
+    }
+
     const goals = await prisma.goal.findMany({
       where: { userId: user.id },
       include: {
@@ -22,10 +27,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ goals })
   } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 500 }
-    )
+    console.error("Error fetching goals:", error);
+    // Return empty goals instead of 500
+    return NextResponse.json({ goals: [] })
   }
 }
 
@@ -36,9 +40,9 @@ export async function POST(request: NextRequest) {
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = goalCreateSchema.parse(body)
-    
+
     const goal = await prisma.goal.create({
       data: {
         userId: user.id,

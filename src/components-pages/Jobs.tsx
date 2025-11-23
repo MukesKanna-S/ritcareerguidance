@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Search, MapPin, Briefcase, DollarSign, Clock, Bookmark, BookmarkCheck, Filter } from "lucide-react";
 import { toast } from "sonner";
 import { formatSalaryRange, INDIAN_COMPANIES, INDIAN_CITIES } from "@/src/lib/india-localization";
+import { addActivity } from "@/src/lib/activity";
 
 type Job = {
   id: string;
@@ -97,6 +98,12 @@ const Jobs = () => {
       if (response.ok) {
         const data = await response.json();
         toast.success(data.message);
+        if (!isBookmarked) {
+          const job = jobs.find(j => j.id === jobId);
+          if (job) {
+            addActivity(`Bookmarked ${job.title}`, 'Briefcase');
+          }
+        }
       } else {
         // Revert on failure
         setBookmarkedJobs((prev) => {
@@ -142,6 +149,7 @@ const Jobs = () => {
       if (response.ok) {
         const data = await response.json();
         toast.success(data.message || `Application submitted for ${job.title} at ${job.company}! ✅`);
+        addActivity(`Applied to ${job.title} at ${job.company}`, 'Briefcase');
       } else {
         const error = await response.json();
         toast.error(error.error || "Failed to submit application");

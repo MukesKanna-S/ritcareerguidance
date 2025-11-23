@@ -148,8 +148,8 @@ const CoverLetter = () => {
                 <Textarea
                   id="jobDesc"
                   placeholder="Paste the job description to help AI personalize your letter"
-                  rows={4}
-                  className="resize-none"
+                  rows={6}
+                  className="resize-none scrollbar-hide"
                   value={formData.jobDesc}
                   onChange={(e) => setFormData({ ...formData, jobDesc: e.target.value })}
                 />

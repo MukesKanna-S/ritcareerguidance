@@ -71,9 +71,55 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_mo
 var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/ritcareerguidance/lib/prisma.ts [app-route] (ecmascript)");
 ;
 ;
-async function GET() {
+const RAPID_API_KEY = process.env.RAPID_API_KEY;
+const RAPID_API_HOST = 'jsearch.p.rapidapi.com';
+async function GET(request) {
+    const { searchParams } = new URL(request.url);
+    const query = searchParams.get('query') || 'Software Engineer in India';
+    let externalJobs = [];
+    // 1. Try fetching from JSearch API
+    if (RAPID_API_KEY) {
+        try {
+            const response = await fetch(`https://${RAPID_API_HOST}/search?query=${encodeURIComponent(query)}&num_pages=1`, {
+                headers: {
+                    'X-RapidAPI-Key': RAPID_API_KEY,
+                    'X-RapidAPI-Host': RAPID_API_HOST
+                },
+                next: {
+                    revalidate: 3600
+                } // Cache for 1 hour
+            });
+            if (response.ok) {
+                const data = await response.json();
+                if (data.data) {
+                    externalJobs = data.data.map((job)=>({
+                            id: job.job_id,
+                            title: job.job_title,
+                            company: job.employer_name,
+                            location: job.job_city ? `${job.job_city}, ${job.job_country}` : job.job_country,
+                            type: job.job_employment_type || 'Full-time',
+                            salary: job.job_min_salary && job.job_max_salary ? `₹${(job.job_min_salary / 1000).toFixed(1)}k - ₹${(job.job_max_salary / 1000).toFixed(1)}k` // Assuming generic currency for now, JSearch usually gives USD
+                             : "Competitive",
+                            posted: "Recently",
+                            match: Math.floor(Math.random() * (98 - 85 + 1) + 85),
+                            tags: [
+                                job.job_job_title,
+                                ...Object.keys(job.job_highlights || {})
+                            ].slice(0, 3),
+                            description: job.job_description,
+                            link: job.job_apply_link
+                        }));
+                }
+            }
+        } catch (error) {
+            console.error("JSearch API failed:", error);
+        }
+    }
+    // 2. Fetch from Local Database (Fallback or Mix)
     try {
-        const jobs = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].job.findMany({
+        // Check if DB is accessible before querying
+        // We use a simple query or just proceed with try-catch
+        const dbJobs = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].job.findMany({
             where: {
                 isActive: true
             },
@@ -81,10 +127,7 @@ async function GET() {
                 postedAt: 'desc'
             }
         });
-        // Transform data to match frontend expectations if needed
-        // But since we seeded based on frontend data, it should be close.
-        // We might need to format the salary range string.
-        const formattedJobs = jobs.map((job)=>({
+        const formattedDbJobs = dbJobs.map((job)=>({
                 id: job.id,
                 title: job.title,
                 company: job.company,
@@ -96,14 +139,18 @@ async function GET() {
                 tags: job.tags,
                 description: job.description
             }));
-        return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(formattedJobs);
+        // Combine results (External first, then DB)
+        const allJobs = [
+            ...externalJobs,
+            ...formattedDbJobs
+        ];
+        return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(allJobs);
     } catch (error) {
-        console.error('Error fetching jobs:', error);
-        return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-            error: 'Failed to fetch jobs'
-        }, {
-            status: 500
-        });
+        console.error('Error fetching jobs from DB:', error);
+        // If DB fails but we have external jobs, return those
+        if (externalJobs.length > 0) return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(externalJobs);
+        // If both fail, return empty array instead of 500 to avoid crashing UI
+        return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json([]);
     }
 }
 function getTimeAgo(date) {

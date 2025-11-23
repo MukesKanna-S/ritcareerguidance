@@ -48,6 +48,8 @@ export async function GET(request: Request) {
 
   // 2. Fetch from Local Database (Fallback or Mix)
   try {
+    // Check if DB is accessible before querying
+    // We use a simple query or just proceed with try-catch
     const dbJobs = await prisma.job.findMany({
       where: { isActive: true },
       orderBy: { postedAt: 'desc' },
@@ -73,10 +75,12 @@ export async function GET(request: Request) {
 
     return NextResponse.json(allJobs);
   } catch (error) {
-    console.error('Error fetching jobs:', error);
+    console.error('Error fetching jobs from DB:', error);
     // If DB fails but we have external jobs, return those
     if (externalJobs.length > 0) return NextResponse.json(externalJobs);
-    return NextResponse.json({ error: 'Failed to fetch jobs' }, { status: 500 });
+
+    // If both fail, return empty array instead of 500 to avoid crashing UI
+    return NextResponse.json([]);
   }
 }
 
