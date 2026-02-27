@@ -4,7 +4,7 @@ import { AppLayout } from "@/src/components/AppLayout";
 import { Card } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/src/components/ui/tabs";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useEffect } from "react";
 import ReactFlow, {
   Node,
   Edge,
@@ -24,41 +24,88 @@ import CustomNode, { NodeData } from "@/src/components/roadmap/CustomNode";
 import RoadmapControls from "@/src/components/roadmap/RoadmapControls";
 import NodeDetailsModal from "@/src/components/roadmap/NodeDetailsModal";
 import SmartSuggestions from "@/src/components/roadmap/SmartSuggestions";
-import { Map, Pencil } from "lucide-react";
+import { Map, Pencil, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { frontendNodes, frontendEdges } from "@/src/data/roadmaps";
+
+// Import Resource type from NodeDetailsModal
+type Resource = {
+  id: string;
+  title: string;
+  type: "article" | "video" | "course" | "documentation";
+  url: string;
+  duration?: string;
+  completed?: boolean;
+};
 
 const nodeTypes = {
   custom: CustomNode,
 };
 
-// Initial predefined roadmap templates
-const initialSoftwareEngineerNodes: Node<NodeData>[] = [
-  { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Programming Fundamentals", status: "completed", category: "frontend", resources: 5 } },
-  { id: "2", type: "custom", position: { x: 100, y: 100 }, data: { label: "HTML & CSS", status: "completed", category: "frontend", resources: 8 } },
-  { id: "3", type: "custom", position: { x: 400, y: 100 }, data: { label: "JavaScript", status: "in-progress", category: "frontend", resources: 10 } },
-  { id: "4", type: "custom", position: { x: 100, y: 200 }, data: { label: "React", status: "not-started", category: "frontend", resources: 12 } },
-  { id: "5", type: "custom", position: { x: 400, y: 200 }, data: { label: "Node.js", status: "not-started", category: "backend", resources: 9 } },
-  { id: "6", type: "custom", position: { x: 250, y: 300 }, data: { label: "Databases", status: "not-started", category: "database", resources: 7 } },
-  { id: "7", type: "custom", position: { x: 250, y: 400 }, data: { label: "System Design", status: "locked", category: "backend", resources: 10 } },
-];
-
-const initialSoftwareEngineerEdges: Edge[] = [
-  { id: "e1-2", source: "1", target: "2", animated: true },
-  { id: "e1-3", source: "1", target: "3", animated: true },
-  { id: "e2-4", source: "2", target: "4" },
-  { id: "e3-4", source: "3", target: "4" },
-  { id: "e3-5", source: "3", target: "5" },
-  { id: "e4-6", source: "4", target: "6" },
-  { id: "e5-6", source: "5", target: "6" },
-  { id: "e6-7", source: "6", target: "7" },
-];
-
 export default function Roadmap() {
   const [activeTab, setActiveTab] = useState<"template" | "custom">("template");
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialSoftwareEngineerNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialSoftwareEngineerEdges);
+  const [nodes, setNodes, onNodesChange] = useNodesState(frontendNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(frontendEdges);
   const [selectedNode, setSelectedNode] = useState<NodeData | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [userProgress, setUserProgress] = useState<{ completedNodes: string[], nodeProgress: any }>({ completedNodes: [], nodeProgress: {} });
+  const [activeRoadmapId, setActiveRoadmapId] = useState<string>("frontend-roadmap");
+
+  // Fetch user progress on mount
+  useEffect(() => {
+    const fetchProgress = async () => {
+      try {
+        const res = await fetch('/api/roadmaps');
+        const data = await res.json();
+        // In a real app, we'd pick the active roadmap. 
+        // For this demo, we'll simulate finding the "Software Engineer" roadmap progress
+        // or just use the first one if available.
+        if (data && data.length > 0) {
+          // Logic to extract progress
+        }
+
+        // For now, we'll rely on local state updates and the API response from progress updates
+        // But we should try to load initial state if it exists.
+        // Since we don't have a specific roadmap ID linked to the template yet, 
+        // we'll assume a fresh start or use local storage/mock for the template ID.
+      } catch (e) {
+        console.error("Failed to fetch progress", e);
+      }
+    };
+    fetchProgress();
+  }, []);
+
+  // Update node statuses based on completion and connections
+  useEffect(() => {
+    setNodes((nds) => {
+      return nds.map((node) => {
+        const isCompleted = userProgress.completedNodes.includes(node.data.label); // Using label as ID for simplicity in this demo template
+
+        // Check if locked
+        // A node is locked if ANY of its parents are NOT completed
+        const parentIds = edges.filter(e => e.target === node.id).map(e => e.source);
+        const parents = nds.filter(n => parentIds.includes(n.id));
+        const allParentsCompleted = parents.every(p => userProgress.completedNodes.includes(p.data.label));
+
+        // Root nodes (no parents) are always unlocked (not-started or in-progress/completed)
+        const isLocked = parentIds.length > 0 && !allParentsCompleted;
+
+        let status: NodeData['status'] = 'not-started';
+        if (isCompleted) status = 'completed';
+        else if (isLocked) status = 'locked';
+        else if (userProgress.nodeProgress[node.data.label]) status = 'in-progress'; // If started resources
+
+        return {
+          ...node,
+          data: {
+            ...node.data,
+            status
+          }
+        };
+      });
+    });
+  }, [userProgress, edges, setNodes]);
 
   const onConnect = useCallback(
     (params: Connection) => setEdges((eds) => addEdge({ ...params, animated: true }, eds)),
@@ -66,9 +113,50 @@ export default function Roadmap() {
   );
 
   const handleNodeClick: NodeMouseHandler = useCallback((event, node) => {
+    if (node.data.status === 'locked') {
+      toast.error("Complete previous topics to unlock this one!");
+      return;
+    }
     setSelectedNode(node.data as NodeData);
     setModalOpen(true);
   }, []);
+
+  const handleUpdateProgress = async (nodeLabel: string, resources: Resource[]) => {
+    // Optimistic update
+    const completedCount = resources.filter(r => r.completed).length;
+    const isCompleted = completedCount === resources.length && resources.length > 0;
+
+    setUserProgress(prev => {
+      const newCompleted = isCompleted
+        ? [...prev.completedNodes, nodeLabel]
+        : prev.completedNodes.filter(l => l !== nodeLabel);
+
+      return {
+        ...prev,
+        completedNodes: Array.from(new Set(newCompleted)),
+        nodeProgress: {
+          ...prev.nodeProgress,
+          [nodeLabel]: resources
+        }
+      };
+    });
+
+    // API Call
+    try {
+      await fetch('/api/roadmaps/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          roadmapId: activeRoadmapId,
+          nodeId: nodeLabel, // Using label as ID for this template demo
+          resources
+        })
+      });
+    } catch (e) {
+      console.error("Failed to save progress", e);
+      toast.error("Failed to save progress");
+    }
+  };
 
   const handleAddNode = useCallback((label: string, category: string, status: string) => {
     const newNode: Node<NodeData> = {
@@ -119,40 +207,30 @@ export default function Roadmap() {
     }
   }, [setNodes, setEdges]);
 
-  const loadTemplate = useCallback((template: "software" | "data" | "product") => {
-    if (template === "software") {
-      setNodes(initialSoftwareEngineerNodes);
-      setEdges(initialSoftwareEngineerEdges);
-    } else if (template === "data") {
+  const loadTemplate = useCallback((template: "frontend" | "backend" | "fullstack") => {
+    if (template === "frontend") {
+      setNodes(frontendNodes);
+      setEdges(frontendEdges);
+      setActiveRoadmapId("frontend-roadmap");
+    } else if (template === "backend") {
+      // Placeholder for backend roadmap
       setNodes([
-        { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Python Basics", status: "completed", category: "backend", resources: 6 } },
-        { id: "2", type: "custom", position: { x: 250, y: 100 }, data: { label: "Statistics", status: "in-progress", category: "tools", resources: 12 } },
-        { id: "3", type: "custom", position: { x: 100, y: 200 }, data: { label: "Pandas & NumPy", status: "not-started", category: "tools", resources: 8 } },
-        { id: "4", type: "custom", position: { x: 400, y: 200 }, data: { label: "Machine Learning", status: "not-started", category: "backend", resources: 15 } },
-        { id: "5", type: "custom", position: { x: 250, y: 300 }, data: { label: "Deep Learning", status: "locked", category: "backend", resources: 18 } },
+        { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Internet", status: "completed", category: "backend", resources: 4 } },
+        { id: "2", type: "custom", position: { x: 250, y: 100 }, data: { label: "OS Concepts", status: "in-progress", category: "backend", resources: 8 } },
+        { id: "3", type: "custom", position: { x: 250, y: 200 }, data: { label: "Languages", status: "not-started", category: "backend", resources: 10 } },
       ]);
       setEdges([
         { id: "e1-2", source: "1", target: "2", animated: true },
         { id: "e2-3", source: "2", target: "3" },
-        { id: "e2-4", source: "2", target: "4" },
-        { id: "e3-5", source: "3", target: "5" },
-        { id: "e4-5", source: "4", target: "5" },
       ]);
+      setActiveRoadmapId("backend-roadmap");
     } else {
-      setNodes([
-        { id: "1", type: "custom", position: { x: 250, y: 0 }, data: { label: "Product Basics", status: "completed", category: "soft-skills", resources: 5 } },
-        { id: "2", type: "custom", position: { x: 100, y: 100 }, data: { label: "User Research", status: "in-progress", category: "soft-skills", resources: 6 } },
-        { id: "3", type: "custom", position: { x: 400, y: 100 }, data: { label: "Agile Methods", status: "not-started", category: "soft-skills", resources: 4 } },
-        { id: "4", type: "custom", position: { x: 250, y: 200 }, data: { label: "Product Strategy", status: "locked", category: "soft-skills", resources: 8 } },
-      ]);
-      setEdges([
-        { id: "e1-2", source: "1", target: "2", animated: true },
-        { id: "e1-3", source: "1", target: "3", animated: true },
-        { id: "e2-4", source: "2", target: "4" },
-        { id: "e3-4", source: "3", target: "4" },
-      ]);
+      // Placeholder for fullstack
+      setNodes(frontendNodes);
+      setEdges(frontendEdges);
+      setActiveRoadmapId("fullstack-roadmap");
     }
-    toast.success("Template loaded!");
+    toast.success(`${template.charAt(0).toUpperCase() + template.slice(1)} roadmap loaded!`);
   }, [setNodes, setEdges]);
 
   const completedNodeLabels = nodes
@@ -185,17 +263,17 @@ export default function Roadmap() {
 
           <TabsContent value="template" className="flex-1 p-6 space-y-4 mt-0">
             <div className="grid grid-cols-3 gap-4">
-              <Card className="p-4 cursor-pointer hover:border-primary transition-all hover:shadow-lg glass-card hover:glow" onClick={() => loadTemplate("software")}>
-                <h3 className="font-semibold mb-2 gradient-text">Software Engineer</h3>
-                <p className="text-sm text-muted-foreground">Frontend to Backend path</p>
+              <Card className="p-4 cursor-pointer hover:border-primary transition-all hover:shadow-lg glass-card hover:glow" onClick={() => loadTemplate("frontend")}>
+                <h3 className="font-semibold mb-2 gradient-text">Frontend Developer</h3>
+                <p className="text-sm text-muted-foreground">HTML, CSS, JS, React path</p>
               </Card>
-              <Card className="p-4 cursor-pointer hover:border-accent transition-all hover:shadow-lg glass-card hover:glow-accent" onClick={() => loadTemplate("data")}>
-                <h3 className="font-semibold mb-2 gradient-text">Data Scientist</h3>
-                <p className="text-sm text-muted-foreground">Python to ML path</p>
+              <Card className="p-4 cursor-pointer hover:border-accent transition-all hover:shadow-lg glass-card hover:glow-accent" onClick={() => loadTemplate("backend")}>
+                <h3 className="font-semibold mb-2 gradient-text">Backend Developer</h3>
+                <p className="text-sm text-muted-foreground">Node.js, Databases, API path</p>
               </Card>
-              <Card className="p-4 cursor-pointer hover:border-success transition-all hover:shadow-lg glass-card" onClick={() => loadTemplate("product")}>
-                <h3 className="font-semibold mb-2 gradient-text">Product Manager</h3>
-                <p className="text-sm text-muted-foreground">Research to Strategy path</p>
+              <Card className="p-4 cursor-pointer hover:border-success transition-all hover:shadow-lg glass-card" onClick={() => loadTemplate("fullstack")}>
+                <h3 className="font-semibold mb-2 gradient-text">Full Stack Developer</h3>
+                <p className="text-sm text-muted-foreground">Complete web development path</p>
               </Card>
             </div>
 
@@ -271,6 +349,7 @@ export default function Roadmap() {
         open={modalOpen}
         onOpenChange={setModalOpen}
         nodeData={selectedNode}
+        onUpdateProgress={handleUpdateProgress}
       />
     </AppLayout>
   );

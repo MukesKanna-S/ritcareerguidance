@@ -11,22 +11,59 @@ import {
   Clock,
   Award,
   Calendar,
+  Loader2,
 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { formatDistanceToNow } from "date-fns";
 
 const Analytics = () => {
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch('/api/analytics');
+        if (!res.ok) throw new Error('Failed to fetch analytics');
+        const json = await res.json();
+        setData(json);
+      } catch (error) {
+        console.error(error);
+        toast.error("Failed to load analytics");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <AppLayout>
+        <div className="flex items-center justify-center h-[60vh]">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </AppLayout>
+    );
+  }
+
   const stats = [
-    { icon: FileText, label: "Resumes Created", value: "3", change: "+1 this month", color: "from-primary to-primary/80" },
-    { icon: Mail, label: "Cover Letters", value: "12", change: "+4 this week", color: "from-accent to-accent/80" },
-    { icon: Briefcase, label: "Applications", value: "15", change: "+3 this week", color: "from-success to-success/80" },
-    { icon: Target, label: "Interview Ready", value: "85%", change: "+15% this month", color: "from-primary to-accent" },
+    { icon: FileText, label: "Resumes Created", value: data?.stats?.resumes || 0, change: "Total resumes", color: "from-primary to-primary/80" },
+    { icon: Mail, label: "Cover Letters", value: data?.stats?.coverLetters || 0, change: "Total generated", color: "from-accent to-accent/80" },
+    { icon: Briefcase, label: "Applications", value: data?.stats?.applications || 0, change: "Tracked applications", color: "from-success to-success/80" },
+    { icon: Target, label: "Interview Ready", value: `${data?.stats?.interviewReadiness || 0}%`, change: "Avg. Score", color: "from-primary to-accent" },
   ];
 
-  const skills = [
-    { name: "Technical Skills", value: 90, level: "Expert" },
-    { name: "Communication", value: 85, level: "Advanced" },
-    { name: "Leadership", value: 75, level: "Advanced" },
-    { name: "Problem Solving", value: 88, level: "Expert" },
-  ];
+  // Transform backend skills format to UI format if needed
+  // Backend sends: [{ name, level, trend, endorsed }]
+  // UI expects: [{ name, value, level }]
+  // We'll map it.
+  const skills = (data?.skills || []).map((s: any) => ({
+    name: s.name,
+    value: s.level,
+    level: s.level >= 80 ? "Expert" : s.level >= 60 ? "Advanced" : "Intermediate"
+  })).slice(0, 5); // Show top 5
 
   const recentAchievements = [
     { title: "First Resume", description: "Created your first professional resume", date: "2 weeks ago", icon: Award },
@@ -69,7 +106,7 @@ const Analytics = () => {
               <CardDescription>Your current skill levels</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              {skills.map((skill) => (
+              {skills.length > 0 ? skills.map((skill: any) => (
                 <div key={skill.name} className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
@@ -82,7 +119,11 @@ const Analytics = () => {
                   </div>
                   <Progress value={skill.value} className="h-2" />
                 </div>
-              ))}
+              )) : (
+                <div className="text-center py-8 text-muted-foreground">
+                  No skill assessments taken yet.
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -95,6 +136,7 @@ const Analytics = () => {
               <CardDescription>Your latest milestones</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              {/* Dynamic achievements would require more complex logic, keeping static for now or could infer from stats */}
               {recentAchievements.map((achievement, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -124,13 +166,7 @@ const Analytics = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {[
-                { action: "Completed React interview quiz", time: "2 hours ago", type: "interview" },
-                { action: "Updated resume with new skills", time: "5 hours ago", type: "resume" },
-                { action: "Applied to Senior Engineer at Google", time: "1 day ago", type: "application" },
-                { action: "Generated cover letter for Meta", time: "2 days ago", type: "cover-letter" },
-                { action: "Bookmarked 5 new job opportunities", time: "3 days ago", type: "jobs" },
-              ].map((activity, i) => (
+              {data?.activities && data.activities.length > 0 ? data.activities.map((activity: any, i: number) => (
                 <div key={i} className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors">
                   <div className="h-2 w-2 rounded-full bg-primary" />
                   <div className="flex-1">
@@ -138,7 +174,11 @@ const Analytics = () => {
                     <p className="text-xs text-muted-foreground">{activity.time}</p>
                   </div>
                 </div>
-              ))}
+              )) : (
+                <div className="text-center py-4 text-muted-foreground">
+                  No recent activity.
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>

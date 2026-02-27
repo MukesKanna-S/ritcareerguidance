@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/src/lib/db'
 import { requireAuth } from '@/lib/auth'
 import { mentorBookSessionSchema } from '@/lib/validations'
 
@@ -10,9 +10,9 @@ export async function POST(request: NextRequest) {
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = mentorBookSessionSchema.parse(body)
-    
+
     // Verify mentor exists
     const mentor = await prisma.mentor.findUnique({
       where: { id: validated.mentorId },

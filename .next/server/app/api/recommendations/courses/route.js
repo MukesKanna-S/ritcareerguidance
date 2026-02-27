@@ -1,5 +1,5 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/recommendations/courses/route.js")
-R.c("server/chunks/[root-of-the-server]__2d11bdc2._.js")
+R.c("server/chunks/[root-of-the-server]__3439c1c4._.js")
 R.c("server/chunks/be57d_@google_generative-ai_dist_index_mjs_df7ffed1._.js")
 R.c("server/chunks/be57d_bcryptjs_index_6a523b8c.js")
 R.c("server/chunks/ritcareerguidance_310d634d._.js")

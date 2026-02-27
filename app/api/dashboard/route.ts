@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/src/lib/db'
 import { requireAuth } from '@/lib/auth'
 
 /**
@@ -8,7 +8,7 @@ import { requireAuth } from '@/lib/auth'
 export async function GET(request: NextRequest) {
   try {
     const user = await requireAuth()
-    
+
     // Get all user data in parallel
     const [
       profile,

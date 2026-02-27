@@ -1,0 +1,153 @@
+FINAL YEAR PROJECT REPORT: AI-POWERED CAREER GUIDANCE SYSTEM
+============================================================
+
+PROJECT OVERVIEW
+----------------
+The "RIT Career Guidance" system is a comprehensive, AI-driven platform designed to assist students and job seekers in navigating their career paths. It integrates career assessment, skill development, job hunting, and mentorship into a single, cohesive application. The system is specifically localized for the Indian market (e.g., Indian job markets, course providers like NPTEL).
+
+--------------------------------------------------------------------------------
+PART 1: TECHNICAL ARCHITECTURE & EXPLANATION
+--------------------------------------------------------------------------------
+
+1. FRONTEND ARCHITECTURE
+========================
+
+Tech Stack:
+- Framework: Next.js 16 (React 18)
+- Language: TypeScript
+- Styling: Tailwind CSS
+- UI Components: Radix UI (Headless UI primitives), Shadcn UI (Component library based on Radix)
+- Icons: Lucide React
+- State Management: React Query (@tanstack/react-query) for server state, React Context for local state.
+- Visualization: Recharts (for analytics/graphs), React Flow (for interactive roadmaps).
+- Forms: React Hook Form + Zod (Schema validation).
+
+Why this Stack?
+- Next.js 16: Provides a robust framework for server-side rendering (SSR) and static site generation (SSG), ensuring fast load times and SEO benefits. The App Router architecture simplifies routing and layouts.
+- TypeScript: Ensures type safety, reducing runtime errors and improving code maintainability, which is crucial for a complex FYP.
+- Tailwind CSS: Allows for rapid UI development with utility-first classes, ensuring a consistent and responsive design without writing custom CSS files.
+- Radix UI / Shadcn UI: Provides accessible, unstyled components that can be easily customized. This speeds up development while ensuring accessibility standards (WCAG) are met.
+- React Query: Efficiently manages data fetching, caching, and synchronization with the server, significantly improving user experience by reducing loading states.
+
+Key Features & Implementation:
+- Responsive Design: Fully responsive layout working seamlessly on mobile and desktop.
+- Interactive Roadmaps: Uses React Flow to visualize career paths as interactive nodes and edges.
+- Real-time Feedback: Uses Sonner for toast notifications to give users immediate feedback on actions.
+
+2. BACKEND ARCHITECTURE
+=======================
+
+Tech Stack:
+- Framework: Next.js API Routes / Server Actions
+- Runtime: Node.js
+- Authentication: NextAuth.js (v5)
+- ORM (Object-Relational Mapping): Prisma
+- AI Integration: Google Gemini API, OpenAI API
+- Email Service: Nodemailer
+- Automation: n8n (Workflow automation)
+
+Why this Stack?
+- Next.js API Routes: Allows building the backend within the same project as the frontend, simplifying deployment and code sharing (types). Server Actions allow direct database mutations from UI components.
+- NextAuth.js: A secure, flexible authentication solution specifically for Next.js. It handles session management, OAuth providers, and database sessions seamlessly.
+- Prisma: A modern ORM that provides a type-safe database client. It makes database queries intuitive and prevents SQL injection attacks. The schema-first approach serves as excellent documentation.
+- Google Gemini / OpenAI: State-of-the-art LLMs used for generating personalized content (cover letters, resume feedback, mock interview questions).
+- n8n: Used for background automation tasks like aggregating news feeds or scraping job data, keeping the main application lightweight.
+
+Key Features & Implementation:
+- Secure API: All API endpoints are protected using NextAuth session validation.
+- AI Services: Dedicated services to interact with LLMs for generating text and analysis.
+- Data Validation: Zod schemas are used on the backend to validate all incoming data before processing.
+
+3. DATABASE ARCHITECTURE
+========================
+
+Tech Stack:
+- Database: PostgreSQL
+- Hosting: Neon (Serverless Postgres) or Supabase
+- Management: Prisma Migrate
+
+Why this Stack?
+- PostgreSQL: A powerful, open-source relational database known for reliability and data integrity. It handles complex relationships (User -> Jobs -> Applications) efficiently.
+- Prisma Schema: Defines the data model in a clear, human-readable format.
+
+Key Database Models (Schema Analysis):
+- User: Central entity storing profile, auth data, and linking to all other activities.
+- Job: Stores job listings with fields localized for India (salary in INR, Indian cities).
+- Application: Tracks the status of user job applications.
+- Resume / CoverLetter: Stores user-generated documents.
+- Course / Enrollment: Manages learning resources and user progress.
+- Quiz / Assessment: Stores technical questions and user results.
+- InterviewSession: Stores data for AI mock interviews.
+- Roadmap / UserRoadmapProgress: Manages interactive learning paths.
+- DailyChallenge: Stores gamified daily questions.
+
+--------------------------------------------------------------------------------
+PART 2: DETAILED FEATURE ANALYSIS
+--------------------------------------------------------------------------------
+
+1. AI Resume Builder & ATS Scanner
+   - Tech: React-PDF (rendering), Gemini API (analysis).
+   - Function: Users build resumes; the system uses AI to scan them against job descriptions and provides a "Match Score" and improvement suggestions.
+
+2. AI Mock Interviewer
+   - Tech: Web Speech API (Speech-to-Text), Gemini API (Text-to-Text).
+   - Function: Simulates a real interview. The AI asks questions based on the user's role, listens to the answer (transcribed), and provides feedback on clarity and technical accuracy.
+
+3. Interactive Career Roadmaps
+   - Tech: React Flow.
+   - Function: Visual, interactive graphs showing the path to becoming a developer (e.g., HTML -> CSS -> JS). Users can mark nodes as complete.
+
+4. Smart Job Portal
+   - Tech: Prisma Filtering, Postgres Full-Text Search.
+   - Function: Jobs are filtered by location, salary, and skills. The system tracks application status (Applied, Interview, Rejected).
+
+5. Skill Assessment & Daily Challenges
+   - Tech: Gamification Logic.
+   - Function: Users take quizzes to verify skills. Daily challenges offer a "Wordle-like" experience for coding concepts to keep engagement high.
+
+--------------------------------------------------------------------------------
+PART 3: SPECIFIC PROJECT TITLES
+--------------------------------------------------------------------------------
+
+# 1. IDENTIFICATION OF PROBLEM DOMAIN AND DETAILED ANALYSIS
+
+Problem Domain:
+The gap between academic education and industry requirements in the Indian tech sector. Students often graduate without actionable career guidance, practical skills, or understanding of the recruitment process.
+
+Detailed Analysis:
+- Information Overload: Students are bombarded with resources but lack a structured path (Roadmaps).
+- Lack of Feedback: Students apply for jobs but rarely get feedback on why they were rejected (ATS Scanner, Mock Interviews).
+- Skill Gap: Theoretical knowledge doesn't translate to employability. There is a need for practical, skill-based assessments (Quizzes, Projects).
+- Disconnected Tools: Students currently use LinkedIn for jobs, Udemy for courses, and random websites for resume building. There is no centralized platform.
+
+# 2. STUDY OF THE EXISTING SYSTEMS AND FEASIBILITY OF PROJECT PROPOSAL
+
+Existing Systems:
+- LinkedIn: Good for networking and jobs, but lacks personalized learning paths and direct skill verification.
+- Naukri/Indeed: Purely job boards; no guidance or mentorship.
+- Coursera/Udemy: Learning platforms; do not directly link learning to job applications or resume building.
+- Resume Builders (Canva/Novoresume): Design-focused, not content-optimized for ATS.
+
+Feasibility of Proposed Work:
+- Technical Feasibility: The technologies (Next.js, Postgres, AI APIs) are mature and well-documented. The team has the skills to implement them.
+- Operational Feasibility: The system is web-based, requiring no special hardware for users. It automates high-touch processes (mentoring, resume review) using AI, making it scalable.
+- Economic Feasibility: Using open-source tools (Next.js, Tailwind) and free-tier services (Neon, Vercel, Gemini Flash model) keeps development and operating costs near zero.
+
+# 3. OBJECTIVES AND METHODOLOGY OF THE PROPOSED WORK
+
+Objectives:
+1. To provide a personalized, AI-driven career roadmap for every student.
+2. To bridge the skill gap through targeted assessments and course recommendations.
+3. To automate the feedback loop for resumes and interview preparation.
+4. To create a centralized platform for learning, assessment, and job application.
+
+Methodology (Agile Development):
+1. Requirement Analysis: Identified key pain points of students (Resume rejection, lack of guidance).
+2. System Design: Designed a modular architecture with Microservices-like separation (Auth, Jobs, Learning, AI). Database schema designed using ER diagrams.
+3. Implementation:
+   - Phase 1: Core Foundation (Auth, Profile, Database).
+   - Phase 2: Learning & Jobs (Course listings, Job board).
+   - Phase 3: AI Integration (Resume Scanner, Mock Interview, Cover Letter).
+   - Phase 4: Gamification & Community (Daily challenges, Leaderboards).
+4. Testing: Unit testing for API routes, User Acceptance Testing (UAT) for UI flows.
+5. Deployment: Hosted on Vercel (Frontend/API) and Neon (Database) for high availability.

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/src/lib/db';
 
 const RAPID_API_KEY = process.env.RAPID_API_KEY;
 const RAPID_API_HOST = 'jsearch.p.rapidapi.com';
@@ -68,6 +68,8 @@ export async function GET(request: Request) {
       match: Math.floor(Math.random() * (98 - 85 + 1) + 85),
       tags: job.tags,
       description: job.description,
+      link: job.sourceUrl,
+      isScraped: job.isScraped
     }));
 
     // Combine results (External first, then DB)

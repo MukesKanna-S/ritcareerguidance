@@ -47,6 +47,15 @@ model User {
   assessments   Assessment[]
   bookmarks     JobBookmark[]
   
+  // New Features Relations
+  resumeScans   ResumeScan[]
+  roadmapProgress UserRoadmapProgress[]
+  interviews    InterviewSession[]
+  challengeAttempts UserChallengeAttempt[]
+  userXP        UserXP?
+  projects      Project[]
+  projectReviews ProjectReview[]
+  
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
@@ -107,6 +116,11 @@ model Job {
   postedAt    DateTime @default(now())
   expiresAt   DateTime?
   isActive    Boolean  @default(true)
+  
+  // Scraped Data Fields
+  sourceUrl   String?
+  externalId  String?
+  isScraped   Boolean  @default(false)
   
   // Relations
   applications Application[]
@@ -243,15 +257,23 @@ model Course {
   provider    String                // NPTEL, Coursera, upGrad, Simplilearn, Internshala
   type        String                // Video, Interactive, Book, Documentation
   duration    String                // "8 hours", "12 weeks"
+  durationHours Float?              // Numeric duration in hours for stats
   category    String                // Frontend, Backend, System Design, etc.
   level       String                // Beginner, Intermediate, Advanced
   rating      Float                 @default(0)
   description String                @db.Text
-  link        String?
+  link        String?               // Internal link
+  externalLink String?              // Actual external URL
   isActive    Boolean               @default(true)
+  
+  // Affiliate & Deal Fields
+  affiliateLink String?
+  discountCode  String?
+  dealExpiresAt DateTime?
   
   enrollments Enrollment[]
   recommendations CourseRecommendation[]
+  resources   CourseResource[]
   
   createdAt   DateTime              @default(now())
   updatedAt   DateTime              @updatedAt
@@ -260,12 +282,38 @@ model Course {
   @@index([provider])
 }
 
+// Course Resource (Articles, Videos, etc. linked to a course/node)
+model CourseResource {
+  id          String   @id @default(cuid())
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  type        String   // "article", "video", "course", "documentation"
+  url         String
+  duration    String?  // "10 min", "2 hours", etc.
+  completed   Boolean  @default(false)
+  userId      String?  // Optional: if tracking per user resource completion directly here (or use a separate relation if shared)
+                     // Actually, for per-user tracking of shared resources, we need a separate join table or JSON.
+                     // For simplicity in this project, let's assume resources are defined per course, 
+                     // and user progress on them is tracked in Enrollment.nodeProgress or similar.
+                     // BUT, the requirement is "Track which resources user has completed".
+                     // Let's keep this model as the DEFINITION of a resource.
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([courseId])
+}
+
 // Enrollment
 model Enrollment {
   id          String   @id @default(cuid())
   userId      String
   courseId    String
   progress    Int      @default(0)
+  timeSpent   Int      @default(0) // Time spent in minutes
+  isEnrolled  Boolean  @default(true) // For soft unenrollment
+  completedAt DateTime?
+  lastAccessedAt DateTime @default(now())
   enrolledAt  DateTime @default(now())
   
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -303,6 +351,11 @@ model Mentor {
   rating      Float     @default(0)
   sessions    Int       @default(0)
   available   Boolean   @default(true)
+  
+  // Verification Fields
+  linkedinUrl        String?
+  isVerified         Boolean  @default(false)
+  verificationStatus String   @default("pending") // pending, verified, rejected
   bio         String?   @db.Text
   
   bookings    Booking[]
@@ -406,3 +459,163 @@ model Assessment {
   @@index([completedAt])
 }
 
+// --- New Features Models ---
+
+// 1. ATS Resume Scanner
+model ResumeScan {
+  id             String   @id @default(cuid())
+  userId         String
+  jobDescription String   @db.Text
+  resumeText     String   @db.Text
+  matchScore     Int      // 0-100
+  feedback       Json     // { missingKeywords, strengths, improvements }
+  createdAt      DateTime @default(now())
+  
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+// 2. Interactive Career Roadmaps
+model Roadmap {
+  id          String   @id @default(cuid())
+  title       String   // e.g., "Frontend Developer Path"
+  role        String   // e.g., "Frontend"
+  description String   @db.Text
+  nodes       Json     // Array of nodes: { id, label, type, position, data }
+  edges       Json     // Array of edges: { id, source, target }
+  isActive    Boolean  @default(true)
+  
+  userProgress UserRoadmapProgress[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model UserRoadmapProgress {
+  id             String   @id @default(cuid())
+  userId         String
+  roadmapId      String
+  completedNodes String[] // Array of node IDs
+  nodeProgress   Json?    // Store detailed progress per node: { "nodeId": { resources: [...] } }
+  status         String   @default("in-progress") // in-progress, completed
+  
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roadmap        Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  
+  updatedAt      DateTime @updatedAt
+  
+  @@unique([userId, roadmapId])
+  @@index([userId])
+}
+
+// 3. AI Mock Interview Simulator
+model InterviewSession {
+  id          String   @id @default(cuid())
+  userId      String
+  role        String   // e.g., "Product Manager"
+  type        String   // "technical", "behavioral"
+  questions   Json     // Array of Q&A: { question, answer, feedback, score }
+  overallScore Int?    // 0-100
+  feedback    String?  @db.Text
+  duration    Int?     // Duration in seconds
+  status      String   @default("in-progress") // in-progress, completed
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+// 4. Daily Skill Challenges
+model DailyChallenge {
+  id          String   @id @default(cuid())
+  date        DateTime @unique @db.Date // One challenge per day
+  topic       String   // e.g., "React Hooks"
+  question    String   @db.Text
+  options     String[] // Array of 4 options
+  correctAnswer Int    // Index 0-3
+  explanation String?  @db.Text
+  xp          Int      @default(10)
+  
+  userAttempts UserChallengeAttempt[]
+  
+  createdAt   DateTime @default(now())
+}
+
+model UserChallengeAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  challengeId String
+  isCorrect   Boolean
+  attemptedAt DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challenge   DailyChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, challengeId])
+  @@index([userId])
+}
+
+model UserXP {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  totalXP     Int      @default(0)
+  streak      Int      @default(0)
+  lastActive  DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 5. Peer-to-Peer Project Review
+model Project {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  description String   @db.Text
+  repoUrl     String?
+  demoUrl     String?
+  tags        String[]
+  likes       Int      @default(0)
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviews     ProjectReview[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+model ProjectReview {
+  id          String   @id @default(cuid())
+  projectId   String
+  reviewerId  String
+  rating      Int      // 1-5
+  comment     String   @db.Text
+  
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reviewer    User     @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([projectId])
+  @@index([reviewerId])
+}
+
+// 6. News Feed (n8n Automation)
+model FeedItem {
+  id          String   @id @default(cuid())
+  title       String
+  summary     String   @db.Text
+  url         String
+  source      String   // "Dev.to", "Hashnode", etc.
+  category    String   // "Frontend", "Backend", etc.
+  publishedAt DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([category])
+  @@index([publishedAt])
+}

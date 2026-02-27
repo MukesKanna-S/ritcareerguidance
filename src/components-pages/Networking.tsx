@@ -319,14 +319,14 @@ export default function Networking() {
                     </div>
                     <div className="flex gap-2">
                       <Button
-                        className="flex-1 hover:glow-accent"
+                        className="flex-1 shadow-sm hover:shadow-md transition-all"
                         disabled={!mentor.available}
                         onClick={() => handleBookSession(mentor.name)}
                       >
                         <Calendar className="h-4 w-4 mr-2" />
                         {mentor.available ? "Book Session" : "Unavailable"}
                       </Button>
-                      <Button variant="outline" className="hover:glow-accent" onClick={() => handleMessage(mentor)}>
+                      <Button variant="outline" className="shadow-sm hover:shadow-md transition-all" onClick={() => handleMessage(mentor)}>
                         <MessageSquare className="h-4 w-4" />
                       </Button>
                     </div>
@@ -479,8 +479,8 @@ export default function Networking() {
                 >
                   <div
                     className={`max-w-[80%] rounded-lg p-3 ${msg.senderId === 'me'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted'
                       }`}
                   >
                     <p className="text-sm">{msg.content}</p>

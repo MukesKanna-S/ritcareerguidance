@@ -264,6 +264,12 @@ const Jobs = () => {
                         >
                           {job.match}% Match
                         </Badge>
+                        {/* @ts-ignore */}
+                        {job.isScraped && (
+                          <Badge variant="outline" className="border-accent text-accent">
+                            Aggregated
+                          </Badge>
+                        )}
                       </div>
                       <CardDescription className="text-base">{job.company}</CardDescription>
                     </div>

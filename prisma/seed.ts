@@ -383,6 +383,143 @@ async function main() {
     })
   }
 
+  // --- Roadmaps ---
+  console.log('Seeding roadmaps...')
+  await prisma.roadmap.deleteMany({})
+
+  const roadmaps = [
+    {
+      title: "Frontend Developer Path",
+      role: "Frontend Developer",
+      description: "Master modern frontend development from basics to advanced frameworks",
+      nodes: [
+        { id: '1', label: 'HTML & CSS Basics', type: 'skill', position: { x: 250, y: 0 }, data: { difficulty: 'Beginner' } },
+        { id: '2', label: 'JavaScript Fundamentals', type: 'skill', position: { x: 250, y: 100 }, data: { difficulty: 'Beginner' } },
+        { id: '3', label: 'Git & GitHub', type: 'tool', position: { x: 100, y: 200 }, data: { difficulty: 'Beginner' } },
+        { id: '4', label: 'Responsive Design', type: 'skill', position: { x: 400, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '5', label: 'React.js', type: 'framework', position: { x: 250, y: 300 }, data: { difficulty: 'Intermediate' } },
+        { id: '6', label: 'State Management', type: 'skill', position: { x: 100, y: 400 }, data: { difficulty: 'Intermediate' } },
+        { id: '7', label: 'TypeScript', type: 'language', position: { x: 400, y: 400 }, data: { difficulty: 'Intermediate' } },
+        { id: '8', label: 'Next.js', type: 'framework', position: { x: 250, y: 500 }, data: { difficulty: 'Advanced' } },
+        { id: '9', label: 'Testing (Jest/Vitest)', type: 'skill', position: { x: 250, y: 600 }, data: { difficulty: 'Advanced' } },
+        { id: '10', label: 'Performance Optimization', type: 'skill', position: { x: 250, y: 700 }, data: { difficulty: 'Advanced' } }
+      ],
+      edges: [
+        { id: 'e1-2', source: '1', target: '2' },
+        { id: 'e2-3', source: '2', target: '3' },
+        { id: 'e2-4', source: '2', target: '4' },
+        { id: 'e3-5', source: '3', target: '5' },
+        { id: 'e4-5', source: '4', target: '5' },
+        { id: 'e5-6', source: '5', target: '6' },
+        { id: 'e5-7', source: '5', target: '7' },
+        { id: 'e6-8', source: '6', target: '8' },
+        { id: 'e7-8', source: '7', target: '8' },
+        { id: 'e8-9', source: '8', target: '9' },
+        { id: 'e9-10', source: '9', target: '10' }
+      ],
+      isActive: true
+    },
+    {
+      title: "Backend Developer Path",
+      role: "Backend Developer",
+      description: "Build scalable server-side applications and APIs",
+      nodes: [
+        { id: '1', label: 'Programming Basics', type: 'skill', position: { x: 250, y: 0 }, data: { difficulty: 'Beginner' } },
+        { id: '2', label: 'Node.js/Python', type: 'language', position: { x: 250, y: 100 }, data: { difficulty: 'Beginner' } },
+        { id: '3', label: 'Databases (SQL)', type: 'skill', position: { x: 100, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '4', label: 'REST APIs', type: 'skill', position: { x: 400, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '5', label: 'Authentication & Security', type: 'skill', position: { x: 250, y: 300 }, data: { difficulty: 'Intermediate' } },
+        { id: '6', label: 'NoSQL Databases', type: 'skill', position: { x: 100, y: 400 }, data: { difficulty: 'Advanced' } },
+        { id: '7', label: 'Microservices', type: 'architecture', position: { x: 400, y: 400 }, data: { difficulty: 'Advanced' } },
+        { id: '8', label: 'Docker & Kubernetes', type: 'tool', position: { x: 250, y: 500 }, data: { difficulty: 'Advanced' } },
+        { id: '9', label: 'Message Queues', type: 'skill', position: { x: 250, y: 600 }, data: { difficulty: 'Advanced' } },
+        { id: '10', label: 'System Design', type: 'skill', position: { x: 250, y: 700 }, data: { difficulty: 'Expert' } }
+      ],
+      edges: [
+        { id: 'e1-2', source: '1', target: '2' },
+        { id: 'e2-3', source: '2', target: '3' },
+        { id: 'e2-4', source: '2', target: '4' },
+        { id: 'e3-5', source: '3', target: '5' },
+        { id: 'e4-5', source: '4', target: '5' },
+        { id: 'e5-6', source: '5', target: '6' },
+        { id: 'e5-7', source: '5', target: '7' },
+        { id: 'e6-8', source: '6', target: '8' },
+        { id: 'e7-8', source: '7', target: '8' },
+        { id: 'e8-9', source: '8', target: '9' },
+        { id: 'e9-10', source: '9', target: '10' }
+      ],
+      isActive: true
+    },
+    {
+      title: "Data Scientist Path",
+      role: "Data Scientist",
+      description: "Master data analysis, machine learning, and AI",
+      nodes: [
+        { id: '1', label: 'Python Basics', type: 'language', position: { x: 250, y: 0 }, data: { difficulty: 'Beginner' } },
+        { id: '2', label: 'Statistics & Math', type: 'skill', position: { x: 250, y: 100 }, data: { difficulty: 'Beginner' } },
+        { id: '3', label: 'Pandas & NumPy', type: 'library', position: { x: 100, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '4', label: 'Data Visualization', type: 'skill', position: { x: 400, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '5', label: 'SQL & Databases', type: 'skill', position: { x: 250, y: 300 }, data: { difficulty: 'Intermediate' } },
+        { id: '6', label: 'Machine Learning', type: 'skill', position: { x: 250, y: 400 }, data: { difficulty: 'Advanced' } },
+        { id: '7', label: 'Deep Learning', type: 'skill', position: { x: 100, y: 500 }, data: { difficulty: 'Advanced' } },
+        { id: '8', label: 'NLP', type: 'specialization', position: { x: 400, y: 500 }, data: { difficulty: 'Advanced' } },
+        { id: '9', label: 'MLOps', type: 'skill', position: { x: 250, y: 600 }, data: { difficulty: 'Expert' } },
+        { id: '10', label: 'Big Data (Spark)', type: 'tool', position: { x: 250, y: 700 }, data: { difficulty: 'Expert' } }
+      ],
+      edges: [
+        { id: 'e1-2', source: '1', target: '2' },
+        { id: 'e2-3', source: '2', target: '3' },
+        { id: 'e2-4', source: '2', target: '4' },
+        { id: 'e3-5', source: '3', target: '5' },
+        { id: 'e4-5', source: '4', target: '5' },
+        { id: 'e5-6', source: '5', target: '6' },
+        { id: 'e6-7', source: '6', target: '7' },
+        { id: 'e6-8', source: '6', target: '8' },
+        { id: 'e7-9', source: '7', target: '9' },
+        { id: 'e8-9', source: '8', target: '9' },
+        { id: 'e9-10', source: '9', target: '10' }
+      ],
+      isActive: true
+    },
+    {
+      title: "DevOps Engineer Path",
+      role: "DevOps Engineer",
+      description: "Automate infrastructure and streamline deployment pipelines",
+      nodes: [
+        { id: '1', label: 'Linux Fundamentals', type: 'skill', position: { x: 250, y: 0 }, data: { difficulty: 'Beginner' } },
+        { id: '2', label: 'Networking Basics', type: 'skill', position: { x: 250, y: 100 }, data: { difficulty: 'Beginner' } },
+        { id: '3', label: 'Git & Version Control', type: 'tool', position: { x: 100, y: 200 }, data: { difficulty: 'Beginner' } },
+        { id: '4', label: 'Scripting (Bash/Python)', type: 'skill', position: { x: 400, y: 200 }, data: { difficulty: 'Intermediate' } },
+        { id: '5', label: 'CI/CD Pipelines', type: 'skill', position: { x: 250, y: 300 }, data: { difficulty: 'Intermediate' } },
+        { id: '6', label: 'Docker', type: 'tool', position: { x: 100, y: 400 }, data: { difficulty: 'Intermediate' } },
+        { id: '7', label: 'Cloud (AWS/Azure)', type: 'platform', position: { x: 400, y: 400 }, data: { difficulty: 'Advanced' } },
+        { id: '8', label: 'Kubernetes', type: 'tool', position: { x: 250, y: 500 }, data: { difficulty: 'Advanced' } },
+        { id: '9', label: 'Infrastructure as Code', type: 'skill', position: { x: 250, y: 600 }, data: { difficulty: 'Advanced' } },
+        { id: '10', label: 'Monitoring & Logging', type: 'skill', position: { x: 250, y: 700 }, data: { difficulty: 'Advanced' } }
+      ],
+      edges: [
+        { id: 'e1-2', source: '1', target: '2' },
+        { id: 'e2-3', source: '2', target: '3' },
+        { id: 'e2-4', source: '2', target: '4' },
+        { id: 'e3-5', source: '3', target: '5' },
+        { id: 'e4-5', source: '4', target: '5' },
+        { id: 'e5-6', source: '5', target: '6' },
+        { id: 'e5-7', source: '5', target: '7' },
+        { id: 'e6-8', source: '6', target: '8' },
+        { id: 'e7-8', source: '7', target: '8' },
+        { id: 'e8-9', source: '8', target: '9' },
+        { id: 'e9-10', source: '9', target: '10' }
+      ],
+      isActive: true
+    }
+  ]
+
+  for (const roadmap of roadmaps) {
+    await prisma.roadmap.create({
+      data: roadmap,
+    })
+  }
+
   console.log('Seeding finished.')
 }
 

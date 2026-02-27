@@ -184,13 +184,26 @@ async function requireAuth() {
         throw new Error("Unauthorized");
     }
     // Get full user from database
-    const user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.findUnique({
+    let user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.findUnique({
         where: {
             email: session.user.email
         }
     });
+    // If user exists in session but not in DB (e.g. after DB reset), recreate them
     if (!user) {
-        throw new Error("User not found");
+        console.log("User found in session but not in DB. Recreating user:", session.user.email);
+        try {
+            user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.create({
+                data: {
+                    email: session.user.email,
+                    name: session.user.name,
+                    image: session.user.image
+                }
+            });
+        } catch (error) {
+            console.error("Failed to recreate user:", error);
+            throw new Error("Failed to sync user profile");
+        }
     }
     return user;
 }
@@ -452,7 +465,14 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$
 ;
 async function GET(request) {
     try {
-        const user = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$auth$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["requireAuth"])();
+        let user;
+        try {
+            user = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$auth$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["requireAuth"])();
+        } catch (e) {
+            return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                goals: []
+            });
+        }
         const goals = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].goal.findMany({
             where: {
                 userId: user.id
@@ -472,10 +492,10 @@ async function GET(request) {
             goals
         });
     } catch (error) {
+        console.error("Error fetching goals:", error);
+        // Return empty goals instead of 500
         return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-            error: error.message
-        }, {
-            status: 500
+            goals: []
         });
     }
 }

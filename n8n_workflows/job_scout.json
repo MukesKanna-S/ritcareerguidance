@@ -1,0 +1,73 @@
+{
+    "name": "Job Scout",
+    "nodes": [
+        {
+            "parameters": {},
+            "name": "Start",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "url": "https://remoteok.com/rss"
+            },
+            "name": "RemoteOK RSS",
+            "type": "n8n-nodes-base.rssFeedRead",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "executeQuery",
+                "query": "INSERT INTO \"Job\" (\"id\", \"title\", \"company\", \"location\", \"type\", \"description\", \"requirements\", \"sourceUrl\", \"isScraped\", \"postedAt\", \"updatedAt\") VALUES (gen_random_uuid(), $1, $2, 'Remote', 'Full-time', $3, '', $4, true, NOW(), NOW()) ON CONFLICT DO NOTHING;",
+                "additionalFields": {
+                    "queryParams": "={{$node[\"RemoteOK RSS\"].json[\"title\"]}},{{$node[\"RemoteOK RSS\"].json[\"author\"] || 'Unknown'}},{{$node[\"RemoteOK RSS\"].json[\"contentSnippet\"]}},{{$node[\"RemoteOK RSS\"].json[\"link\"]}}"
+                }
+            },
+            "name": "Save Jobs",
+            "type": "n8n-nodes-base.postgres",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ],
+            "credentials": {
+                "postgres": {
+                    "id": "YOUR_POSTGRES_CREDENTIAL_ID",
+                    "name": "Local Postgres"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Start": {
+            "main": [
+                [
+                    {
+                        "node": "RemoteOK RSS",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "RemoteOK RSS": {
+            "main": [
+                [
+                    {
+                        "node": "Save Jobs",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}

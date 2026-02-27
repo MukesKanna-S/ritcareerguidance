@@ -1,0 +1,39 @@
+
+> vite_react_shadcn_ts@0.0.0 build
+> next build
+
+ ⚠ `eslint` configuration in next.config.js is no longer supported. See more info here: https://nextjs.org/docs/app/api-reference/cli/next#next-lint-options
+ ⚠ Invalid next.config.js options detected: 
+ ⚠     Unrecognized key(s) in object: 'eslint'
+ ⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\TestFYProject\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\TestFYProject\ritcareerguidance\package-lock.json
+
+   ▲ Next.js 16.0.3 (Turbopack)
+   - Environments: .env.local, .env
+   - Experiments (use with caution):
+     · serverActions
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.5s
+   Skipping validation of types
+   Collecting page data using 11 workers ...
+Error: supabaseUrl is required.
+    at <unknown> (C:\TestFYProject\ritcareerguidance\.next\server\chunks\be57d_d76dad53._.js:37:40796)
+    at new e (C:\TestFYProject\ritcareerguidance\.next\server\chunks\be57d_d76dad53._.js:37:41047)
+    at module evaluation (C:\TestFYProject\ritcareerguidance\.next\server\chunks\be57d_d76dad53._.js:37:40655)
+    at instantiateModule (C:\TestFYProject\ritcareerguidance\.next\server\chunks\[turbopack]_runtime.js:715:9)
+    at instantiateRuntimeModule (C:\TestFYProject\ritcareerguidance\.next\server\chunks\[turbopack]_runtime.js:743:12)
+    at getOrInstantiateRuntimeModule (C:\TestFYProject\ritcareerguidance\.next\server\chunks\[turbopack]_runtime.js:756:12)
+    at Object.m (C:\TestFYProject\ritcareerguidance\.next\server\chunks\[turbopack]_runtime.js:765:18)
+    at Object.<anonymous> (C:\TestFYProject\ritcareerguidance\.next\server\app\api\uploads\presign\route.js:8:3)
+
+> Build error occurred
+Error: Failed to collect page data for /api/uploads/presign
+    at ignore-listed frames {
+  type: 'Error'
+}

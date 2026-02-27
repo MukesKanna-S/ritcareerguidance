@@ -62,6 +62,9 @@ export const quizSubmitSchema = z.object({
 
 export const courseEnrollSchema = z.object({
   courseId: z.string().min(1),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  category: z.string().optional(),
 })
 
 export const mentorBookSessionSchema = z.object({

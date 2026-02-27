@@ -12,6 +12,11 @@ import {
   BookOpen,
   Users,
   LogOut,
+  ScanSearch,
+  Route,
+  Mic,
+  Flame,
+  FolderKanban,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { NavLink } from "@/src/components/NavLink";
@@ -26,13 +31,14 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/src/components/ui/sidebar";
+import { ThemeToggle } from "@/src/components/ThemeToggle";
 
 const mainItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Resume Builder", url: "/resume", icon: FileText },
   { title: "Cover Letter", url: "/cover-letter", icon: Mail },
   { title: "Job Recommendations", url: "/jobs", icon: Briefcase },
-  { title: "Interview Practice", url: "/interview", icon: MessageSquare },
+  { title: "Interview Practice", url: "/mock-interview", icon: MessageSquare },
 ];
 
 const careerItems = [
@@ -41,6 +47,12 @@ const careerItems = [
   { title: "Skills Assessment", url: "/skills", icon: GraduationCap },
   { title: "Learning Resources", url: "/learning", icon: BookOpen },
   { title: "Networking", url: "/networking", icon: Users },
+];
+
+const newFeatures = [
+  { title: "ATS Scanner", url: "/ats-scanner", icon: ScanSearch },
+  { title: "Daily Challenges", url: "/daily-challenges", icon: Flame },
+  { title: "Project Showcase", url: "/projects", icon: FolderKanban },
 ];
 
 const accountItems = [
@@ -59,7 +71,7 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className={open ? "w-64" : "w-16"}>
+    <Sidebar className={`${open ? "w-64" : "w-16"} glass-card border-r border-white/20`}>
       <SidebarContent>
         <div className="p-4">
           <div className="flex items-center gap-2">
@@ -115,6 +127,28 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
+          <SidebarGroupLabel>New Features 🚀</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {newFeatures.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      href={item.url}
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors hover:bg-sidebar-accent"
+                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {open && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
           <SidebarGroupLabel>Account</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -132,6 +166,9 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+              <SidebarMenuItem>
+                <ThemeToggle />
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   onClick={handleSignOut}

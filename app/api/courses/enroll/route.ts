@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/src/lib/db'
 import { requireAuth } from '@/lib/auth'
 import { courseEnrollSchema } from '@/lib/validations'
 
@@ -10,9 +10,9 @@ export async function POST(request: NextRequest) {
   try {
     const user = await requireAuth()
     const body = await request.json()
-    
+
     const validated = courseEnrollSchema.parse(body)
-    
+
     // Check if already enrolled
     const existing = await prisma.enrollment.findUnique({
       where: {
@@ -30,16 +30,36 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Verify course exists
-    const course = await prisma.course.findUnique({
+    // Verify course exists or create it
+    let course = await prisma.course.findUnique({
       where: { id: validated.courseId },
     })
 
     if (!course) {
-      return NextResponse.json(
-        { error: 'Course not found' },
-        { status: 404 }
-      )
+      // If course doesn't exist and we have title, create it
+      if (validated.title) {
+        course = await prisma.course.create({
+          data: {
+            id: validated.courseId, // Use the provided ID (e.g. from roadmap node)
+            title: validated.title,
+            description: validated.description || `Course for ${validated.title}`,
+            category: validated.category || 'General',
+            level: 'Beginner', // Default
+            provider: 'CareerAI',
+            type: 'Course', // Added missing required field
+            duration: 'Self-paced',
+            // imageUrl: '/placeholder-course.jpg', // Removed as not in schema
+            link: '#', // Mapped to 'link' field
+            rating: 4.5,
+            // reviews: 0, // Removed as not in schema
+          }
+        })
+      } else {
+        return NextResponse.json(
+          { error: 'Course not found and no title provided for creation' },
+          { status: 404 }
+        )
+      }
     }
 
     const enrollment = await prisma.enrollment.create({

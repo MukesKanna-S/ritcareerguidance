@@ -1,0 +1,73 @@
+{
+    "name": "Daily Tech Pulse",
+    "nodes": [
+        {
+            "parameters": {},
+            "name": "Start",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "url": "https://dev.to/feed/tag/react"
+            },
+            "name": "Dev.to RSS",
+            "type": "n8n-nodes-base.rssFeedRead",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "executeQuery",
+                "query": "INSERT INTO \"FeedItem\" (\"id\", \"title\", \"summary\", \"url\", \"source\", \"category\", \"publishedAt\", \"createdAt\") VALUES (gen_random_uuid(), $1, $2, $3, 'Dev.to', 'Frontend', NOW(), NOW());",
+                "additionalFields": {
+                    "queryParams": "={{$node[\"Dev.to RSS\"].json[\"title\"]}},{{$node[\"Dev.to RSS\"].json[\"contentSnippet\"]}},{{$node[\"Dev.to RSS\"].json[\"link\"]}}"
+                }
+            },
+            "name": "Save to DB",
+            "type": "n8n-nodes-base.postgres",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ],
+            "credentials": {
+                "postgres": {
+                    "id": "YOUR_POSTGRES_CREDENTIAL_ID",
+                    "name": "Local Postgres"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Start": {
+            "main": [
+                [
+                    {
+                        "node": "Dev.to RSS",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Dev.to RSS": {
+            "main": [
+                [
+                    {
+                        "node": "Save to DB",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}

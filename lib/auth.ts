@@ -1,5 +1,5 @@
 import { auth } from "@/auth"
-import { prisma } from "@/lib/prisma"
+import { prisma } from "@/src/lib/db"
 
 /**
  * Get the current authenticated user from NextAuth session

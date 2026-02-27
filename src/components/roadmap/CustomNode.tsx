@@ -3,12 +3,19 @@ import { Handle, Position, NodeProps } from "reactflow";
 import { Badge } from "@/src/components/ui/badge";
 import { CheckCircle2, Circle, Lock } from "lucide-react";
 
-export type NodeData = {
+export interface NodeData {
   label: string;
-  status: "completed" | "in-progress" | "not-started" | "locked";
+  status: "locked" | "not-started" | "in-progress" | "completed";
   category: string;
-  resources?: number;
-};
+  resources: number;
+  link?: string;
+  description?: string;
+  resourceLinks?: {
+    title: string;
+    url: string;
+    type: "article" | "video" | "course" | "documentation" | "interactive" | "book";
+  }[];
+}
 
 const CustomNode = memo(({ data }: NodeProps<NodeData>) => {
   const getStatusIcon = () => {
@@ -38,7 +45,7 @@ const CustomNode = memo(({ data }: NodeProps<NodeData>) => {
   return (
     <div className={`px-4 py-3 rounded-lg border-2 bg-card shadow-md min-w-[200px] ${getBorderColor()}`}>
       <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-primary" />
-      
+
       <div className="flex items-start gap-2">
         {getStatusIcon()}
         <div className="flex-1">

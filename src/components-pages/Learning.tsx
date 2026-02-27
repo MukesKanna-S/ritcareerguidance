@@ -139,6 +139,7 @@ const resources = [
 
 const recommendations = [
   {
+    id: 101,
     title: "Docker & Kubernetes Masterclass",
     provider: "Udemy",
     duration: "16 hours",
@@ -147,6 +148,7 @@ const recommendations = [
     reason: "Matches your learning path"
   },
   {
+    id: 102,
     title: "GraphQL Complete Guide",
     provider: "Pluralsight",
     duration: "6 hours",
@@ -155,6 +157,7 @@ const recommendations = [
     reason: "Popular in your field"
   },
   {
+    id: 103,
     title: "TypeScript Deep Dive",
     provider: "Frontend Masters",
     duration: "5 hours",
@@ -182,17 +185,28 @@ export default function Learning() {
   const [courseProgress, setCourseProgress] = useState<Record<number, number>>({});
   const [allCourses, setAllCourses] = useState(defaultCourses);
 
-  // Load enrollments from localStorage and API
+  const [stats, setStats] = useState({
+    hoursLearned: 0,
+    coursesCompleted: 0,
+    avgRating: 0.0,
+    totalEnrolled: 0
+  });
+
+  // Load enrollments and stats
   useEffect(() => {
-    const loadEnrollments = async () => {
-      // Load from localStorage
-      const saved = localStorage.getItem("courseEnrollments");
-      if (saved) {
-        const enrollments = JSON.parse(saved);
-        setEnrolledCourses(new Set(enrollments));
+    const loadData = async () => {
+      // Load stats
+      try {
+        const statsRes = await fetch("/api/courses/stats");
+        if (statsRes.ok) {
+          const statsData = await statsRes.json();
+          setStats(statsData);
+        }
+      } catch (error) {
+        console.error("Failed to load stats:", error);
       }
 
-      // Try to load courses and enrollments from API
+      // Load courses and enrollments
       try {
         const response = await fetch("/api/courses");
         if (response.ok) {
@@ -212,62 +226,113 @@ export default function Learning() {
               level: c.level,
             })));
 
-            // Update enrollments
+            // Update enrollments set
             const enrolled = data.courses
               .filter((c: any) => c.enrolled)
               .map((c: any) => parseInt(c.id) || c.id);
-            if (enrolled.length > 0) {
-              setEnrolledCourses(new Set(enrolled));
-              localStorage.setItem("courseEnrollments", JSON.stringify(enrolled));
-            }
+            setEnrolledCourses(new Set(enrolled));
           }
         }
       } catch (error) {
-        console.error("Failed to load courses from API:", error);
-        // Continue with default courses
+        console.error("Failed to load courses:", error);
       }
     };
 
-    loadEnrollments();
+    loadData();
   }, []);
 
-  const handleEnroll = async (courseId: number | string) => {
+  const handleUnenroll = async (courseId: number | string) => {
     try {
+      const id = typeof courseId === 'string' ? parseInt(courseId) : courseId;
+
+      // Optimistic UI update
+      setEnrolledCourses((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+
+      // API Call
+      const response = await fetch('/api/courses/unenroll', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId: courseId.toString() }),
+      });
+
+      if (response.ok) {
+        toast.success("Course removed from your list");
+        // Refresh stats
+        const statsRes = await fetch("/api/courses/stats");
+        if (statsRes.ok) {
+          const statsData = await statsRes.json();
+          setStats(statsData);
+        }
+      } else {
+        throw new Error("Failed to unenroll");
+      }
+    } catch (error) {
+      console.error("Unenrollment error:", error);
+      toast.error("Failed to remove course");
+      // Revert optimistic update if needed (omitted for brevity, but good practice)
+    }
+  };
+
+  const handleEnroll = async (course: any) => {
+    try {
+      const courseId = course.id;
       // Optimistic UI update
       const id = typeof courseId === 'string' ? parseInt(courseId) : courseId;
       setEnrolledCourses((prev) => new Set([...prev, id]));
       setCourseProgress((prev) => ({ ...prev, [id]: 0 }));
 
-      // Save to localStorage as backup
-      const currentEnrollments = Array.from(enrolledCourses);
-      if (!currentEnrollments.includes(id)) {
-        currentEnrollments.push(id);
-        localStorage.setItem("courseEnrollments", JSON.stringify(currentEnrollments));
-      }
+      // Add to allCourses if not present (for My Courses tab)
+      setAllCourses(prev => {
+        if (prev.find(c => c.id === id)) return prev;
+        return [...prev, {
+          ...course,
+          id: id,
+          progress: 0,
+          enrolled: true,
+          type: course.type || 'Course',
+          category: course.category || 'General',
+          level: course.level || 'Beginner'
+        }];
+      });
 
       // Sync with API
       try {
         const response = await fetch('/api/courses/enroll', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ courseId: courseId.toString() }),
+          body: JSON.stringify({
+            courseId: courseId.toString(),
+            title: course.title,
+            provider: course.provider,
+            duration: course.duration,
+            rating: course.rating,
+            category: course.category || 'General',
+            description: course.reason || `Course by ${course.provider}`
+          }),
         });
 
         if (response.ok) {
           toast.success("Successfully enrolled in course! 🎉");
+          // Refresh stats
+          const statsRes = await fetch("/api/courses/stats");
+          if (statsRes.ok) {
+            const statsData = await statsRes.json();
+            setStats(statsData);
+          }
         } else {
           const data = await response.json();
-          // If 401 (unauthorized), we just keep the local state and warn user
           if (response.status === 401) {
             toast.info("Course saved locally. Sign in to sync across devices.");
           } else if (data.error !== "Already enrolled") {
             console.warn("API sync failed:", data.error);
-            // Don't show error to user if it's just a sync issue, as local state is updated
           }
         }
       } catch (apiError) {
         console.warn("API unavailable, saved locally:", apiError);
-        // Fallback is already handled by local state update
       }
     } catch (error) {
       console.error("Enrollment error:", error);
@@ -341,7 +406,7 @@ export default function Learning() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">3</div>
+              <div className="text-3xl font-bold text-foreground">{stats.totalEnrolled}</div>
               <p className="text-sm text-muted-foreground mt-1">Active courses</p>
             </CardContent>
           </Card>
@@ -354,8 +419,8 @@ export default function Learning() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">47</div>
-              <p className="text-sm text-muted-foreground mt-1">This month</p>
+              <div className="text-3xl font-bold text-foreground">{stats.hoursLearned}</div>
+              <p className="text-sm text-muted-foreground mt-1">Total time spent</p>
             </CardContent>
           </Card>
 
@@ -367,7 +432,7 @@ export default function Learning() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">12</div>
+              <div className="text-3xl font-bold text-foreground">{stats.coursesCompleted}</div>
               <p className="text-sm text-muted-foreground mt-1">Courses finished</p>
             </CardContent>
           </Card>
@@ -380,7 +445,7 @@ export default function Learning() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">4.8</div>
+              <div className="text-3xl font-bold text-foreground">{stats.avgRating}</div>
               <p className="text-sm text-muted-foreground mt-1">Course quality</p>
             </CardContent>
           </Card>
@@ -430,7 +495,12 @@ export default function Learning() {
                             </span>
                           </CardDescription>
                         </div>
-                        <Button onClick={() => handleContinue(course.id)} className="hover:glow-accent">Continue</Button>
+                        <div className="flex gap-2">
+                          <Button variant="outline" size="sm" onClick={() => handleUnenroll(course.id)} className="text-destructive hover:text-destructive">
+                            Remove
+                          </Button>
+                          <Button onClick={() => handleContinue(course.id)} className="hover:glow-accent">Continue</Button>
+                        </div>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -521,7 +591,7 @@ export default function Learning() {
                         </CardDescription>
                         <p className="text-sm text-muted-foreground mt-2">{rec.reason}</p>
                       </div>
-                      <Button onClick={() => handleEnroll(rec.title.length)}>Enroll</Button>
+                      <Button onClick={() => handleEnroll(rec)}>Enroll</Button>
                     </div>
                   </CardHeader>
                 </Card>

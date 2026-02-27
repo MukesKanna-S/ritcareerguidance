@@ -1,0 +1,84 @@
+{
+    "name": "Mentor Verification",
+    "nodes": [
+        {
+            "parameters": {
+                "path": "verify-mentor",
+                "options": {}
+            },
+            "name": "Webhook",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "executeQuery",
+                "query": "UPDATE \"Mentor\" SET \"isVerified\" = true, \"verificationStatus\" = 'verified' WHERE \"id\" = $1;",
+                "additionalFields": {
+                    "queryParams": "={{$node[\"Webhook\"].json[\"body\"][\"mentorId\"]}}"
+                }
+            },
+            "name": "Verify Mentor",
+            "type": "n8n-nodes-base.postgres",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ],
+            "credentials": {
+                "postgres": {
+                    "id": "YOUR_POSTGRES_CREDENTIAL_ID",
+                    "name": "Local Postgres"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "toEmail": "admin@example.com",
+                "subject": "New Mentor Verified",
+                "text": "Mentor {{$node[\"Webhook\"].json[\"body\"][\"mentorId\"]}} has been verified."
+            },
+            "name": "Send Email",
+            "type": "n8n-nodes-base.emailSend",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ],
+            "credentials": {
+                "smtp": {
+                    "id": "YOUR_SMTP_CREDENTIAL_ID",
+                    "name": "Gmail SMTP"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Verify Mentor",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Verify Mentor": {
+            "main": [
+                [
+                    {
+                        "node": "Send Email",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}

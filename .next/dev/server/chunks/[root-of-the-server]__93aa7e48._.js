@@ -184,13 +184,26 @@ async function requireAuth() {
         throw new Error("Unauthorized");
     }
     // Get full user from database
-    const user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.findUnique({
+    let user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.findUnique({
         where: {
             email: session.user.email
         }
     });
+    // If user exists in session but not in DB (e.g. after DB reset), recreate them
     if (!user) {
-        throw new Error("User not found");
+        console.log("User found in session but not in DB. Recreating user:", session.user.email);
+        try {
+            user = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].user.create({
+                data: {
+                    email: session.user.email,
+                    name: session.user.name,
+                    image: session.user.image
+                }
+            });
+        } catch (error) {
+            console.error("Failed to recreate user:", error);
+            throw new Error("Failed to sync user profile");
+        }
     }
     return user;
 }
@@ -417,7 +430,10 @@ const quizSubmitSchema = __TURBOPACK__imported__module__$5b$project$5d2f$ritcare
     transcription: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().optional()
 });
 const courseEnrollSchema = __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].object({
-    courseId: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().min(1)
+    courseId: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().min(1),
+    title: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().optional(),
+    description: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().optional(),
+    category: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().optional()
 });
 const mentorBookSessionSchema = __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].object({
     mentorId: __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$zod$2f$v3$2f$external$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__z$3e$__["z"].string().min(1),
@@ -469,18 +485,37 @@ async function POST(request) {
                 status: 400
             });
         }
-        // Verify course exists
-        const course = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].course.findUnique({
+        // Verify course exists or create it
+        let course = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].course.findUnique({
             where: {
                 id: validated.courseId
             }
         });
         if (!course) {
-            return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-                error: 'Course not found'
-            }, {
-                status: 404
-            });
+            // If course doesn't exist and we have title, create it
+            if (validated.title) {
+                course = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].course.create({
+                    data: {
+                        id: validated.courseId,
+                        title: validated.title,
+                        description: validated.description || `Course for ${validated.title}`,
+                        category: validated.category || 'General',
+                        level: 'Beginner',
+                        provider: 'CareerAI',
+                        type: 'Course',
+                        duration: 'Self-paced',
+                        // imageUrl: '/placeholder-course.jpg', // Removed as not in schema
+                        link: '#',
+                        rating: 4.5
+                    }
+                });
+            } else {
+                return __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                    error: 'Course not found and no title provided for creation'
+                }, {
+                    status: 404
+                });
+            }
         }
         const enrollment = await __TURBOPACK__imported__module__$5b$project$5d2f$ritcareerguidance$2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["prisma"].enrollment.create({
             data: {

@@ -13,8 +13,10 @@ import {
   TrendingUp,
   Clock,
   CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  Zap
 } from "lucide-react";
+import { Badge } from "@/src/components/ui/badge";
 import { useRouter } from "next/navigation";
 import AIRecommendations from "@/src/components/dashboard/AIRecommendations";
 import { getRecentActivities } from "@/src/lib/activity";
@@ -84,6 +86,23 @@ const Dashboard = () => {
   });
 
   const [recentActivity, setRecentActivity] = useState<any[]>([]);
+  const [feeds, setFeeds] = useState<any[]>([]);
+
+  // Fetch feeds
+  useEffect(() => {
+    const fetchFeeds = async () => {
+      try {
+        const res = await fetch('/api/feeds');
+        if (res.ok) {
+          const data = await res.json();
+          setFeeds(data.feeds);
+        }
+      } catch (e) {
+        console.error("Failed to fetch feeds", e);
+      }
+    };
+    fetchFeeds();
+  }, []);
 
   // Calculate dynamic stats from localStorage - updates on refreshKey change
   useEffect(() => {
@@ -159,7 +178,7 @@ const Dashboard = () => {
     { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
     { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
     { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-primary to-primary/80" },
-    { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/interview", color: "from-primary to-accent" },
+    { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/mock-interview", color: "from-primary to-accent" },
   ];
 
   return (
@@ -194,7 +213,7 @@ const Dashboard = () => {
           ))}
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           <Card className="glass-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -231,6 +250,40 @@ const Dashboard = () => {
           <Card className="glass-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
+                <Zap className="h-5 w-5 text-yellow-500" />
+                <span className="gradient-text">Daily Tech Pulse</span>
+              </CardTitle>
+              <CardDescription>Latest news curated for you</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                {feeds.length === 0 ? (
+                  <div className="text-center py-8">
+                    <Zap className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-50" />
+                    <p className="text-sm text-muted-foreground">No news yet.</p>
+                    <p className="text-xs text-muted-foreground mt-1">Run the n8n workflow!</p>
+                  </div>
+                ) : (
+                  feeds.map((feed) => (
+                    <div key={feed.id} className="flex flex-col gap-2 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5 group">
+                      <a href={feed.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-foreground hover:text-primary transition-colors line-clamp-2">
+                        {feed.title}
+                      </a>
+                      <p className="text-xs text-muted-foreground line-clamp-2">{feed.summary}</p>
+                      <div className="flex items-center justify-between mt-1">
+                        <Badge variant="secondary" className="text-[10px] h-5">{feed.source}</Badge>
+                        <span className="text-[10px] text-muted-foreground">{new Date(feed.publishedAt).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="glass-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
                 <span className="gradient-text">Recent Activity</span>
               </CardTitle>
@@ -238,17 +291,33 @@ const Dashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {recentActivity.map((activity, i) => (
-                  <div key={i} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-                      <activity.icon className="h-5 w-5 text-primary" />
+                {recentActivity.map((activity, i) => {
+                  // Map string icon names to actual components
+                  const iconMap: Record<string, any> = {
+                    FileText,
+                    Briefcase,
+                    CheckCircle2,
+                    TrendingUp,
+                    Mail
+                  };
+
+                  // Get the component or fallback to FileText
+                  const IconComponent = typeof activity.icon === 'string'
+                    ? iconMap[activity.icon] || FileText
+                    : activity.icon || FileText;
+
+                  return (
+                    <div key={i} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+                        <IconComponent className="h-5 w-5 text-primary" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-foreground">{activity.action}</p>
+                        <p className="text-xs text-muted-foreground">{activity.time}</p>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-foreground">{activity.action}</p>
-                      <p className="text-xs text-muted-foreground">{activity.time}</p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </CardContent>
           </Card>

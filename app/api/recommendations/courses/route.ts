@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/src/lib/db'
 import { requireAuth } from '@/lib/auth'
 import { generateCourseRecommendations } from '@/lib/ai'
 
@@ -9,7 +9,7 @@ import { generateCourseRecommendations } from '@/lib/ai'
 export async function POST(request: NextRequest) {
   try {
     const user = await requireAuth()
-    
+
     // Get user data
     const [resumes, goals] = await Promise.all([
       prisma.resume.findMany({
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       }),
     ])
 
-    const resumeContent = resumes[0] 
+    const resumeContent = resumes[0]
       ? JSON.stringify(resumes[0].personalInfo)
       : undefined
 
@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
             level: 'Intermediate',
             description: rec.reason,
             rating: 4.5,
+            type: 'Course',
           },
         })
       }
