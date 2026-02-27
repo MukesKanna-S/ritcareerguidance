@@ -21,7 +21,7 @@ export async function POST(req: Request) {
         const questions = session.questions as any[];
         const currentQuestion = questions[questionIndex];
 
-        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
 
         const prompt = `
       Question: ${currentQuestion.question}

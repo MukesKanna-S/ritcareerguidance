@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///C:/TestFYProject/ritcareerguidance/app/dashboard/page.tsx"],"sourcesContent":["\"use client\";\r\n\r\nimport Dashboard from \"@/src/components-pages/Dashboard\";\r\n\r\nexport default function DashboardPage() {\r\n  return <Dashboard />;\r\n}\r\n\r\n"],"names":[],"mappings":";;;;;AAEA;AAFA;;;AAIe,SAAS;IACtB,qBAAO,kNAAC,2KAAS;;;;;AACnB;KAFwB"}}]
-}

@@ -1,4 +1,3 @@
-// Prisma schema for AI Career Coach (India-localized)
 generator client {
   provider = "prisma-client-js"
 }
@@ -6,82 +5,68 @@ generator client {
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
-  // For Neon: DIRECT_URL is optional. If not set, Prisma will use DATABASE_URL for migrations
-  // For db:push, you can use either pooler or direct URL
   directUrl = env("DIRECT_URL")
 }
 
-// User model (NextAuth compatible)
 model User {
-  id            String   @id @default(cuid())
-  name          String?
-  email         String   @unique
-  emailVerified DateTime?
-  image         String?
-  password      String?  // For credentials auth
-  firstName     String?
-  lastName      String?
-  phone         String?  // +91 format
-  location      String?
-  linkedinUrl   String?
-  headline      String?
-  bio           String?
-  isAdmin       Boolean  @default(false)
-  timezone      String   @default("Asia/Kolkata")
-  
-  // NextAuth relations
-  accounts      Account[]
-  sessions      Session[]
-  
-  // Relations
-  resumes       Resume[]
-  coverLetters  CoverLetter[]
-  goals         Goal[]
-  applications  Application[]
-  enrollments   Enrollment[]
-  bookings      Booking[]
-
-  sentMessages     Message[] @relation("SentMessages")
-  receivedMessages Message[] @relation("ReceivedMessages")
-  quizResults   QuizResult[]
-  assessments   Assessment[]
-  bookmarks     JobBookmark[]
-  
-  // New Features Relations
-  resumeScans   ResumeScan[]
-  roadmapProgress UserRoadmapProgress[]
-  interviews    InterviewSession[]
+  id                String                 @id @default(cuid())
+  name              String?
+  email             String                 @unique
+  emailVerified     DateTime?
+  image             String?
+  password          String?
+  firstName         String?
+  lastName          String?
+  phone             String?
+  location          String?
+  linkedinUrl       String?
+  headline          String?
+  bio               String?
+  isAdmin           Boolean                @default(false)
+  timezone          String                 @default("Asia/Kolkata")
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  accounts          Account[]
+  applications      Application[]
+  assessments       Assessment[]
+  bookings          Booking[]
+  coverLetters      CoverLetter[]
+  enrollments       Enrollment[]
+  goals             Goal[]
+  interviews        InterviewSession[]
+  bookmarks         JobBookmark[]
+  receivedMessages  Message[]              @relation("ReceivedMessages")
+  sentMessages      Message[]              @relation("SentMessages")
+  projects          Project[]
+  projectReviews    ProjectReview[]
+  quizResults       QuizResult[]
+  resumes           Resume[]
+  resumeScans       ResumeScan[]
+  sessions          Session[]
   challengeAttempts UserChallengeAttempt[]
-  userXP        UserXP?
-  projects      Project[]
-  projectReviews ProjectReview[]
-  
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  roadmapProgress   UserRoadmapProgress[]
+  userXP            UserXP?
 }
 
-// NextAuth Account model
 model Account {
   id                String  @id @default(cuid())
   userId            String
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
+  refresh_token     String?
+  access_token      String?
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String? @db.Text
+  id_token          String?
   session_state     String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
   @@index([userId])
 }
 
-// NextAuth Session model
 model Session {
   id           String   @id @default(cuid())
   sessionToken String   @unique
@@ -92,7 +77,6 @@ model Session {
   @@index([userId])
 }
 
-// NextAuth Verification Token model
 model VerificationToken {
   identifier String
   token      String   @unique
@@ -101,518 +85,438 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-// Job model (India-localized)
 model Job {
-  id          String   @id @default(cuid())
-  title       String
-  company     String   // Indian companies: TCS, Infosys, etc.
-  location    String   // Indian cities
-  type        String   // Full-time, Part-time, Contract
-  salaryMin   Int?     // INR
-  salaryMax   Int?     // INR
-  description String   @db.Text
-  requirements String  @db.Text
-  tags        String[] // Skills array
-  postedAt    DateTime @default(now())
-  expiresAt   DateTime?
-  isActive    Boolean  @default(true)
-  
-  // Scraped Data Fields
-  sourceUrl   String?
-  externalId  String?
-  isScraped   Boolean  @default(false)
-  
-  // Relations
+  id           String        @id @default(cuid())
+  title        String
+  company      String
+  location     String
+  type         String
+  salaryMin    Int?
+  salaryMax    Int?
+  description  String
+  requirements String
+  tags         String[]
+  postedAt     DateTime      @default(now())
+  expiresAt    DateTime?
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  externalId   String?
+  isScraped    Boolean       @default(false)
+  sourceUrl    String?
   applications Application[]
   bookmarks    JobBookmark[]
-  
-  createdAt    DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  
+
   @@index([isActive, postedAt])
   @@index([company])
   @@index([location])
 }
 
-// Job Bookmark
 model JobBookmark {
   id        String   @id @default(cuid())
   userId    String
   jobId     String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
-  
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, jobId])
   @@index([userId])
 }
 
-// Application
 model Application {
-  id            String      @id @default(cuid())
+  id            String       @id @default(cuid())
   userId        String
   jobId         String
   resumeId      String?
   coverLetterId String?
-  status        String      @default("pending") // pending, reviewed, rejected, accepted
-  appliedAt     DateTime    @default(now())
-  
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  job           Job         @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  resume        Resume?     @relation(fields: [resumeId], references: [id])
-  coverLetter  CoverLetter? @relation(fields: [coverLetterId], references: [id])
-  
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  
+  status        String       @default("pending")
+  appliedAt     DateTime     @default(now())
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  coverLetter   CoverLetter? @relation(fields: [coverLetterId], references: [id])
+  job           Job          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resume        Resume?      @relation(fields: [resumeId], references: [id])
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
   @@index([jobId])
   @@index([status])
 }
 
-// Resume
 model Resume {
-  id            String   @id @default(cuid())
+  id            String        @id @default(cuid())
   userId        String
-  title         String   @default("My Resume")
-  personalInfo  Json     // { fullName, email, phone, location, summary }
-  experiences   Json     // Array of experiences
-  educations    Json     // Array of educations
+  title         String        @default("My Resume")
+  personalInfo  Json
+  experiences   Json
+  educations    Json
   skills        String[]
-  pdfUrl        String?  // Supabase URL
-  pdfUrlExpires DateTime? // Signed URL expiry
-  
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  coverLetters  CoverLetter[]
+  pdfUrl        String?
+  pdfUrlExpires DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
   applications  Application[]
-  
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  
+  coverLetters  CoverLetter[]
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
 
-// Cover Letter
 model CoverLetter {
-  id          String        @id @default(cuid())
-  userId      String
-  resumeId    String?
-  jobTitle    String
-  company     String
-  content     String        @db.Text
-  tone        String        @default("professional")
-  generatedBy String        @default("gemini") // gemini or openai
-  tokenUsage  Int?          // AI token count
-  
-  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  resume      Resume?       @relation(fields: [resumeId], references: [id])
+  id           String        @id @default(cuid())
+  userId       String
+  resumeId     String?
+  jobTitle     String
+  company      String
+  content      String
+  tone         String        @default("professional")
+  generatedBy  String        @default("gemini")
+  tokenUsage   Int?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
   applications Application[]
-  
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  
+  resume       Resume?       @relation(fields: [resumeId], references: [id])
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
 
-// Goal
 model Goal {
-  id          String         @id @default(cuid())
+  id          String          @id @default(cuid())
   userId      String
   title       String
-  description String         @db.Text
-  category    String         // Learning, Career, Project, Skill
-  progress    Int            @default(0)
+  description String
+  category    String
+  progress    Int             @default(0)
   deadline    DateTime
-  status      String         @default("in-progress") // in-progress, completed
-  
-  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      String          @default("in-progress")
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   milestones  GoalMilestone[]
-  
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  
+
   @@index([userId, status])
 }
 
-// Goal Milestone
 model GoalMilestone {
-  id          String   @id @default(cuid())
-  goalId      String
-  name        String
-  done        Boolean  @default(false)
-  order       Int
-  
-  goal        Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  
+  id        String   @id @default(cuid())
+  goalId    String
+  name      String
+  done      Boolean  @default(false)
+  order     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  goal      Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
   @@index([goalId])
 }
 
-// Course (India-focused providers)
 model Course {
-  id          String                @id @default(cuid())
-  title       String
-  provider    String                // NPTEL, Coursera, upGrad, Simplilearn, Internshala
-  type        String                // Video, Interactive, Book, Documentation
-  duration    String                // "8 hours", "12 weeks"
-  durationHours Float?              // Numeric duration in hours for stats
-  category    String                // Frontend, Backend, System Design, etc.
-  level       String                // Beginner, Intermediate, Advanced
-  rating      Float                 @default(0)
-  description String                @db.Text
-  link        String?               // Internal link
-  externalLink String?              // Actual external URL
-  isActive    Boolean               @default(true)
-  
-  // Affiliate & Deal Fields
-  affiliateLink String?
-  discountCode  String?
-  dealExpiresAt DateTime?
-  
-  enrollments Enrollment[]
+  id              String                 @id @default(cuid())
+  title           String
+  provider        String
+  type            String
+  duration        String
+  category        String
+  level           String
+  rating          Float                  @default(0)
+  description     String
+  link            String?
+  isActive        Boolean                @default(true)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  durationHours   Float?
+  externalLink    String?
+  affiliateLink   String?
+  dealExpiresAt   DateTime?
+  discountCode    String?
   recommendations CourseRecommendation[]
-  resources   CourseResource[]
-  
-  createdAt   DateTime              @default(now())
-  updatedAt   DateTime              @updatedAt
-  
+  resources       CourseResource[]
+  enrollments     Enrollment[]
+
   @@index([category, level])
   @@index([provider])
 }
 
-// Course Resource (Articles, Videos, etc. linked to a course/node)
 model CourseResource {
-  id          String   @id @default(cuid())
-  courseId    String
-  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  title       String
-  type        String   // "article", "video", "course", "documentation"
-  url         String
-  duration    String?  // "10 min", "2 hours", etc.
-  completed   Boolean  @default(false)
-  userId      String?  // Optional: if tracking per user resource completion directly here (or use a separate relation if shared)
-                     // Actually, for per-user tracking of shared resources, we need a separate join table or JSON.
-                     // For simplicity in this project, let's assume resources are defined per course, 
-                     // and user progress on them is tracked in Enrollment.nodeProgress or similar.
-                     // BUT, the requirement is "Track which resources user has completed".
-                     // Let's keep this model as the DEFINITION of a resource.
-  
-  createdAt   DateTime @default(now())
-  
+  id        String   @id @default(cuid())
+  courseId  String
+  title     String
+  type      String
+  url       String
+  duration  String?
+  completed Boolean  @default(false)
+  userId    String?
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
   @@index([courseId])
 }
 
-// Enrollment
 model Enrollment {
-  id          String   @id @default(cuid())
-  userId      String
-  courseId    String
-  progress    Int      @default(0)
-  timeSpent   Int      @default(0) // Time spent in minutes
-  isEnrolled  Boolean  @default(true) // For soft unenrollment
-  completedAt DateTime?
-  lastAccessedAt DateTime @default(now())
-  enrolledAt  DateTime @default(now())
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  
-  updatedAt   DateTime @updatedAt
-  
+  id             String    @id @default(cuid())
+  userId         String
+  courseId       String
+  progress       Int       @default(0)
+  enrolledAt     DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  completedAt    DateTime?
+  isEnrolled     Boolean   @default(true)
+  lastAccessedAt DateTime  @default(now())
+  timeSpent      Int       @default(0)
+  course         Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, courseId])
   @@index([userId])
 }
 
-// Course Recommendation (AI-generated)
 model CourseRecommendation {
   id          String   @id @default(cuid())
   userId      String
-  courseId   String
-  reason      String   @db.Text
-  matchScore  Int      // 0-100
+  courseId    String
+  reason      String
+  matchScore  Int
   generatedAt DateTime @default(now())
-  
   course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  
+
   @@unique([userId, courseId])
   @@index([userId])
 }
 
-// Mentor
 model Mentor {
-  id          String    @id @default(cuid())
-  name        String
-  role        String
-  company     String
-  location    String
-  expertise   String[]  // Skills array
-  rating      Float     @default(0)
-  sessions    Int       @default(0)
-  available   Boolean   @default(true)
-  
-  // Verification Fields
+  id                 String    @id @default(cuid())
+  name               String
+  role               String
+  company            String
+  location           String
+  expertise          String[]
+  rating             Float     @default(0)
+  sessions           Int       @default(0)
+  available          Boolean   @default(true)
+  bio                String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  isVerified         Boolean   @default(false)
   linkedinUrl        String?
-  isVerified         Boolean  @default(false)
-  verificationStatus String   @default("pending") // pending, verified, rejected
-  bio         String?   @db.Text
-  
-  bookings    Booking[]
-  
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  
+  verificationStatus String    @default("pending")
+  bookings           Booking[]
+
   @@index([available])
 }
 
-// Booking
 model Booking {
   id          String   @id @default(cuid())
   userId      String
   mentorId    String
   scheduledAt DateTime
-  status      String   @default("pending") // pending, confirmed, cancelled, completed
-  notes       String?  @db.Text
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  mentor      Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
-  
+  status      String   @default("pending")
+  notes       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+  mentor      Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
   @@index([mentorId])
   @@index([scheduledAt])
 }
 
-// Message
 model Message {
-  id          String   @id @default(cuid())
-  senderId    String
-  receiverId  String
-  content     String   @db.Text
-  read        Boolean  @default(false)
-  
-  sender      User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
-  receiver    User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  content    String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+
   @@index([senderId])
   @@index([receiverId])
 }
 
-// Quiz
 model Quiz {
   id          String       @id @default(cuid())
   title       String
-  description String?      @db.Text
-  category    String       // Interview, Technical, Behavioral
-  difficulty  String       // Easy, Medium, Hard
-  questions   Json         // Array of questions
+  description String?
+  category    String
+  difficulty  String
+  questions   Json
   isActive    Boolean      @default(true)
-  
-  results     QuizResult[]
-  
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
-  
+  results     QuizResult[]
+
   @@index([category, difficulty])
 }
 
-// Quiz Result
 model QuizResult {
   id            String   @id @default(cuid())
   userId        String
   quizId        String
-  score         Int      // 0-100
-  answers       Json     // User answers
-  transcription String?  @db.Text // Audio transcription
-  audioUrl      String?  // Supabase URL
-  feedback      Json?    // AI feedback: { strengths, improvements, followUps }
+  score         Int
+  answers       Json
+  transcription String?
+  audioUrl      String?
+  feedback      Json?
   completedAt   DateTime @default(now())
-  
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
-  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
   @@index([quizId])
   @@index([completedAt])
 }
 
-// Assessment (Skills Assessment)
 model Assessment {
-  id            String   @id @default(cuid())
-  userId        String
-  skillCategory String   // Technical, Soft Skills, Domain Knowledge
-  questions     Json     // Assessment questions
-  answers       Json     // User answers
-  scores        Json     // Per-skill scores
-  recommendations Json?  // AI recommendations
-  completedAt   DateTime @default(now())
-  
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+  id              String   @id @default(cuid())
+  userId          String
+  skillCategory   String
+  questions       Json
+  answers         Json
+  scores          Json
+  recommendations Json?
+  completedAt     DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
   @@index([completedAt])
 }
 
-// --- New Features Models ---
-
-// 1. ATS Resume Scanner
 model ResumeScan {
   id             String   @id @default(cuid())
   userId         String
-  jobDescription String   @db.Text
-  resumeText     String   @db.Text
-  matchScore     Int      // 0-100
-  feedback       Json     // { missingKeywords, strengths, improvements }
+  jobDescription String
+  resumeText     String
+  matchScore     Int
+  feedback       Json
   createdAt      DateTime @default(now())
-  
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+
   @@index([userId])
 }
 
-// 2. Interactive Career Roadmaps
 model Roadmap {
-  id          String   @id @default(cuid())
-  title       String   // e.g., "Frontend Developer Path"
-  role        String   // e.g., "Frontend"
-  description String   @db.Text
-  nodes       Json     // Array of nodes: { id, label, type, position, data }
-  edges       Json     // Array of edges: { id, source, target }
-  isActive    Boolean  @default(true)
-  
+  id           String                @id @default(cuid())
+  title        String
+  role         String
+  description  String
+  nodes        Json
+  edges        Json
+  isActive     Boolean               @default(true)
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
   userProgress UserRoadmapProgress[]
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
 }
 
 model UserRoadmapProgress {
   id             String   @id @default(cuid())
   userId         String
   roadmapId      String
-  completedNodes String[] // Array of node IDs
-  nodeProgress   Json?    // Store detailed progress per node: { "nodeId": { resources: [...] } }
-  status         String   @default("in-progress") // in-progress, completed
-  
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  roadmap        Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
-  
+  completedNodes String[]
+  status         String   @default("in-progress")
   updatedAt      DateTime @updatedAt
-  
+  nodeProgress   Json?
+  roadmap        Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, roadmapId])
   @@index([userId])
 }
 
-// 3. AI Mock Interview Simulator
 model InterviewSession {
-  id          String   @id @default(cuid())
-  userId      String
-  role        String   // e.g., "Product Manager"
-  type        String   // "technical", "behavioral"
-  questions   Json     // Array of Q&A: { question, answer, feedback, score }
-  overallScore Int?    // 0-100
-  feedback    String?  @db.Text
-  duration    Int?     // Duration in seconds
-  status      String   @default("in-progress") // in-progress, completed
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  
+  id           String   @id @default(cuid())
+  userId       String
+  role         String
+  type         String
+  questions    Json
+  overallScore Int?
+  feedback     String?
+  status       String   @default("in-progress")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  duration     Int?
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
 
-// 4. Daily Skill Challenges
 model DailyChallenge {
-  id          String   @id @default(cuid())
-  date        DateTime @unique @db.Date // One challenge per day
-  topic       String   // e.g., "React Hooks"
-  question    String   @db.Text
-  options     String[] // Array of 4 options
-  correctAnswer Int    // Index 0-3
-  explanation String?  @db.Text
-  xp          Int      @default(10)
-  
-  userAttempts UserChallengeAttempt[]
-  
-  createdAt   DateTime @default(now())
+  id            String                 @id @default(cuid())
+  date          DateTime               @unique @db.Date
+  topic         String
+  question      String
+  options       String[]
+  correctAnswer Int
+  explanation   String?
+  xp            Int                    @default(10)
+  createdAt     DateTime               @default(now())
+  userAttempts  UserChallengeAttempt[]
 }
 
 model UserChallengeAttempt {
-  id          String   @id @default(cuid())
+  id          String         @id @default(cuid())
   userId      String
   challengeId String
   isCorrect   Boolean
-  attemptedAt DateTime @default(now())
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attemptedAt DateTime       @default(now())
   challenge   DailyChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
-  
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, challengeId])
   @@index([userId])
 }
 
 model UserXP {
-  id          String   @id @default(cuid())
-  userId      String   @unique
-  totalXP     Int      @default(0)
-  streak      Int      @default(0)
-  lastActive  DateTime @default(now())
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  totalXP    Int      @default(0)
+  streak     Int      @default(0)
+  lastActive DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// 5. Peer-to-Peer Project Review
 model Project {
-  id          String   @id @default(cuid())
+  id          String          @id @default(cuid())
   userId      String
   title       String
-  description String   @db.Text
+  description String
   repoUrl     String?
   demoUrl     String?
   tags        String[]
-  likes       Int      @default(0)
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  likes       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   reviews     ProjectReview[]
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  
+
   @@index([userId])
 }
 
 model ProjectReview {
-  id          String   @id @default(cuid())
-  projectId   String
-  reviewerId  String
-  rating      Int      // 1-5
-  comment     String   @db.Text
-  
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  reviewer    User     @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
-  
-  createdAt   DateTime @default(now())
-  
+  id         String   @id @default(cuid())
+  projectId  String
+  reviewerId String
+  rating     Int
+  comment    String
+  createdAt  DateTime @default(now())
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reviewer   User     @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
   @@index([projectId])
   @@index([reviewerId])
 }
 
-// 6. News Feed (n8n Automation)
 model FeedItem {
   id          String   @id @default(cuid())
   title       String
-  summary     String   @db.Text
+  summary     String
   url         String
-  source      String   // "Dev.to", "Hashnode", etc.
-  category    String   // "Frontend", "Backend", etc.
+  source      String
+  category    String
   publishedAt DateTime
   createdAt   DateTime @default(now())
 

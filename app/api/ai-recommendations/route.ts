@@ -7,8 +7,8 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || process.env.N
 export async function POST(req: Request) {
     try {
         const { type, userProfile } = await req.json();
-        // User requested "gemini 2.5 flash exp", likely referring to gemini-2.0-flash-exp
-        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
+        // User requested "gemini 2.5 flash exp", likely referring to gemini-2.0-flash
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
 
         let prompt = "";
         if (type === 'jobs') {
