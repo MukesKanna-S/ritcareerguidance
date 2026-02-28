@@ -202,7 +202,7 @@ const Profile = () => {
     toast.success("Notification settings updated!");
   };
 
-  const handlePasswordChange = () => {
+  const handlePasswordChange = async () => {
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       toast.error("New passwords do not match!");
       return;
@@ -211,9 +211,27 @@ const Profile = () => {
       toast.error("Password must be at least 8 characters long!");
       return;
     }
-    // In a real app, this would make an API call
-    toast.success("Password updated successfully!");
-    setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+
+    try {
+      const res = await fetch("/api/settings/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: passwordData.currentPassword,
+          newPassword: passwordData.newPassword
+        })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        toast.success("Password updated successfully!");
+        setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      } else {
+        toast.error(data.error || "Failed to update password");
+      }
+    } catch (err) {
+      toast.error("An error occurred while updating the password");
+    }
   };
 
   return (

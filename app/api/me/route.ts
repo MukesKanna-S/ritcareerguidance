@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
       where: { id: user.id },
       select: {
         id: true,
+        name: true,
         email: true,
         firstName: true,
         lastName: true,

@@ -176,7 +176,7 @@ const Dashboard = () => {
 
   const quickActions = [
     { icon: FileText, title: "Build Resume", description: "Create or update your resume", path: "/resume", color: "from-primary to-primary/80" },
-    { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-accent to-accent/80" },
+    { icon: Mail, title: "Generate Cover Letter", description: "AI-powered personalized letters", path: "/cover-letter", color: "from-primary to-primary/80" },
     { icon: Briefcase, title: "Find Jobs", description: "Discover matching opportunities", path: "/jobs", color: "from-primary to-primary/80" },
     { icon: MessageSquare, title: "Practice Interview", description: "Prepare with mock interviews", path: "/mock-interview", color: "from-primary to-accent" },
   ];
@@ -250,7 +250,7 @@ const Dashboard = () => {
           <Card className="glass-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Zap className="h-5 w-5 text-yellow-500" />
+                <Zap className="h-5 w-5 text-primary" />
                 <span className="gradient-text">Daily Tech Pulse</span>
               </CardTitle>
               <CardDescription>Latest news curated for you</CardDescription>

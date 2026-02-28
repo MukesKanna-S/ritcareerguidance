@@ -43,10 +43,10 @@ type Education = {
 const Resume = () => {
   const [activeTab, setActiveTab] = useState("edit");
   const [personalInfo, setPersonalInfo] = useState<PersonalInfo>({
-    fullName: "John Doe",
-    email: "john@example.com",
-    phone: "+1 234 567 8900",
-    location: "New York, NY",
+    fullName: "Rahul Kumar",
+    email: "rahul@example.com",
+    phone: "+91 98765 43210",
+    location: "Chennai, India",
     linkedin: "",
     website: "",
     summary: "Experienced software engineer with a passion for building scalable applications...",
@@ -55,7 +55,7 @@ const Resume = () => {
     {
       id: 1,
       jobTitle: "Senior Software Engineer",
-      company: "Tech Company Inc.",
+      company: "Tech Solutions Pvt Ltd",
       startDate: "2020-01",
       endDate: "",
       description: "Led development of key features\nMentored junior developers",
@@ -64,45 +64,89 @@ const Resume = () => {
   const [educations, setEducations] = useState<Education[]>([
     {
       id: 1,
-      degree: "Bachelor of Science",
+      degree: "B.Tech",
       field: "Computer Science",
-      school: "University Name",
+      school: "Anna University",
       graduationYear: "2020",
     },
   ]);
   const [skills, setSkills] = useState("JavaScript, React, Node.js, Python, AWS");
 
   useEffect(() => {
-    const saved = localStorage.getItem("resumeData");
-    if (saved) {
-      const data = JSON.parse(saved);
-      setPersonalInfo(data.personalInfo || personalInfo);
-      setExperiences(data.experiences || experiences);
-      setEducations(data.educations || educations);
-      setSkills(data.skills || skills);
-    }
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch("/api/me");
+        if (response.ok) {
+          const userData = await response.json();
+          setPersonalInfo(prev => ({
+            ...prev,
+            fullName: `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || userData.name || prev.fullName,
+            email: userData.email || prev.email,
+            phone: userData.phone || prev.phone,
+            location: userData.location || prev.location,
+            linkedin: userData.linkedinUrl || prev.linkedin,
+            summary: userData.bio || prev.summary,
+          }));
+        }
+      } catch (error) {
+        console.error("Failed to fetch user data for resume:", error);
+      }
+    };
+    fetchUserData();
+
+    const fetchResumeData = async () => {
+      try {
+        const res = await fetch("/api/resume");
+        if (res.ok) {
+          const data = await res.json();
+          if (data) {
+            if (data.personalInfo) setPersonalInfo(data.personalInfo);
+            if (data.experiences) setExperiences(data.experiences);
+            if (data.educations) setEducations(data.educations);
+            if (data.skills) {
+              setSkills(Array.isArray(data.skills) ? data.skills.join(", ") : data.skills);
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch resume data", err);
+      }
+    };
+    fetchResumeData();
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("resumeData", JSON.stringify({
-      personalInfo,
-      experiences,
-      educations,
-      skills,
-    }));
-    // Store timestamp for activity tracking
-    localStorage.setItem("resumeUpdatedAt", new Date().toISOString());
-  }, [personalInfo, experiences, educations, skills]);
+  const handleSave = async () => {
+    try {
+      const res = await fetch("/api/resume", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          personalInfo,
+          experiences,
+          educations,
+          skills
+        })
+      });
 
-  const handleSave = () => {
-    // In a real app, this would save to the backend
-    // For now, we just trigger the activity update
-    addActivity("Updated resume", "FileText");
-    toast.success("Resume saved successfully!");
+      if (res.ok) {
+        addActivity("Updated resume", "FileText");
+        toast.success("Resume saved successfully!");
+      } else {
+        toast.error("Failed to save resume");
+      }
+    } catch (err) {
+      toast.error("Error saving resume");
+      console.error(err);
+    }
   };
 
   const handleDownload = () => {
-    toast.success("Resume downloaded! (In a real app, this would generate a PDF)");
+    setActiveTab("preview");
+    // Small timeout to allow the tab to switch and render the preview
+    setTimeout(() => {
+      window.print();
+      toast.success("Resume print dialog opened!");
+    }, 100);
   };
 
   const addExperience = () => {
@@ -150,8 +194,8 @@ const Resume = () => {
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto space-y-6 print:m-0 print:space-y-0 print:max-w-none">
+        <div className="flex items-center justify-between print:hidden">
           <div>
             <h1 className="text-3xl font-bold gradient-text">Resume Builder</h1>
             <p className="text-muted-foreground">Create a professional resume in minutes</p>
@@ -163,7 +207,7 @@ const Resume = () => {
             </Button>
             <Button className="gap-2 hover:glow-accent" onClick={handleDownload}>
               <Download className="h-4 w-4" />
-              Download PDF
+              Download / Print PDF
             </Button>
             <Button className="gap-2 hover:glow-accent" onClick={handleSave}>
               Save Changes
@@ -171,13 +215,13 @@ const Resume = () => {
           </div>
         </div>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full max-w-md grid-cols-2">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="print:block">
+          <TabsList className="grid w-full max-w-md grid-cols-2 print:hidden">
             <TabsTrigger value="edit">Edit</TabsTrigger>
             <TabsTrigger value="preview">Preview</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="edit" className="space-y-6">
+          <TabsContent value="edit" className="space-y-6 print:hidden">
             <Card>
               <CardHeader>
                 <CardTitle>Personal Information</CardTitle>
@@ -389,106 +433,118 @@ const Resume = () => {
             </Card>
           </TabsContent>
 
-          <TabsContent value="preview">
-            <Card className="glass-card border-primary/20">
-              <CardContent className="p-8">
-                <div className="max-w-3xl mx-auto space-y-6">
-                  {/* Header Section */}
-                  <div className="text-center pb-6 border-b border-primary/20">
-                    <h2 className="text-4xl font-bold gradient-text mb-3">{personalInfo.fullName || "Your Name"}</h2>
-                    <div className="flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <Mail className="h-3 w-3" />
-                        {personalInfo.email || "email@example.com"}
-                      </span>
-                      <span>•</span>
-                      <span>{personalInfo.phone || "+1 234 567 8900"}</span>
-                      <span>•</span>
-                      <span>{personalInfo.location || "Location"}</span>
-                    </div>
+          <TabsContent value="preview" className="print:m-0">
+            <div className="bg-white text-black shadow-lg rounded-none print:shadow-none print:w-full print:max-w-none max-w-[850px] mx-auto overflow-hidden">
+              <div className="p-10 sm:p-14 md:p-16 space-y-8 print:p-0 print:space-y-6 bg-white shrink-0">
+                {/* Header Section */}
+                <div className="text-center pb-6 border-b border-gray-300">
+                  <h2 className="text-4xl font-serif font-bold text-gray-900 mb-2 uppercase tracking-wide">
+                    {personalInfo.fullName || "Your Name"}
+                  </h2>
+                  <div className="flex flex-wrap justify-center gap-2 text-sm text-gray-600 font-medium">
+                    <span className="flex items-center gap-1">
+                      <Mail className="h-3 w-3" />
+                      {personalInfo.email || "email@example.com"}
+                    </span>
+                    <span className="text-gray-400">•</span>
+                    <span>{personalInfo.phone || "+91 98765 43210"}</span>
+                    <span className="text-gray-400">•</span>
+                    <span>{personalInfo.location || "Location"}</span>
+                    {personalInfo.website && (
+                      <>
+                        <span className="text-gray-400">•</span>
+                        <a href={personalInfo.website} className="text-blue-600 hover:underline">{personalInfo.website}</a>
+                      </>
+                    )}
+                    {personalInfo.linkedin && (
+                      <>
+                        <span className="text-gray-400">•</span>
+                        <a href={personalInfo.linkedin} className="text-blue-600 hover:underline">LinkedIn</a>
+                      </>
+                    )}
                   </div>
+                </div>
 
-                  {/* Professional Summary */}
-                  <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-                      <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
+                {/* Professional Summary */}
+                {personalInfo.summary && (
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-bold text-gray-900 uppercase tracking-wider border-b-2 border-gray-900 pb-1 inline-block w-full">
                       Professional Summary
                     </h3>
-                    <p className="text-foreground/90 whitespace-pre-line leading-relaxed pl-10">
-                      {personalInfo.summary || "Your professional summary will appear here..."}
+                    <p className="text-gray-800 whitespace-pre-line leading-relaxed text-sm">
+                      {personalInfo.summary}
                     </p>
                   </div>
+                )}
 
-                  {/* Work Experience */}
-                  {experiences.length > 0 && (
-                    <div className="space-y-4">
-                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
-                        Work Experience
-                      </h3>
-                      <div className="space-y-5 pl-10">
-                        {experiences.map((exp) => (
-                          <div key={exp.id} className="space-y-2">
-                            <div className="flex justify-between items-start flex-wrap gap-2">
-                              <div>
-                                <h4 className="font-semibold text-lg text-foreground">{exp.jobTitle || "Job Title"}</h4>
-                                <p className="text-muted-foreground font-medium">{exp.company || "Company Name"}</p>
-                              </div>
-                              <span className="text-sm text-muted-foreground bg-secondary px-3 py-1 rounded-full">
-                                {exp.startDate ? new Date(exp.startDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Start"} - {exp.endDate ? new Date(exp.endDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present"}
-                              </span>
+                {/* Work Experience */}
+                {experiences.length > 0 && (
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-bold text-gray-900 uppercase tracking-wider border-b-2 border-gray-900 pb-1 inline-block w-full">
+                      Experience
+                    </h3>
+                    <div className="space-y-6">
+                      {experiences.map((exp) => (
+                        <div key={exp.id} className="space-y-2">
+                          <div className="flex justify-between items-baseline flex-wrap gap-2">
+                            <div>
+                              <h4 className="font-bold text-gray-900 text-base">{exp.jobTitle || "Job Title"}</h4>
+                              <p className="text-gray-700 italic text-sm">{exp.company || "Company Name"}</p>
                             </div>
-                            {exp.description && (
-                              <ul className="list-disc list-inside space-y-1 text-foreground/80 text-sm">
-                                {exp.description.split("\n").filter(line => line.trim()).map((line, i) => (
-                                  <li key={i} className="leading-relaxed">{line}</li>
-                                ))}
-                              </ul>
-                            )}
+                            <span className="text-sm font-medium text-gray-600">
+                              {exp.startDate ? new Date(exp.startDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Start"}
+                              {" – "}
+                              {exp.endDate ? new Date(exp.endDate + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present"}
+                            </span>
                           </div>
-                        ))}
-                      </div>
+                          {exp.description && (
+                            <ul className="list-disc list-outside ml-5 space-y-1 text-gray-800 text-sm">
+                              {exp.description.split("\n").filter(line => line.trim()).map((line, i) => (
+                                <li key={i} className="leading-relaxed pl-1">{line}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {/* Education */}
-                  {educations.length > 0 && (
+                {/* Education */}
+                {educations.length > 0 && (
+                  <div className="space-y-4 print:break-inside-avoid">
+                    <h3 className="text-lg font-bold text-gray-900 uppercase tracking-wider border-b-2 border-gray-900 pb-1 inline-block w-full">
+                      Education
+                    </h3>
                     <div className="space-y-4">
-                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
-                        Education
-                      </h3>
-                      <div className="space-y-4 pl-10">
-                        {educations.map((edu) => (
-                          <div key={edu.id} className="space-y-1">
-                            <h4 className="font-semibold text-foreground">{edu.degree} in {edu.field}</h4>
-                            <p className="text-muted-foreground font-medium">{edu.school}</p>
-                            <p className="text-sm text-muted-foreground">{edu.graduationYear}</p>
+                      {educations.map((edu) => (
+                        <div key={edu.id} className="flex justify-between items-baseline flex-wrap gap-2">
+                          <div>
+                            <h4 className="font-bold text-gray-900 text-base">{edu.school || "University Name"}</h4>
+                            <p className="text-gray-700 italic text-sm">{edu.degree} in {edu.field}</p>
                           </div>
-                        ))}
-                      </div>
+                          <span className="text-sm font-medium text-gray-600">
+                            {edu.graduationYear}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {/* Skills */}
-                  {skills && (
-                    <div className="space-y-3">
-                      <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-                        <div className="h-1 w-8 bg-gradient-primary rounded-full"></div>
-                        Skills
-                      </h3>
-                      <div className="flex flex-wrap gap-2 pl-10">
-                        {skills.split(",").map((skill, i) => (
-                          <Badge key={i} variant="secondary" className="px-3 py-1">
-                            {skill.trim()}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+                {/* Skills */}
+                {skills && (
+                  <div className="space-y-2 print:break-inside-avoid">
+                    <h3 className="text-lg font-bold text-gray-900 uppercase tracking-wider border-b-2 border-gray-900 pb-1 inline-block w-full">
+                      Skills
+                    </h3>
+                    <p className="text-gray-800 text-sm leading-relaxed">
+                      {skills}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
           </TabsContent>
         </Tabs>
       </div>

@@ -22,7 +22,7 @@ type Milestone = {
 };
 
 type Goal = {
-  id: number;
+  id: string;
   title: string;
   description: string;
   category: string;
@@ -32,65 +32,59 @@ type Goal = {
   milestones: Milestone[];
 };
 
-const initialGoals: Goal[] = [
+const getFutureDate = (monthsAhead: number) => {
+  const date = new Date();
+  date.setMonth(date.getMonth() + monthsAhead);
+  return date.toISOString().split('T')[0];
+};
+
+const initialGoals: Omit<Goal, 'id' | 'progress' | 'status'>[] = [
   {
-    id: 1,
     title: "Complete React Advanced Course",
     description: "Master advanced React patterns including hooks, context, and performance optimization",
     category: "Learning",
-    progress: 65,
-    deadline: "2024-03-15",
-    status: "in-progress",
+    deadline: getFutureDate(3),
     milestones: [
-      { name: "Complete Hooks Module", done: true },
-      { name: "Build Context API Project", done: true },
+      { name: "Complete Hooks Module", done: false },
+      { name: "Build Context API Project", done: false },
       { name: "Performance Optimization", done: false },
       { name: "Final Project", done: false },
     ]
   },
   {
-    id: 2,
     title: "Land Senior Developer Role",
-    description: "Secure a senior developer position at a leading tech company",
+    description: "Secure a senior developer position at a leading tech company in Bangalore",
     category: "Career",
-    progress: 40,
-    deadline: "2024-06-30",
-    status: "in-progress",
+    deadline: getFutureDate(6),
     milestones: [
-      { name: "Update Resume", done: true },
-      { name: "Build Portfolio Projects", done: true },
+      { name: "Update Resume", done: false },
+      { name: "Build Portfolio Projects", done: false },
       { name: "Apply to 20 Companies", done: false },
       { name: "Attend 5 Interviews", done: false },
     ]
   },
   {
-    id: 3,
     title: "Build Personal SaaS Product",
     description: "Launch a production-ready SaaS application with paying customers",
     category: "Project",
-    progress: 25,
-    deadline: "2024-08-01",
-    status: "in-progress",
+    deadline: getFutureDate(8),
     milestones: [
-      { name: "Market Research", done: true },
+      { name: "Market Research", done: false },
       { name: "MVP Development", done: false },
       { name: "Beta Testing", done: false },
       { name: "Launch", done: false },
     ]
   },
   {
-    id: 4,
     title: "Master System Design",
     description: "Complete system design course and practice with mock interviews",
     category: "Skill",
-    progress: 100,
-    deadline: "2024-01-30",
-    status: "completed",
+    deadline: getFutureDate(1),
     milestones: [
-      { name: "Complete Course", done: true },
-      { name: "Practice Problems", done: true },
-      { name: "Mock Interviews", done: true },
-      { name: "Build Real System", done: true },
+      { name: "Complete Course", done: false },
+      { name: "Practice Problems", done: false },
+      { name: "Mock Interviews", done: false },
+      { name: "Build Real System", done: false },
     ]
   },
 ];
@@ -111,7 +105,7 @@ const getCategoryColor = (category: string) => {
 };
 
 export default function Goals() {
-  const [goals, setGoals] = useState<Goal[]>(initialGoals);
+  const [goals, setGoals] = useState<Goal[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
   const [formData, setFormData] = useState({
@@ -122,24 +116,20 @@ export default function Goals() {
   });
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [newMilestone, setNewMilestone] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadGoals = async () => {
-      // Load from localStorage first (fast)
-      const saved = localStorage.getItem("goals");
-      if (saved) {
-        setGoals(JSON.parse(saved));
-      }
-
       // Try to load from API
       try {
         const response = await fetch("/api/goals");
+
         if (response.ok) {
           const data = await response.json();
           if (data.goals && data.goals.length > 0) {
             // Convert API goals to local format
             const apiGoals = data.goals.map((g: any) => ({
-              id: parseInt(g.id) || Date.now(),
+              id: g.id,
               title: g.title,
               description: g.description,
               category: g.category,
@@ -152,12 +142,54 @@ export default function Goals() {
               })) || [],
             }));
             setGoals(apiGoals);
-            localStorage.setItem("goals", JSON.stringify(apiGoals));
+          } else {
+            // If no goals exist in DB, create initial default goals
+            const createdGoals: Goal[] = [];
+            for (const goal of initialGoals) {
+              const res = await fetch("/api/goals", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  title: goal.title,
+                  description: goal.description,
+                  category: goal.category,
+                  deadline: new Date(goal.deadline).toISOString(),
+                  milestones: goal.milestones.map((m, idx) => ({
+                    name: m.name,
+                    done: false,
+                    order: idx,
+                  })),
+                }),
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (data.goal) {
+                  createdGoals.push({
+                    id: data.goal.id,
+                    title: data.goal.title,
+                    description: data.goal.description,
+                    category: data.goal.category,
+                    deadline: data.goal.deadline,
+                    progress: data.goal.progress,
+                    status: data.goal.status,
+                    milestones: data.goal.milestones?.map((m: any) => ({
+                      name: m.name,
+                      done: m.done,
+                    })) || [],
+                  });
+                }
+              }
+            }
+            if (createdGoals.length > 0) {
+              setGoals(createdGoals);
+              toast.success("Initialized sample career goals!");
+            }
           }
         }
       } catch (error) {
         console.error("Failed to load goals from API:", error);
-        // Continue with localStorage data
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -177,7 +209,7 @@ export default function Goals() {
     return { active, completed, avgProgress };
   }, [goals]);
 
-  const updateProgress = (goalId: number) => {
+  const updateProgress = (goalId: string) => {
     setGoals((prev) =>
       prev.map((goal) => {
         if (goal.id === goalId) {
@@ -193,7 +225,7 @@ export default function Goals() {
     toast.success("Progress updated!");
   };
 
-  const toggleMilestone = async (goalId: number, milestoneIndex: number) => {
+  const toggleMilestone = async (goalId: string, milestoneIndex: number) => {
     const goal = goals.find(g => g.id === goalId);
     if (!goal) return;
 
@@ -370,7 +402,7 @@ export default function Goals() {
       } else {
         // Create new goal
         const newGoal: Goal = {
-          id: Date.now(),
+          id: `temp-${Date.now()}`,
           ...formData,
           progress: 0,
           status: "in-progress",
@@ -424,7 +456,7 @@ export default function Goals() {
     }
   };
 
-  const handleDeleteGoal = async (goalId: number) => {
+  const handleDeleteGoal = async (goalId: string) => {
     try {
       setGoals((prev) => prev.filter((goal) => goal.id !== goalId));
 
