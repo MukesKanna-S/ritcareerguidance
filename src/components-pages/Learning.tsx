@@ -181,9 +181,9 @@ const getTypeIcon = (type: string) => {
 
 export default function Learning() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [enrolledCourses, setEnrolledCourses] = useState<Set<number>>(new Set());
-  const [courseProgress, setCourseProgress] = useState<Record<number, number>>({});
-  const [allCourses, setAllCourses] = useState(defaultCourses);
+  const [enrolledCourses, setEnrolledCourses] = useState<Set<number | string>>(new Set());
+  const [courseProgress, setCourseProgress] = useState<Record<string | number, number>>({});
+  const [allCourses, setAllCourses] = useState<any[]>(defaultCourses);
 
   const [stats, setStats] = useState({
     hoursLearned: 0,
@@ -214,7 +214,7 @@ export default function Learning() {
           if (data.courses && data.courses.length > 0) {
             // Update courses list with API data
             setAllCourses(data.courses.map((c: any) => ({
-              id: parseInt(c.id) || c.id,
+              id: isNaN(Number(c.id)) ? c.id : Number(c.id),
               title: c.title,
               provider: c.provider,
               type: c.type,
@@ -229,7 +229,7 @@ export default function Learning() {
             // Update enrollments set
             const enrolled = data.courses
               .filter((c: any) => c.enrolled)
-              .map((c: any) => parseInt(c.id) || c.id);
+              .map((c: any) => isNaN(Number(c.id)) ? c.id : Number(c.id));
             setEnrolledCourses(new Set(enrolled));
           }
         }
@@ -243,7 +243,7 @@ export default function Learning() {
 
   const handleUnenroll = async (courseId: number | string) => {
     try {
-      const id = typeof courseId === 'string' ? parseInt(courseId) : courseId;
+      const id = typeof courseId === 'string' && !isNaN(Number(courseId)) ? Number(courseId) : courseId;
 
       // Optimistic UI update
       setEnrolledCourses((prev) => {
@@ -251,6 +251,7 @@ export default function Learning() {
         next.delete(id);
         return next;
       });
+      setStats((prev) => ({ ...prev, totalEnrolled: Math.max(0, prev.totalEnrolled - 1) }));
 
       // API Call
       const response = await fetch('/api/courses/unenroll', {
@@ -281,9 +282,11 @@ export default function Learning() {
     try {
       const courseId = course.id;
       // Optimistic UI update
-      const id = typeof courseId === 'string' ? parseInt(courseId) : courseId;
+      const id = typeof courseId === 'string' && !isNaN(Number(courseId)) ? Number(courseId) : courseId;
       setEnrolledCourses((prev) => new Set([...prev, id]));
       setCourseProgress((prev) => ({ ...prev, [id]: 0 }));
+      setStats((prev) => ({ ...prev, totalEnrolled: prev.totalEnrolled + 1 }));
+      toast.success("Course Enrolled Successfully");
 
       // Add to allCourses if not present (for My Courses tab)
       setAllCourses(prev => {
@@ -591,7 +594,11 @@ export default function Learning() {
                         </CardDescription>
                         <p className="text-sm text-muted-foreground mt-2">{rec.reason}</p>
                       </div>
-                      <Button onClick={() => handleEnroll(rec)}>Enroll</Button>
+                      {enrolledCourses.has(rec.id) ? (
+                        <Button variant="secondary" disabled>Enrolled</Button>
+                      ) : (
+                        <Button onClick={() => handleEnroll(rec)}>Enroll</Button>
+                      )}
                     </div>
                   </CardHeader>
                 </Card>

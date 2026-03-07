@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import Groq from "groq-sdk";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/src/lib/db";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function POST(req: Request) {
     try {
@@ -21,27 +21,31 @@ export async function POST(req: Request) {
         const questions = session.questions as any[];
         const currentQuestion = questions[questionIndex];
 
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
+        const completion = await groq.chat.completions.create({
+            messages: [
+                {
+                    role: "system",
+                    content: `You are a Technical HR AI interviewer. Analyze the user's answer.
+                    Return a JSON object with exactly these keys:
+                    return a JSON object with exactly these keys:
+                    {
+                      "score": number (0-10, grade the answer),
+                      "feedback": "Constructive feedback on what was good/missing",
+                      "idealAnswer": "What a solid perfect answer would look like",
+                      "reply": "Your brief conversational spoken reply (1-2 sentences max) to the candidate as if talking to them directly now. Say something like 'Good point' or 'Not quite'. DO NOT say anything about moving to the next question. DO NOT say 'Let's revisit this' or imply you are about to explain the answer. Keep it purely conclusive about their attempt."
+                    }`
+                },
+                {
+                    role: "user",
+                    content: `Question: ${currentQuestion.question}\nUser Answer: ${userAnswer}`
+                }
+            ],
+            model: "llama-3.1-8b-instant",
+            response_format: { type: "json_object" },
+        });
 
-        const prompt = `
-      Question: ${currentQuestion.question}
-      User Answer: ${userAnswer}
-      
-      Analyze the answer and provide feedback.
-      Return JSON:
-      {
-        "score": number (0-10),
-        "feedback": "Constructive feedback text",
-        "idealAnswer": "What a perfect answer would look like"
-      }
-      Do not include markdown.
-    `;
-
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        const text = response.text();
-        const jsonString = text.replace(/```json/g, "").replace(/```/g, "").trim();
-        const analysis = JSON.parse(jsonString);
+        const text = completion.choices[0]?.message?.content || "{}";
+        const analysis = JSON.parse(text);
 
         // Update session with answer and feedback
         const updatedQuestions = [...questions];

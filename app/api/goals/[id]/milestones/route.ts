@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/src/lib/db'
-import { auth } from '@/auth'
+import { requireAuth } from '@/lib/auth'
 
 /**
  * PUT /api/goals/[id]/milestones - Toggle milestone
@@ -11,11 +11,7 @@ export async function PUT(
 ) {
   const { id } = await params
   try {
-    const session = await auth()
-    if (!session || !session.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-    const user = session.user
+    const user = await requireAuth()
 
     const body = await request.json()
     const { milestoneIndex, done } = body

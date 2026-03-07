@@ -24,11 +24,10 @@ type NodeDetailsModalProps = {
   onUpdateProgress?: (nodeId: string, resources: Resource[]) => void;
 };
 
-// Fallback mock resources if none provided in nodeData
 const defaultResources: Resource[] = [
-  { id: "1", title: "Introduction to Topic", type: "article", url: "#", duration: "10m read", completed: false },
-  { id: "2", title: "Deep Dive Video", type: "video", url: "#", duration: "20m", completed: false },
-  { id: "3", title: "Practical Exercise", type: "course", url: "#", duration: "1h", completed: false },
+  { id: "1", title: "Introduction to Topic", type: "article", url: "https://www.youtube.com/results?search_query=programming+basics", duration: "10m read", completed: false },
+  { id: "2", title: "Deep Dive Video", type: "video", url: "https://www.youtube.com/results?search_query=programming+tutorial", duration: "20m", completed: false },
+  { id: "3", title: "Practical Exercise", type: "course", url: "https://www.udemy.com/courses/search/?src=ukw&q=programming", duration: "1h", completed: false },
 ];
 
 export default function NodeDetailsModal({ open, onOpenChange, nodeData, onUpdateProgress }: NodeDetailsModalProps) {
@@ -169,7 +168,11 @@ export default function NodeDetailsModal({ open, onOpenChange, nodeData, onUpdat
                       {getResourceIcon(resource.type)}
                     </div>
                     <div className="flex-1">
-                      <h4 className={`font-medium ${resource.completed ? 'text-muted-foreground line-through' : ''}`}>{resource.title}</h4>
+                      <h4 className={`font-medium ${resource.completed ? 'text-muted-foreground line-through' : ''}`}>
+                        <a href={resource.url} target="_blank" rel="noopener noreferrer" className="hover:underline decoration-primary underline-offset-4">
+                          {resource.title}
+                        </a>
+                      </h4>
                       <div className="flex items-center gap-2 mt-1">
                         <Badge variant="secondary" className="text-xs capitalize">
                           {resource.type}

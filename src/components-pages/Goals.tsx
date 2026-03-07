@@ -40,20 +40,8 @@ const getFutureDate = (monthsAhead: number) => {
 
 const initialGoals: Omit<Goal, 'id' | 'progress' | 'status'>[] = [
   {
-    title: "Complete React Advanced Course",
-    description: "Master advanced React patterns including hooks, context, and performance optimization",
-    category: "Learning",
-    deadline: getFutureDate(3),
-    milestones: [
-      { name: "Complete Hooks Module", done: false },
-      { name: "Build Context API Project", done: false },
-      { name: "Performance Optimization", done: false },
-      { name: "Final Project", done: false },
-    ]
-  },
-  {
     title: "Land Senior Developer Role",
-    description: "Secure a senior developer position at a leading tech company in Bangalore",
+    description: "Secure a senior developer position at a leading tech company",
     category: "Career",
     deadline: getFutureDate(6),
     milestones: [
@@ -64,22 +52,10 @@ const initialGoals: Omit<Goal, 'id' | 'progress' | 'status'>[] = [
     ]
   },
   {
-    title: "Build Personal SaaS Product",
-    description: "Launch a production-ready SaaS application with paying customers",
-    category: "Project",
-    deadline: getFutureDate(8),
-    milestones: [
-      { name: "Market Research", done: false },
-      { name: "MVP Development", done: false },
-      { name: "Beta Testing", done: false },
-      { name: "Launch", done: false },
-    ]
-  },
-  {
     title: "Master System Design",
     description: "Complete system design course and practice with mock interviews",
     category: "Skill",
-    deadline: getFutureDate(1),
+    deadline: getFutureDate(3),
     milestones: [
       { name: "Complete Course", done: false },
       { name: "Practice Problems", done: false },
@@ -194,11 +170,9 @@ export default function Goals() {
     };
 
     loadGoals();
-  }, []);
+  }, []); // Only run once on mount
 
-  useEffect(() => {
-    localStorage.setItem("goals", JSON.stringify(goals));
-  }, [goals]);
+
 
   const stats = useMemo(() => {
     const active = goals.filter((g) => g.status === "in-progress").length;
@@ -241,7 +215,18 @@ export default function Goals() {
             ...updatedMilestones[milestoneIndex],
             done: newDoneState,
           };
-          return { ...g, milestones: updatedMilestones };
+
+          const doneCount = updatedMilestones.filter(m => m.done).length;
+          const totalCount = updatedMilestones.length;
+          const newProgress = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+          const newStatus = newProgress === 100 ? "completed" : "in-progress";
+
+          return {
+            ...g,
+            milestones: updatedMilestones,
+            progress: newProgress,
+            status: newStatus as "in-progress" | "completed"
+          };
         }
         return g;
       })
@@ -431,14 +416,29 @@ export default function Goals() {
 
           if (response.ok) {
             const data = await response.json();
-            // Update goal with server ID if returned
-            if (data.goal?.id) {
+            if (data.goal) {
+              // Replace the temp goal with the real server goal
+              const serverGoal: Goal = {
+                id: data.goal.id,
+                title: data.goal.title,
+                description: data.goal.description,
+                category: data.goal.category,
+                progress: data.goal.progress,
+                deadline: data.goal.deadline,
+                status: data.goal.status,
+                milestones: data.goal.milestones?.map((m: any) => ({
+                  name: m.name,
+                  done: m.done,
+                })) || [],
+              };
               setGoals((prev) =>
-                prev.map((goal) =>
-                  goal.id === newGoal.id ? { ...goal, id: data.goal.id } : goal
-                )
+                prev.map((g) => (g.id === newGoal.id ? serverGoal : g))
               );
             }
+          } else {
+            const errorData = await response.json();
+            console.error("Server creation error:", errorData);
+            toast.error(errorData.error || "Problem saving goal to database");
           }
         } catch (error) {
           console.error("Failed to sync goal:", error);

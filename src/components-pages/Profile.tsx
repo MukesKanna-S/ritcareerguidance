@@ -35,7 +35,7 @@ type NotificationData = {
 };
 
 const Profile = () => {
-  const { data: session } = useSession();
+  const { data: session, update } = useSession();
   const [profileData, setProfileData] = useState<ProfileData>({
     firstName: "",
     lastName: "",
@@ -173,12 +173,19 @@ const Profile = () => {
 
         if (response.ok) {
           toast.success("Profile updated and synced with database! ✅");
+          try {
+            await update({ name: `${profileData.firstName} ${profileData.lastName}`.trim() });
+          } catch (e) {
+            console.error("Session update failed:", e);
+          }
         } else {
-          toast.success("Profile updated locally! (Database sync failed)");
+          const errorData = await response.json();
+          console.error("Profile sync error details:", errorData);
+          toast.error(`Database sync failed: ${errorData.error || 'Unknown error'}`);
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error("Failed to sync with API:", error);
-        toast.success("Profile updated locally! (Database sync failed)");
+        toast.error(`Database sync failed: ${error.message || 'Network error'}`);
       }
 
       // Trigger storage event to update Dashboard

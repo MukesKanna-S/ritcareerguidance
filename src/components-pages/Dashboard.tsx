@@ -148,7 +148,10 @@ const Dashboard = () => {
 
     // Calculate recent activity
     const updateActivities = () => {
-      const activities = getRecentActivities();
+      const allActivities = getRecentActivities();
+      const twentyFourHoursAgo = Date.now() - 24 * 60 * 60 * 1000;
+      const activities = allActivities.filter(a => a.timestamp > twentyFourHoursAgo);
+
       if (activities.length === 0) {
         setRecentActivity([
           { action: "Start by building your resume", time: "Get started", icon: FileText },
@@ -256,7 +259,7 @@ const Dashboard = () => {
               <CardDescription>Latest news curated for you</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
                 {feeds.length === 0 ? (
                   <div className="text-center py-8">
                     <Zap className="h-8 w-8 text-muted-foreground mx-auto mb-2 opacity-50" />
@@ -290,7 +293,7 @@ const Dashboard = () => {
               <CardDescription>Your latest career actions</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
+              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
                 {recentActivity.map((activity, i) => {
                   // Map string icon names to actual components
                   const iconMap: Record<string, any> = {

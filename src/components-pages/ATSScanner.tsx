@@ -59,7 +59,7 @@ export default function ATSScanner() {
         <AppLayout>
             <div className="container mx-auto p-6 max-w-6xl space-y-8 animate-fade-in">
                 <div className="text-center space-y-4">
-                    <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    <h1 className="text-4xl font-bold gradient-text mb-2">
                         Smart ATS Resume Scanner
                     </h1>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -68,10 +68,10 @@ export default function ATSScanner() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                    <Card className="border-2 border-blue-100 shadow-lg hover:shadow-xl transition-all">
+                    <Card className="glass-card hover:glow-accent transition-all border-primary/20">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <Briefcase className="w-5 h-5 text-blue-600" />
+                            <CardTitle className="flex items-center gap-2 text-primary">
+                                <Briefcase className="w-5 h-5" />
                                 Job Description
                             </CardTitle>
                             <CardDescription>Paste the full job description here</CardDescription>
@@ -86,10 +86,10 @@ export default function ATSScanner() {
                         </CardContent>
                     </Card>
 
-                    <Card className="border-2 border-purple-100 shadow-lg hover:shadow-xl transition-all">
+                    <Card className="glass-card hover:glow-accent transition-all border-primary/20">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <FileText className="w-5 h-5 text-purple-600" />
+                            <CardTitle className="flex items-center gap-2 text-primary">
+                                <FileText className="w-5 h-5" />
                                 Your Resume
                             </CardTitle>
                             <CardDescription>Paste your resume text here</CardDescription>
@@ -110,7 +110,7 @@ export default function ATSScanner() {
                         size="lg"
                         onClick={handleScan}
                         disabled={loading || !jobDescription || !resumeText}
-                        className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:scale-105 transition-transform"
+                        className="gradient-primary hover:glow-accent text-white px-8 py-6 text-lg rounded-full shadow-lg hover:scale-105 transition-transform"
                     >
                         {loading ? (
                             <>
@@ -125,7 +125,7 @@ export default function ATSScanner() {
 
                 {result && (
                     <div className="space-y-6 animate-in slide-in-from-bottom-10 duration-500">
-                        <Card className="border-none shadow-2xl bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+                        <Card className="glass-card border-none shadow-2xl">
                             <CardContent className="p-8">
                                 <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
                                     <div className="text-center md:text-left">

@@ -19,7 +19,7 @@ export const profileUpdateSchema = z.object({
   lastName: z.string().optional(),
   phone: z.string().refine(validateIndianPhone, {
     message: 'Invalid Indian phone number',
-  }).optional(),
+  }).optional().or(z.literal('')),
   location: z.string().optional(),
   linkedinUrl: z.string().url().optional().or(z.literal('')),
   headline: z.string().optional(),
@@ -30,10 +30,10 @@ export const goalCreateSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   category: z.enum(['Learning', 'Career', 'Project', 'Skill']),
-  deadline: z.string().datetime(),
+  deadline: z.string(),
   milestones: z.array(z.object({
     name: z.string().min(1),
-    order: z.number(),
+    order: z.number().optional(),
   })).optional(),
 })
 

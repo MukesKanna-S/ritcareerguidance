@@ -4,12 +4,13 @@ import { prisma } from "@/src/lib/db";
 
 export async function POST(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params;
         const user = await requireAuth();
         const { rating, comment } = await req.json();
-        const projectId = params.id;
+        const projectId = id;
 
         if (!rating || !comment) {
             return NextResponse.json(

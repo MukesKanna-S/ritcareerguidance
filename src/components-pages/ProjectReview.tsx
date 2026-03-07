@@ -138,9 +138,11 @@ export default function ProjectReview() {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
-                <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-            </div>
+            <AppLayout>
+                <div className="flex items-center justify-center min-h-[80vh]">
+                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                </div>
+            </AppLayout>
         );
     }
 
